@@ -8,6 +8,11 @@
 build/
 coverage/
 doc/api/
+.github-test-results/
+
+# Python generated files
+__pycache__/
+*.py[cod]
 
 # IDE and editor files
 .idea/

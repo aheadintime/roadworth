@@ -1,0 +1,94 @@
+name: Test RoadWorth Packages
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: car_management_authentication
+            runner: dart
+          - package: car_management_data
+            runner: dart
+          - package: car_management_repository
+            runner: dart
+          - package: car_management_supabase
+            runner: flutter
+          - package: car_management_app
+            runner: flutter
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        working-directory: ${{ matrix.package }}
+        run: |
+          ${{ matrix.runner }} pub get
+
+      - name: Run tests and generate report
+        working-directory: .
+        shell: bash
+        run: |
+          set +e
+          python .github/scripts/test_report.py \
+            --package "${{ matrix.package }}" \
+            --runner "${{ matrix.runner }}"
+          test_status=$?
+
+          cat "${{ matrix.package }}/.github-test-results/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $test_status
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-${{ matrix.package }}
+          path: |
+            ${{ matrix.package }}/.github-test-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  report:
+    name: Combined test report
+    runs-on: ubuntu-latest
+    needs: test
+    if: always()
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download package reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: test-report-*
+          path: test-reports
+          merge-multiple: false
+
+      - name: Combine reports
+        run: python .github/scripts/combine_reports.py --results test-reports
+
+      - name: Upload combined report
+        uses: actions/upload-artifact@v4
+        with:
+          name: combined-test-report
+          path: combined-test-results/
+          if-no-files-found: warn
+          retention-days: 30
