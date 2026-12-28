@@ -185,6 +185,28 @@ reopened, and can also be started manually. It does not run on pushes. Each
 package produces a JUnit XML report and Markdown summary. The workflow also
 uploads a combined report with package totals as a downloadable artifact.
 
+## GitHub Pages Deployment
+
+The web app is built and published to the `gh-pages` branch when a pushed tag
+points to a commit on `main`, or when manually started from a commit on `main`.
+For example:
+
+```sh
+git switch main
+git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+In the repository's **Settings → Secrets and variables → Actions**, add the
+`SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` repository secrets. The key is
+embedded in the public web app, so use only a Supabase publishable key, never a
+secret/service-role key.
+
+In **Settings → Pages**, select **Deploy from a branch**, choose `gh-pages`,
+and select the repository root (`/`) as the folder. The workflow replaces the
+contents of `gh-pages` with each new web build.
+
 ## Security
 
 The app uses a Supabase publishable key only. Keep any Supabase secret or
