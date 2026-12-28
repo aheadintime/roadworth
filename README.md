@@ -178,6 +178,13 @@ Additional package-specific notes are available in each package:
 - [Repository](./car_management_repository/README.md)
 - [Supabase](./car_management_supabase/README.md)
 
+## Continuous Integration
+
+GitHub Actions tests every package when a pull request is opened, updated, or
+reopened, and can also be started manually. It does not run on pushes. Each
+package produces a JUnit XML report and Markdown summary. The workflow also
+uploads a combined report with package totals as a downloadable artifact.
+
 ## Security
 
 The app uses a Supabase publishable key only. Keep any Supabase secret or

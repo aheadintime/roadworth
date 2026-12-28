@@ -1,0 +1,105 @@
+name: Test RoadWorth Packages
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test ${{ matrix.package }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: car_management_authentication
+            runner: dart
+            os: ubuntu-latest
+          - package: car_management_data
+            runner: dart
+            os: ubuntu-latest
+          - package: car_management_repository
+            runner: dart
+            os: ubuntu-latest
+          - package: car_management_supabase
+            runner: flutter
+            os: ubuntu-latest
+          - package: car_management_app
+            runner: flutter
+            os: windows-latest
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.4
+          cache: true
+
+      - name: Resolve dependencies
+        working-directory: ${{ matrix.package }}
+        run: |
+          ${{ matrix.runner }} pub get
+
+      - name: Run tests and generate report
+        working-directory: .
+        shell: bash
+        run: |
+          set +e
+          python .github/scripts/test_report.py \
+            --package "${{ matrix.package }}" \
+            --runner "${{ matrix.runner }}"
+          test_status=$?
+
+          summary="${{ matrix.package }}/.github-test-results/summary.md"
+          if [[ -f "$summary" ]]; then
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## ${{ matrix.package }}: FAILED" >> "$GITHUB_STEP_SUMMARY"
+            echo "No package summary was generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $test_status
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report-${{ matrix.package }}
+          path: |
+            ${{ matrix.package }}/.github-test-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  report:
+    name: Combined test report
+    runs-on: ubuntu-latest
+    needs: test
+    if: always()
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download package reports
+        uses: actions/download-artifact@v8
+        with:
+          pattern: test-report-*
+          path: test-reports
+          merge-multiple: false
+
+      - name: Combine reports
+        run: python .github/scripts/combine_reports.py --results test-reports
+
+      - name: Upload combined report
+        uses: actions/upload-artifact@v7
+        with:
+          name: combined-test-report
+          path: combined-test-results/
+          if-no-files-found: warn
+          retention-days: 30
