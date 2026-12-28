@@ -180,7 +180,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ],
               onChanged: (languageCode) {
                 if (languageCode != null) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                  Future<void>.delayed(Duration.zero, () {
                     if (mounted) {
                       ref
                           .read(appLocaleProvider.notifier)
