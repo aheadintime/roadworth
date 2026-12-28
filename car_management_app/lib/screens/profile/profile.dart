@@ -180,9 +180,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               ],
               onChanged: (languageCode) {
                 if (languageCode != null) {
-                  ref
-                      .read(appLocaleProvider.notifier)
-                      .setLocale(Locale(languageCode));
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) {
+                      ref
+                          .read(appLocaleProvider.notifier)
+                          .setLocale(Locale(languageCode));
+                    }
+                  });
                 }
               },
             ),
