@@ -1,0 +1,2 @@
+id,owner_id,make,model,year,plate,vin,starting_odometer,nickname
+vehicle-demo-001,00000000-0000-4000-8000-000000000001,Toyota,Corolla,2022,DEMO-123,JTDBR32E720123456,24500,Daily

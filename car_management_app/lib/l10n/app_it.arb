@@ -1,0 +1,244 @@
+{
+  "@@locale": "it",
+  "addFuelLog": "Aggiungi rifornimento",
+  "fuelLogTitle": "{date} · {litres} L",
+  "@fuelLogTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelLogOdometer": "Chilometraggio: {value}",
+  "@fuelLogOdometer": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "noFuelLogsYet": "Nessun rifornimento registrato",
+  "addFuelFillUpHint": "Aggiungi un rifornimento per iniziare a monitorare i consumi.",
+  "couldNotLoadFuelLogs": "Impossibile caricare i rifornimenti.",
+  "tryAgain": "Riprova",
+  "couldNotSaveFuelLog": "Impossibile salvare il rifornimento: {error}",
+  "@couldNotSaveFuelLog": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "addFuelLogTitle": "Aggiungi rifornimento",
+  "currentOdometer": "Chilometraggio attuale",
+  "amountOfLitres": "Quantità di litri",
+  "totalCost": "Costo totale",
+  "currencyCode": "Codice valuta",
+  "saveFuelLog": "Salva rifornimento",
+  "enterValidNumber": "Inserisci un numero valido.",
+  "enterValueGreaterThanZero": "Inserisci un valore maggiore di zero.",
+  "enterNonNegativeValue": "Inserisci un valore non negativo.",
+  "authenticationErrorTitle": "Errore di autenticazione",
+  "couldNotSignIn": "Impossibile accedere: {error}",
+  "@couldNotSignIn": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "signedInSuccessfully": "Accesso eseguito correttamente.",
+  "signInTitle": "Accedi",
+  "welcomeBack": "Bentornato",
+  "username": "Nome utente",
+  "enterUsername": "Inserisci il nome utente.",
+  "password": "Password",
+  "enterPassword": "Inserisci la password.",
+  "showPassword": "Mostra password",
+  "hidePassword": "Nascondi password",
+  "onboardingTitle": "La tua auto, sotto controllo",
+  "onboardingDescription": "Tieni tutti i dettagli del veicolo, i rifornimenti e la cronologia della manutenzione in un unico posto.",
+  "logIn": "Accedi",
+  "createAccount": "Crea account",
+  "createAccountTitle": "Crea account",
+  "createYourAccount": "Crea il tuo account",
+  "email": "Email",
+  "enterEmail": "Inserisci il tuo indirizzo email.",
+  "registrationToken": "Token di registrazione",
+  "enterRegistrationToken": "Inserisci un token di registrazione.",
+  "invalidRegistrationToken": "Token di registrazione non valido.",
+  "confirmPassword": "Conferma password",
+  "confirmYourPassword": "Conferma la password.",
+  "passwordsDoNotMatch": "Le password non corrispondono.",
+  "accountCreatedMessage": "Account creato. Ora puoi accedere.",
+  "couldNotCreateAccount": "Impossibile creare l'account: {error}",
+  "@couldNotCreateAccount": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "Profilo",
+  "defaultCurrencySaved": "Valuta predefinita salvata.",
+  "couldNotSaveCurrency": "Impossibile salvare la valuta: {error}",
+  "@couldNotSaveCurrency": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLogOut": "Impossibile uscire: {error}",
+  "@couldNotLogOut": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccount": "Elimina account",
+  "accountDeletionUnavailable": "L'eliminazione dell'account non è ancora disponibile perché richiede un servizio sicuro lato server. Nessun dato dell'account verrà eliminato.",
+  "close": "Chiudi",
+  "settings": "Impostazioni",
+  "appLanguage": "Lingua dell'app",
+  "languageEnglish": "English",
+  "languageItalian": "Italiano",
+  "defaultCurrency": "Valuta predefinita",
+  "defaultCurrencyHint": "Scegli la valuta preferita.",
+  "saveCurrency": "Salva valuta",
+  "loggingOut": "Disconnessione in corso...",
+  "logOut": "Esci",
+  "vehiclesTitle": "Veicoli",
+  "profileTooltip": "Profilo",
+  "refreshVehicles": "Aggiorna veicoli",
+  "addVehicle": "Aggiungi veicolo",
+  "couldNotSaveVehicle": "Impossibile salvare il veicolo: {error}",
+  "@couldNotSaveVehicle": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "make": "Marca",
+  "model": "Modello",
+  "year": "Anno",
+  "plate": "Targa",
+  "vin": "VIN",
+  "startingOdometer": "Chilometraggio iniziale",
+  "nicknameOptional": "Soprannome (facoltativo)",
+  "saveVehicle": "Salva veicolo",
+  "thisFieldIsRequired": "Questo campo è obbligatorio.",
+  "enterWholeNumber": "Inserisci un numero intero.",
+  "enterFieldValue": "Inserisci {field}.",
+  "@enterFieldValue": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "noVehiclesYet": "Nessun veicolo",
+  "vehiclesEmptyHint": "I tuoi veicoli appariranno qui.",
+  "couldNotLoadVehicles": "Impossibile caricare i veicoli.",
+  "vehicleListSubtitle": "{year} · {plate}\nChilometraggio iniziale: {odometer}",
+  "@vehicleListSubtitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "plate": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "vehicleDetails": "Dettagli del veicolo",
+  "vehicleNotFound": "Veicolo non trovato.",
+  "couldNotLoadVehicleDetails": "Impossibile caricare i dettagli del veicolo.",
+  "vehicleTab": "Veicolo",
+  "fuelLogsTab": "Rifornimenti",
+  "maintenanceTab": "Manutenzione",
+  "addOdometerLog": "Aggiungi rilevazione del chilometraggio",
+  "couldNotSaveOdometerLog": "Impossibile salvare la rilevazione del chilometraggio: {error}",
+  "@couldNotSaveOdometerLog": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "odometerValue": "Chilometraggio",
+  "enterOdometerValue": "Inserisci il chilometraggio.",
+  "saveOdometerLog": "Salva rilevazione",
+  "fuelStatistics": "Statistiche sui consumi",
+  "totalFuelUsed": "Carburante totale utilizzato",
+  "litresValue": "{value} L",
+  "@litresValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelConsumption": "Consumo di carburante",
+  "litresPerKilometerValue": "{value} L/km",
+  "@litresPerKilometerValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelEfficiency": "Efficienza dei consumi",
+  "kilometersPerLitreValue": "{value} km/L",
+  "@kilometersPerLitreValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelCostPerKilometer": "Costo del carburante per km",
+  "notAvailable": "Non disponibile",
+  "addMaintenanceRecord": "Aggiungi intervento di manutenzione",
+  "maintenanceHistorySubtitle": "{date} · {note}",
+  "@maintenanceHistorySubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "noMaintenanceRecordsYet": "Nessun intervento di manutenzione",
+  "maintenanceEmptyHint": "Aggiungi un intervento per tenere traccia della manutenzione del veicolo.",
+  "couldNotLoadMaintenanceHistory": "Impossibile caricare la cronologia della manutenzione.",
+  "couldNotSaveMaintenanceRecord": "Impossibile salvare l'intervento di manutenzione: {error}",
+  "@couldNotSaveMaintenanceRecord": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "category": "Categoria",
+  "note": "Nota",
+  "cost": "Costo",
+  "saveMaintenanceRecord": "Salva intervento",
+  "enterCategory": "Inserisci una categoria.",
+  "enterNote": "Inserisci una nota.",
+  "enterValidCost": "Inserisci un costo valido.",
+  "enterNonNegativeCost": "Inserisci un costo non negativo.",
+  "date": "Data",
+  "attachments": "Allegati",
+  "noAttachments": "Nessun allegato"
+}

@@ -1,0 +1,2 @@
+id,owner_id,vehicle_id,date,current_odometer_value,amount_of_litres,total_cost,currency
+fuel-demo-001,00000000-0000-4000-8000-000000000001,vehicle-demo-001,2026-11-20T08:30:00Z,24620,38.75,61.20,USD

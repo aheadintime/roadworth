@@ -1,0 +1,244 @@
+{
+  "@@locale": "en",
+  "addFuelLog": "Add fuel log",
+  "fuelLogTitle": "{date} · {litres} L",
+  "@fuelLogTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "litres": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelLogOdometer": "Odometer: {value}",
+  "@fuelLogOdometer": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "noFuelLogsYet": "No fuel logs yet",
+  "addFuelFillUpHint": "Add a fill-up to start tracking fuel usage.",
+  "couldNotLoadFuelLogs": "Could not load fuel logs.",
+  "tryAgain": "Try again",
+  "couldNotSaveFuelLog": "Could not save fuel log: {error}",
+  "@couldNotSaveFuelLog": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "addFuelLogTitle": "Add fuel log",
+  "currentOdometer": "Current odometer",
+  "amountOfLitres": "Amount of litres",
+  "totalCost": "Total cost",
+  "currencyCode": "Currency code",
+  "saveFuelLog": "Save fuel log",
+  "enterValidNumber": "Enter a valid number.",
+  "enterValueGreaterThanZero": "Enter a value greater than zero.",
+  "enterNonNegativeValue": "Enter a non-negative value.",
+  "authenticationErrorTitle": "Authentication error",
+  "couldNotSignIn": "Could not sign in: {error}",
+  "@couldNotSignIn": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "signedInSuccessfully": "Signed in successfully.",
+  "signInTitle": "Sign in",
+  "welcomeBack": "Welcome back",
+  "username": "Username",
+  "enterUsername": "Enter your username.",
+  "password": "Password",
+  "enterPassword": "Enter your password.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "onboardingTitle": "Your car, under control",
+  "onboardingDescription": "Keep your vehicle details, fuel logs, and maintenance history together in one place.",
+  "logIn": "Log in",
+  "createAccount": "Create account",
+  "createAccountTitle": "Create account",
+  "createYourAccount": "Create your account",
+  "email": "Email",
+  "enterEmail": "Enter your email.",
+  "registrationToken": "Registration token",
+  "enterRegistrationToken": "Enter a registration token.",
+  "invalidRegistrationToken": "Invalid registration token.",
+  "confirmPassword": "Confirm password",
+  "confirmYourPassword": "Confirm your password.",
+  "passwordsDoNotMatch": "Passwords do not match.",
+  "accountCreatedMessage": "Account created. You can now sign in.",
+  "couldNotCreateAccount": "Could not create account: {error}",
+  "@couldNotCreateAccount": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "Profile",
+  "defaultCurrencySaved": "Default currency saved.",
+  "couldNotSaveCurrency": "Could not save currency: {error}",
+  "@couldNotSaveCurrency": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLogOut": "Could not log out: {error}",
+  "@couldNotLogOut": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccount": "Delete account",
+  "accountDeletionUnavailable": "Account deletion is not available yet because it requires a secure server-side service. No account data will be deleted.",
+  "close": "Close",
+  "settings": "Settings",
+  "appLanguage": "App language",
+  "languageEnglish": "English",
+  "languageItalian": "Italiano",
+  "defaultCurrency": "Default currency",
+  "defaultCurrencyHint": "Choose your preferred currency.",
+  "saveCurrency": "Save currency",
+  "loggingOut": "Logging out...",
+  "logOut": "Log out",
+  "vehiclesTitle": "Vehicles",
+  "profileTooltip": "Profile",
+  "refreshVehicles": "Refresh vehicles",
+  "addVehicle": "Add vehicle",
+  "couldNotSaveVehicle": "Could not save vehicle: {error}",
+  "@couldNotSaveVehicle": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "make": "Make",
+  "model": "Model",
+  "year": "Year",
+  "plate": "Plate",
+  "vin": "VIN",
+  "startingOdometer": "Starting odometer",
+  "nicknameOptional": "Nickname (optional)",
+  "saveVehicle": "Save vehicle",
+  "thisFieldIsRequired": "This field is required.",
+  "enterWholeNumber": "Enter a whole number.",
+  "enterFieldValue": "Enter {field}.",
+  "@enterFieldValue": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "noVehiclesYet": "No vehicles yet",
+  "vehiclesEmptyHint": "Your vehicles will appear here.",
+  "couldNotLoadVehicles": "Could not load vehicles.",
+  "vehicleListSubtitle": "{year} · {plate}\nStarting odometer: {odometer}",
+  "@vehicleListSubtitle": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "plate": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "vehicleDetails": "Vehicle details",
+  "vehicleNotFound": "Vehicle not found.",
+  "couldNotLoadVehicleDetails": "Could not load vehicle details.",
+  "vehicleTab": "Vehicle",
+  "fuelLogsTab": "Fuel logs",
+  "maintenanceTab": "Maintenance",
+  "addOdometerLog": "Add odometer log",
+  "couldNotSaveOdometerLog": "Could not save odometer log: {error}",
+  "@couldNotSaveOdometerLog": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "odometerValue": "Odometer value",
+  "enterOdometerValue": "Enter an odometer value.",
+  "saveOdometerLog": "Save odometer log",
+  "fuelStatistics": "Fuel statistics",
+  "totalFuelUsed": "Total fuel used",
+  "litresValue": "{value} L",
+  "@litresValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelConsumption": "Fuel consumption",
+  "litresPerKilometerValue": "{value} L/km",
+  "@litresPerKilometerValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelEfficiency": "Fuel efficiency",
+  "kilometersPerLitreValue": "{value} km/L",
+  "@kilometersPerLitreValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fuelCostPerKilometer": "Fuel cost per km",
+  "notAvailable": "Not available",
+  "addMaintenanceRecord": "Add maintenance record",
+  "maintenanceHistorySubtitle": "{date} · {note}",
+  "@maintenanceHistorySubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "noMaintenanceRecordsYet": "No maintenance records yet",
+  "maintenanceEmptyHint": "Add a record to keep track of vehicle maintenance.",
+  "couldNotLoadMaintenanceHistory": "Could not load maintenance history.",
+  "couldNotSaveMaintenanceRecord": "Could not save maintenance record: {error}",
+  "@couldNotSaveMaintenanceRecord": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "category": "Category",
+  "note": "Note",
+  "cost": "Cost",
+  "saveMaintenanceRecord": "Save maintenance record",
+  "enterCategory": "Enter a category.",
+  "enterNote": "Enter a note.",
+  "enterValidCost": "Enter a valid cost.",
+  "enterNonNegativeCost": "Enter a non-negative cost.",
+  "date": "Date",
+  "attachments": "Attachments",
+  "noAttachments": "No attachments"
+}

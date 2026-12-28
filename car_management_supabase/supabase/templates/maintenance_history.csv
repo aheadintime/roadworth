@@ -1,0 +1,2 @@
+id,owner_id,vehicle_id,date,note,category,cost,currency,attachment_references
+maintenance-demo-001,00000000-0000-4000-8000-000000000001,vehicle-demo-001,2026-11-25T14:00:00Z,Oil and filter change,service,89.95,USD,"{receipts/oil-change.pdf}"

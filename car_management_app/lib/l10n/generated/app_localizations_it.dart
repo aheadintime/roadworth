@@ -1,0 +1,401 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class AppLocalizationsIt extends AppLocalizations {
+  AppLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get addFuelLog => 'Aggiungi rifornimento';
+
+  @override
+  String fuelLogTitle(String date, String litres) {
+    return '$date · $litres L';
+  }
+
+  @override
+  String fuelLogOdometer(int value) {
+    return 'Chilometraggio: $value';
+  }
+
+  @override
+  String get noFuelLogsYet => 'Nessun rifornimento registrato';
+
+  @override
+  String get addFuelFillUpHint =>
+      'Aggiungi un rifornimento per iniziare a monitorare i consumi.';
+
+  @override
+  String get couldNotLoadFuelLogs => 'Impossibile caricare i rifornimenti.';
+
+  @override
+  String get tryAgain => 'Riprova';
+
+  @override
+  String couldNotSaveFuelLog(String error) {
+    return 'Impossibile salvare il rifornimento: $error';
+  }
+
+  @override
+  String get addFuelLogTitle => 'Aggiungi rifornimento';
+
+  @override
+  String get currentOdometer => 'Chilometraggio attuale';
+
+  @override
+  String get amountOfLitres => 'Quantità di litri';
+
+  @override
+  String get totalCost => 'Costo totale';
+
+  @override
+  String get currencyCode => 'Codice valuta';
+
+  @override
+  String get saveFuelLog => 'Salva rifornimento';
+
+  @override
+  String get enterValidNumber => 'Inserisci un numero valido.';
+
+  @override
+  String get enterValueGreaterThanZero =>
+      'Inserisci un valore maggiore di zero.';
+
+  @override
+  String get enterNonNegativeValue => 'Inserisci un valore non negativo.';
+
+  @override
+  String get authenticationErrorTitle => 'Errore di autenticazione';
+
+  @override
+  String couldNotSignIn(String error) {
+    return 'Impossibile accedere: $error';
+  }
+
+  @override
+  String get signedInSuccessfully => 'Accesso eseguito correttamente.';
+
+  @override
+  String get signInTitle => 'Accedi';
+
+  @override
+  String get welcomeBack => 'Bentornato';
+
+  @override
+  String get username => 'Nome utente';
+
+  @override
+  String get enterUsername => 'Inserisci il nome utente.';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterPassword => 'Inserisci la password.';
+
+  @override
+  String get showPassword => 'Mostra password';
+
+  @override
+  String get hidePassword => 'Nascondi password';
+
+  @override
+  String get onboardingTitle => 'La tua auto, sotto controllo';
+
+  @override
+  String get onboardingDescription =>
+      'Tieni tutti i dettagli del veicolo, i rifornimenti e la cronologia della manutenzione in un unico posto.';
+
+  @override
+  String get logIn => 'Accedi';
+
+  @override
+  String get createAccount => 'Crea account';
+
+  @override
+  String get createAccountTitle => 'Crea account';
+
+  @override
+  String get createYourAccount => 'Crea il tuo account';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get enterEmail => 'Inserisci il tuo indirizzo email.';
+
+  @override
+  String get registrationToken => 'Token di registrazione';
+
+  @override
+  String get enterRegistrationToken => 'Inserisci un token di registrazione.';
+
+  @override
+  String get invalidRegistrationToken => 'Token di registrazione non valido.';
+
+  @override
+  String get confirmPassword => 'Conferma password';
+
+  @override
+  String get confirmYourPassword => 'Conferma la password.';
+
+  @override
+  String get passwordsDoNotMatch => 'Le password non corrispondono.';
+
+  @override
+  String get accountCreatedMessage => 'Account creato. Ora puoi accedere.';
+
+  @override
+  String couldNotCreateAccount(String error) {
+    return 'Impossibile creare l\'account: $error';
+  }
+
+  @override
+  String get profileTitle => 'Profilo';
+
+  @override
+  String get defaultCurrencySaved => 'Valuta predefinita salvata.';
+
+  @override
+  String couldNotSaveCurrency(String error) {
+    return 'Impossibile salvare la valuta: $error';
+  }
+
+  @override
+  String couldNotLogOut(String error) {
+    return 'Impossibile uscire: $error';
+  }
+
+  @override
+  String get deleteAccount => 'Elimina account';
+
+  @override
+  String get accountDeletionUnavailable =>
+      'L\'eliminazione dell\'account non è ancora disponibile perché richiede un servizio sicuro lato server. Nessun dato dell\'account verrà eliminato.';
+
+  @override
+  String get close => 'Chiudi';
+
+  @override
+  String get settings => 'Impostazioni';
+
+  @override
+  String get appLanguage => 'Lingua dell\'app';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get defaultCurrency => 'Valuta predefinita';
+
+  @override
+  String get defaultCurrencyHint => 'Scegli la valuta preferita.';
+
+  @override
+  String get saveCurrency => 'Salva valuta';
+
+  @override
+  String get loggingOut => 'Disconnessione in corso...';
+
+  @override
+  String get logOut => 'Esci';
+
+  @override
+  String get vehiclesTitle => 'Veicoli';
+
+  @override
+  String get profileTooltip => 'Profilo';
+
+  @override
+  String get refreshVehicles => 'Aggiorna veicoli';
+
+  @override
+  String get addVehicle => 'Aggiungi veicolo';
+
+  @override
+  String couldNotSaveVehicle(String error) {
+    return 'Impossibile salvare il veicolo: $error';
+  }
+
+  @override
+  String get make => 'Marca';
+
+  @override
+  String get model => 'Modello';
+
+  @override
+  String get year => 'Anno';
+
+  @override
+  String get plate => 'Targa';
+
+  @override
+  String get vin => 'VIN';
+
+  @override
+  String get startingOdometer => 'Chilometraggio iniziale';
+
+  @override
+  String get nicknameOptional => 'Soprannome (facoltativo)';
+
+  @override
+  String get saveVehicle => 'Salva veicolo';
+
+  @override
+  String get thisFieldIsRequired => 'Questo campo è obbligatorio.';
+
+  @override
+  String get enterWholeNumber => 'Inserisci un numero intero.';
+
+  @override
+  String enterFieldValue(String field) {
+    return 'Inserisci $field.';
+  }
+
+  @override
+  String get noVehiclesYet => 'Nessun veicolo';
+
+  @override
+  String get vehiclesEmptyHint => 'I tuoi veicoli appariranno qui.';
+
+  @override
+  String get couldNotLoadVehicles => 'Impossibile caricare i veicoli.';
+
+  @override
+  String vehicleListSubtitle(int year, String plate, int odometer) {
+    return '$year · $plate\nChilometraggio iniziale: $odometer';
+  }
+
+  @override
+  String get vehicleDetails => 'Dettagli del veicolo';
+
+  @override
+  String get vehicleNotFound => 'Veicolo non trovato.';
+
+  @override
+  String get couldNotLoadVehicleDetails =>
+      'Impossibile caricare i dettagli del veicolo.';
+
+  @override
+  String get vehicleTab => 'Veicolo';
+
+  @override
+  String get fuelLogsTab => 'Rifornimenti';
+
+  @override
+  String get maintenanceTab => 'Manutenzione';
+
+  @override
+  String get addOdometerLog => 'Aggiungi rilevazione del chilometraggio';
+
+  @override
+  String couldNotSaveOdometerLog(String error) {
+    return 'Impossibile salvare la rilevazione del chilometraggio: $error';
+  }
+
+  @override
+  String get odometerValue => 'Chilometraggio';
+
+  @override
+  String get enterOdometerValue => 'Inserisci il chilometraggio.';
+
+  @override
+  String get saveOdometerLog => 'Salva rilevazione';
+
+  @override
+  String get fuelStatistics => 'Statistiche sui consumi';
+
+  @override
+  String get totalFuelUsed => 'Carburante totale utilizzato';
+
+  @override
+  String litresValue(String value) {
+    return '$value L';
+  }
+
+  @override
+  String get fuelConsumption => 'Consumo di carburante';
+
+  @override
+  String litresPerKilometerValue(String value) {
+    return '$value L/km';
+  }
+
+  @override
+  String get fuelEfficiency => 'Efficienza dei consumi';
+
+  @override
+  String kilometersPerLitreValue(String value) {
+    return '$value km/L';
+  }
+
+  @override
+  String get fuelCostPerKilometer => 'Costo del carburante per km';
+
+  @override
+  String get notAvailable => 'Non disponibile';
+
+  @override
+  String get addMaintenanceRecord => 'Aggiungi intervento di manutenzione';
+
+  @override
+  String maintenanceHistorySubtitle(String date, String note) {
+    return '$date · $note';
+  }
+
+  @override
+  String get noMaintenanceRecordsYet => 'Nessun intervento di manutenzione';
+
+  @override
+  String get maintenanceEmptyHint =>
+      'Aggiungi un intervento per tenere traccia della manutenzione del veicolo.';
+
+  @override
+  String get couldNotLoadMaintenanceHistory =>
+      'Impossibile caricare la cronologia della manutenzione.';
+
+  @override
+  String couldNotSaveMaintenanceRecord(String error) {
+    return 'Impossibile salvare l\'intervento di manutenzione: $error';
+  }
+
+  @override
+  String get category => 'Categoria';
+
+  @override
+  String get note => 'Nota';
+
+  @override
+  String get cost => 'Costo';
+
+  @override
+  String get saveMaintenanceRecord => 'Salva intervento';
+
+  @override
+  String get enterCategory => 'Inserisci una categoria.';
+
+  @override
+  String get enterNote => 'Inserisci una nota.';
+
+  @override
+  String get enterValidCost => 'Inserisci un costo valido.';
+
+  @override
+  String get enterNonNegativeCost => 'Inserisci un costo non negativo.';
+
+  @override
+  String get date => 'Data';
+
+  @override
+  String get attachments => 'Allegati';
+
+  @override
+  String get noAttachments => 'Nessun allegato';
+}

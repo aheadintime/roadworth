@@ -1,0 +1,836 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_it.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('it'),
+  ];
+
+  /// No description provided for @addFuelLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Add fuel log'**
+  String get addFuelLog;
+
+  /// No description provided for @fuelLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {litres} L'**
+  String fuelLogTitle(String date, String litres);
+
+  /// No description provided for @fuelLogOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer: {value}'**
+  String fuelLogOdometer(int value);
+
+  /// No description provided for @noFuelLogsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No fuel logs yet'**
+  String get noFuelLogsYet;
+
+  /// No description provided for @addFuelFillUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a fill-up to start tracking fuel usage.'**
+  String get addFuelFillUpHint;
+
+  /// No description provided for @couldNotLoadFuelLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load fuel logs.'**
+  String get couldNotLoadFuelLogs;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @couldNotSaveFuelLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save fuel log: {error}'**
+  String couldNotSaveFuelLog(String error);
+
+  /// No description provided for @addFuelLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add fuel log'**
+  String get addFuelLogTitle;
+
+  /// No description provided for @currentOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Current odometer'**
+  String get currentOdometer;
+
+  /// No description provided for @amountOfLitres.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount of litres'**
+  String get amountOfLitres;
+
+  /// No description provided for @totalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cost'**
+  String get totalCost;
+
+  /// No description provided for @currencyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency code'**
+  String get currencyCode;
+
+  /// No description provided for @saveFuelLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save fuel log'**
+  String get saveFuelLog;
+
+  /// No description provided for @enterValidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get enterValidNumber;
+
+  /// No description provided for @enterValueGreaterThanZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value greater than zero.'**
+  String get enterValueGreaterThanZero;
+
+  /// No description provided for @enterNonNegativeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a non-negative value.'**
+  String get enterNonNegativeValue;
+
+  /// No description provided for @authenticationErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication error'**
+  String get authenticationErrorTitle;
+
+  /// No description provided for @couldNotSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in: {error}'**
+  String couldNotSignIn(String error);
+
+  /// No description provided for @signedInSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in successfully.'**
+  String get signedInSuccessfully;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @enterUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username.'**
+  String get enterUsername;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get enterPassword;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car, under control'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your vehicle details, fuel logs, and maintenance history together in one place.'**
+  String get onboardingDescription;
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @createAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountTitle;
+
+  /// No description provided for @createYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createYourAccount;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @enterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email.'**
+  String get enterEmail;
+
+  /// No description provided for @registrationToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration token'**
+  String get registrationToken;
+
+  /// No description provided for @enterRegistrationToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a registration token.'**
+  String get enterRegistrationToken;
+
+  /// No description provided for @invalidRegistrationToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid registration token.'**
+  String get invalidRegistrationToken;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @confirmYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password.'**
+  String get confirmYourPassword;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @accountCreatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. You can now sign in.'**
+  String get accountCreatedMessage;
+
+  /// No description provided for @couldNotCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create account: {error}'**
+  String couldNotCreateAccount(String error);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @defaultCurrencySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency saved.'**
+  String get defaultCurrencySaved;
+
+  /// No description provided for @couldNotSaveCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save currency: {error}'**
+  String couldNotSaveCurrency(String error);
+
+  /// No description provided for @couldNotLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not log out: {error}'**
+  String couldNotLogOut(String error);
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @accountDeletionUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion is not available yet because it requires a secure server-side service. No account data will be deleted.'**
+  String get accountDeletionUnavailable;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @appLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get appLanguage;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italiano'**
+  String get languageItalian;
+
+  /// No description provided for @defaultCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get defaultCurrency;
+
+  /// No description provided for @defaultCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your preferred currency.'**
+  String get defaultCurrencyHint;
+
+  /// No description provided for @saveCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Save currency'**
+  String get saveCurrency;
+
+  /// No description provided for @loggingOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out...'**
+  String get loggingOut;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @vehiclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get vehiclesTitle;
+
+  /// No description provided for @profileTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTooltip;
+
+  /// No description provided for @refreshVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh vehicles'**
+  String get refreshVehicles;
+
+  /// No description provided for @addVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get addVehicle;
+
+  /// No description provided for @couldNotSaveVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save vehicle: {error}'**
+  String couldNotSaveVehicle(String error);
+
+  /// No description provided for @make.
+  ///
+  /// In en, this message translates to:
+  /// **'Make'**
+  String get make;
+
+  /// No description provided for @model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get model;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get year;
+
+  /// No description provided for @plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate'**
+  String get plate;
+
+  /// No description provided for @vin.
+  ///
+  /// In en, this message translates to:
+  /// **'VIN'**
+  String get vin;
+
+  /// No description provided for @startingOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting odometer'**
+  String get startingOdometer;
+
+  /// No description provided for @nicknameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname (optional)'**
+  String get nicknameOptional;
+
+  /// No description provided for @saveVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save vehicle'**
+  String get saveVehicle;
+
+  /// No description provided for @thisFieldIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get thisFieldIsRequired;
+
+  /// No description provided for @enterWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get enterWholeNumber;
+
+  /// No description provided for @enterFieldValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {field}.'**
+  String enterFieldValue(String field);
+
+  /// No description provided for @noVehiclesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles yet'**
+  String get noVehiclesYet;
+
+  /// No description provided for @vehiclesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vehicles will appear here.'**
+  String get vehiclesEmptyHint;
+
+  /// No description provided for @couldNotLoadVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load vehicles.'**
+  String get couldNotLoadVehicles;
+
+  /// No description provided for @vehicleListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} · {plate}\nStarting odometer: {odometer}'**
+  String vehicleListSubtitle(int year, String plate, int odometer);
+
+  /// No description provided for @vehicleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle details'**
+  String get vehicleDetails;
+
+  /// No description provided for @vehicleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle not found.'**
+  String get vehicleNotFound;
+
+  /// No description provided for @couldNotLoadVehicleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load vehicle details.'**
+  String get couldNotLoadVehicleDetails;
+
+  /// No description provided for @vehicleTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleTab;
+
+  /// No description provided for @fuelLogsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel logs'**
+  String get fuelLogsTab;
+
+  /// No description provided for @maintenanceTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get maintenanceTab;
+
+  /// No description provided for @addOdometerLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Add odometer log'**
+  String get addOdometerLog;
+
+  /// No description provided for @couldNotSaveOdometerLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save odometer log: {error}'**
+  String couldNotSaveOdometerLog(String error);
+
+  /// No description provided for @odometerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer value'**
+  String get odometerValue;
+
+  /// No description provided for @enterOdometerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an odometer value.'**
+  String get enterOdometerValue;
+
+  /// No description provided for @saveOdometerLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save odometer log'**
+  String get saveOdometerLog;
+
+  /// No description provided for @fuelStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel statistics'**
+  String get fuelStatistics;
+
+  /// No description provided for @totalFuelUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Total fuel used'**
+  String get totalFuelUsed;
+
+  /// No description provided for @litresValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} L'**
+  String litresValue(String value);
+
+  /// No description provided for @fuelConsumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel consumption'**
+  String get fuelConsumption;
+
+  /// No description provided for @litresPerKilometerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} L/km'**
+  String litresPerKilometerValue(String value);
+
+  /// No description provided for @fuelEfficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel efficiency'**
+  String get fuelEfficiency;
+
+  /// No description provided for @kilometersPerLitreValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km/L'**
+  String kilometersPerLitreValue(String value);
+
+  /// No description provided for @fuelCostPerKilometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel cost per km'**
+  String get fuelCostPerKilometer;
+
+  /// No description provided for @notAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get notAvailable;
+
+  /// No description provided for @addMaintenanceRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add maintenance record'**
+  String get addMaintenanceRecord;
+
+  /// No description provided for @maintenanceHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {note}'**
+  String maintenanceHistorySubtitle(String date, String note);
+
+  /// No description provided for @noMaintenanceRecordsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance records yet'**
+  String get noMaintenanceRecordsYet;
+
+  /// No description provided for @maintenanceEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a record to keep track of vehicle maintenance.'**
+  String get maintenanceEmptyHint;
+
+  /// No description provided for @couldNotLoadMaintenanceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load maintenance history.'**
+  String get couldNotLoadMaintenanceHistory;
+
+  /// No description provided for @couldNotSaveMaintenanceRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save maintenance record: {error}'**
+  String couldNotSaveMaintenanceRecord(String error);
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// No description provided for @cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get cost;
+
+  /// No description provided for @saveMaintenanceRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Save maintenance record'**
+  String get saveMaintenanceRecord;
+
+  /// No description provided for @enterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a category.'**
+  String get enterCategory;
+
+  /// No description provided for @enterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a note.'**
+  String get enterNote;
+
+  /// No description provided for @enterValidCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid cost.'**
+  String get enterValidCost;
+
+  /// No description provided for @enterNonNegativeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a non-negative cost.'**
+  String get enterNonNegativeCost;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @attachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get attachments;
+
+  /// No description provided for @noAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments'**
+  String get noAttachments;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'it'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'it':
+      return AppLocalizationsIt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

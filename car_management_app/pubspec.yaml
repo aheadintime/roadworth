@@ -1,0 +1,66 @@
+name: car_management_app
+description: "Keep your vehicle details, fuel logs, and maintenance history together in one place."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  dart_mappable: ^4.11.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  material_ui: ^1.11.1
+  money2: ^6.3.1
+  riverpod_annotation: ^4.0.8
+  car_management_data:
+    path: ../car_management_data
+  car_management_repository:
+    path: ../car_management_repository
+  car_management_authentication:
+    path: ../car_management_authentication
+  car_management_supabase:
+    path: ../car_management_supabase
+  supabase_flutter: ^2.18.3
+  crypto: ^3.0.8
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  dart_mappable_builder: ^4.11.0
+  riverpod_generator: ^4.0.10
+  flutter_launcher_icons: ^0.14.4
+  golden_toolkit: ^0.15.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - app_icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "app_icon.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "app_icon.png"
+  web:
+    generate: true
+    image_path: "app_icon.png"
+    background_color: "#FFFFFF"
+    theme_color: "#FFFFFF"
+  windows:
+    generate: true
+    image_path: "app_icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "app_icon.png"
