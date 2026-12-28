@@ -11,22 +11,27 @@ permissions:
 jobs:
   test:
     name: Test ${{ matrix.package }}
-    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - package: car_management_authentication
             runner: dart
+            os: ubuntu-latest
           - package: car_management_data
             runner: dart
+            os: ubuntu-latest
           - package: car_management_repository
             runner: dart
+            os: ubuntu-latest
           - package: car_management_supabase
             runner: flutter
+            os: ubuntu-latest
           - package: car_management_app
             runner: flutter
+            os: windows-latest
 
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

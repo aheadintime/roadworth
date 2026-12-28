@@ -81,6 +81,7 @@ void main() {
           builder: (context, ref, _) => MaterialApp(
             locale: ref.watch(appLocaleProvider),
             theme: ThemeData(
+              platform: TargetPlatform.android,
               floatingActionButtonTheme: const FloatingActionButtonThemeData(
                 elevation: 0,
                 focusElevation: 0,
