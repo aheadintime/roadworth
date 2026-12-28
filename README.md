@@ -187,6 +187,9 @@ uploads a combined report with package totals as a downloadable artifact.
 
 ## GitHub Pages Deployment
 
+Try the [RoadWorth web app](https://aheadintime.github.io/roadworth/) in your
+browser.
+
 The web app is built and published to the `gh-pages` branch when a pushed tag
 points to a commit on `main`, or when manually started from a commit on `main`.
 For example:
