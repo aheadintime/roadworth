@@ -13,55 +13,63 @@ def parse_machine_output(output):
     tests = {}
     suites = {}
 
+    def events_from(value):
+        if isinstance(value, dict):
+            yield value
+        elif isinstance(value, list):
+            for item in value:
+                yield from events_from(item)
+
     for line in output.splitlines():
         line = line.strip()
         if not line:
             continue
         try:
-            event = json.loads(line)
+            decoded = json.loads(line)
         except json.JSONDecodeError:
             continue
 
-        event_type = event.get("type")
+        for event in events_from(decoded):
+            event_type = event.get("type")
 
-        if event_type == "suite":
-            suite = event.get("suite", {})
-            suites[suite["id"]] = suite.get("path", "unknown")
-        elif event_type == "testStart":
-            test = event.get("test", {})
-            test_id = test["id"]
-            test_name = test.get("name", "unknown")
-            if test_name.startswith("loading ") or test_name.startswith("loading"):
-                continue
-            tests[test_id] = {
-                "name": test_name,
-                "suite": suites.get(test.get("suiteID"), "unknown"),
-                "result": "failure",
-                "skipped": False,
-                "errors": [],
-            }
-        elif event_type == "error":
-            test_id = event.get("testID")
-            if test_id in tests:
-                tests[test_id]["errors"].append(
-                    event.get("error", "Unknown test error")
-                )
-                if event.get("isFailure"):
-                    tests[test_id]["result"] = "failure"
-                else:
-                    tests[test_id]["result"] = "error"
-        elif event_type == "testDone":
-            test_id = event.get("testID")
-            if test_id not in tests:
-                continue
-            test = tests[test_id]
-            test["skipped"] = bool(event.get("skipped"))
-            if test["skipped"]:
-                test["result"] = "skipped"
-            elif event.get("result") == "success":
-                test["result"] = "success"
-            elif event.get("result") == "error":
-                test["result"] = "error"
+            if event_type == "suite":
+                suite = event.get("suite", {})
+                suites[suite["id"]] = suite.get("path", "unknown")
+            elif event_type == "testStart":
+                test = event.get("test", {})
+                test_id = test["id"]
+                test_name = test.get("name", "unknown")
+                if test_name.startswith("loading"):
+                    continue
+                tests[test_id] = {
+                    "name": test_name,
+                    "suite": suites.get(test.get("suiteID"), "unknown"),
+                    "result": "failure",
+                    "skipped": False,
+                    "errors": [],
+                }
+            elif event_type == "error":
+                test_id = event.get("testID")
+                if test_id in tests:
+                    tests[test_id]["errors"].append(
+                        event.get("error", "Unknown test error")
+                    )
+                    if event.get("isFailure"):
+                        tests[test_id]["result"] = "failure"
+                    else:
+                        tests[test_id]["result"] = "error"
+            elif event_type == "testDone":
+                test_id = event.get("testID")
+                if test_id not in tests:
+                    continue
+                test = tests[test_id]
+                test["skipped"] = bool(event.get("skipped"))
+                if test["skipped"]:
+                    test["result"] = "skipped"
+                elif event.get("result") == "success":
+                    test["result"] = "success"
+                elif event.get("result") == "error":
+                    test["result"] = "error"
 
     return tests
 

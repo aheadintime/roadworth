@@ -52,7 +52,13 @@ jobs:
             --runner "${{ matrix.runner }}"
           test_status=$?
 
-          cat "${{ matrix.package }}/.github-test-results/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          summary="${{ matrix.package }}/.github-test-results/summary.md"
+          if [[ -f "$summary" ]]; then
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## ${{ matrix.package }}: FAILED" >> "$GITHUB_STEP_SUMMARY"
+            echo "No package summary was generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit $test_status
 
       - name: Upload test report
