@@ -1,5 +1,10 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
+import {
+  type NotificationLanguageCode,
+  odometerReminderCopy,
+  scheduledReminderCopy,
+} from "./locales.ts";
 
 type VehicleRow = {
   id: string;
@@ -32,7 +37,7 @@ type SubscriptionRow = {
   endpoint: string;
   p256dh: string;
   auth: string;
-  language_code: "en" | "it";
+  language_code: NotificationLanguageCode;
 };
 
 type PushPayload = {
@@ -142,10 +147,12 @@ Deno.serve(async (request) => {
         type: "maintenance_due",
         dedupeKey,
         buildPayload: (languageCode) => ({
-          title: languageCode === "it"
-            ? `Promemoria in scadenza: ${schedule.category}`
-            : `Reminder due: ${schedule.category}`,
-          body: maintenanceBody(schedule, languageCode),
+          ...scheduledReminderCopy(languageCode, {
+            category: schedule.category,
+            note: schedule.note,
+            dueDate: schedule.due_date,
+            dueOdometer: schedule.due_odometer,
+          }),
           tag: dedupeKey,
           url: appUrl(),
         }),
@@ -186,12 +193,7 @@ Deno.serve(async (request) => {
         type: "odometer_inactive",
         dedupeKey,
         buildPayload: (languageCode) => ({
-          title: languageCode === "it"
-            ? "Aggiorna il chilometraggio"
-            : "Update your odometer",
-          body: languageCode === "it"
-            ? `Non aggiorni il chilometraggio di ${vehicleName} da più di una settimana.`
-            : `${vehicleName} has not had a mileage update in over a week.`,
+          ...odometerReminderCopy(languageCode, vehicleName),
           tag: dedupeKey,
           url: appUrl(),
         }),
@@ -264,35 +266,6 @@ function groupReadings(readings: ReadingRow[]) {
     });
   }
   return grouped;
-}
-
-function maintenanceBody(
-  schedule: ScheduleRow,
-  languageCode: SubscriptionRow["language_code"],
-): string {
-  const thresholds = [
-    ...(schedule.due_date
-      ? [
-        languageCode === "it"
-          ? `entro il ${
-            new Date(schedule.due_date).toLocaleDateString("it-IT")
-          }`
-          : `by ${new Date(schedule.due_date).toLocaleDateString("en-US")}`,
-      ]
-      : []),
-    ...(schedule.due_odometer !== null
-      ? [
-        languageCode === "it"
-          ? `a ${schedule.due_odometer} km`
-          : `at ${schedule.due_odometer} km`,
-      ]
-      : []),
-  ];
-  const details = thresholds.length ? ` (${thresholds.join(" / ")})` : "";
-  const note = schedule.note.trim();
-  return languageCode === "it"
-    ? `${note || "È ora di programmare questo intervento."}${details}`
-    : `${note || "It is time to schedule this service."}${details}`;
 }
 
 function appUrl(): string {
