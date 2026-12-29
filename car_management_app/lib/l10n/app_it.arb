@@ -113,8 +113,48 @@
   "loggingOut": "Disconnessione in corso...",
   "logOut": "Esci",
   "vehiclesTitle": "Veicoli",
+  "schedulesTitle": "Programmi",
+  "refreshSchedules": "Aggiorna programmi",
   "profileTooltip": "Profilo",
   "refreshVehicles": "Aggiorna veicoli",
+  "notificationsTitle": "Notifiche",
+  "refreshNotifications": "Aggiorna notifiche",
+  "noNotifications": "Nessuna notifica",
+  "notificationsEmptyHint": "Qui appariranno i promemoria programmati e di chilometraggio.",
+  "couldNotLoadNotifications": "Impossibile caricare le notifiche.",
+  "notificationActionFailed": "Impossibile aprire la notifica: {error}",
+  "@notificationActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMaintenanceTitle": "Promemoria in scadenza: {category}",
+  "@notificationMaintenanceTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMaintenanceBody": "Veicolo: {vehicle}",
+  "@notificationMaintenanceBody": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationOdometerTitle": "Aggiorna il chilometraggio",
+  "notificationOdometerBody": "Non aggiorni il chilometraggio di {vehicle} da più di una settimana.",
+  "@notificationOdometerBody": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
   "addVehicle": "Aggiungi veicolo",
   "couldNotSaveVehicle": "Impossibile salvare il veicolo: {error}",
   "@couldNotSaveVehicle": {
@@ -241,11 +281,11 @@
   "date": "Data",
   "attachments": "Allegati",
   "noAttachments": "Nessun allegato",
-  "maintenanceSchedulesTab": "Programmazione",
+  "maintenanceSchedulesTab": "Programmi",
   "maintenanceHistoryTab": "Cronologia",
-  "addMaintenanceSchedule": "Programma manutenzione",
-  "editMaintenanceSchedule": "Modifica programma manutenzione",
-  "deleteMaintenanceSchedule": "Elimina programma manutenzione",
+  "addMaintenanceSchedule": "Aggiungi programma",
+  "editMaintenanceSchedule": "Modifica programma",
+  "deleteMaintenanceSchedule": "Elimina programma",
   "deleteMaintenanceSchedulePrompt": "Eliminare il programma per {category}?",
   "@deleteMaintenanceSchedulePrompt": {
     "placeholders": {
@@ -254,13 +294,31 @@
       }
     }
   },
-  "noMaintenanceSchedules": "Nessuna manutenzione programmata",
-  "maintenanceScheduleHint": "Pianifica il prossimo intervento per data, chilometraggio o entrambi.",
+  "noMaintenanceSchedules": "Nessun programma",
+  "maintenanceScheduleHint": "Programma manutenzione, bollo, assicurazione e altri promemoria per il veicolo.",
+  "scheduleVehicle": "Veicolo",
+  "scheduleType": "Tipo di promemoria",
+  "scheduleName": "Titolo del promemoria",
+  "scheduleTypeMaintenance": "Manutenzione",
+  "scheduleTypeVehicleTax": "Bollo auto",
+  "scheduleTypeInsurance": "Assicurazione",
+  "scheduleTypeCustom": "Altro",
+  "scheduleRepeatMonths": "Ripeti ogni (mesi)",
+  "scheduleNeedsVehicle": "Seleziona un veicolo per il programma.",
+  "scheduleNeedsDueDate": "Imposta una data di scadenza per questo promemoria.",
+  "scheduleCompletionPrompt": "Segnare {category} come completato?",
+  "@scheduleCompletionPrompt": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceDueDate": "Data prevista",
   "maintenanceDueOdometer": "Chilometraggio previsto (km)",
   "noDueDate": "Non impostata",
   "clearDate": "Rimuovi data",
-  "maintenanceRepeatHint": "Lascia vuoti gli intervalli per un intervento singolo.",
+  "maintenanceRepeatHint": "Lascia vuoti gli intervalli per un promemoria singolo. Bollo e assicurazione vengono impostati annualmente.",
   "maintenanceRepeatDays": "Ripeti ogni (giorni)",
   "maintenanceRepeatOdometer": "Ripeti ogni (km)",
   "maintenanceScheduleNeedsThreshold": "Imposta una data, un chilometraggio o entrambi.",
@@ -272,8 +330,8 @@
   "maintenanceCompleted": "Completata",
   "recurringMaintenance": "Ricorrente",
   "completeMaintenance": "Segna come completata",
-  "couldNotLoadMaintenanceSchedules": "Impossibile caricare i programmi di manutenzione.",
-  "maintenanceScheduleActionFailed": "Impossibile aggiornare il programma di manutenzione: {error}",
+  "couldNotLoadMaintenanceSchedules": "Impossibile caricare i programmi.",
+  "maintenanceScheduleActionFailed": "Impossibile aggiornare il programma: {error}",
   "@maintenanceScheduleActionFailed": {
     "placeholders": {
       "error": {

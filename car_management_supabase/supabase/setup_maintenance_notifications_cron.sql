@@ -20,7 +20,8 @@ select cron.schedule(
           where name = 'supabase_service_role_key'
         )
       ),
-      body := '{}'::jsonb
+      body := '{}'::jsonb,
+      timeout_milliseconds := 60000
     );
   $job$
 );

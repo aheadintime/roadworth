@@ -464,6 +464,18 @@ abstract class AppLocalizations {
   /// **'Vehicles'**
   String get vehiclesTitle;
 
+  /// No description provided for @schedulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get schedulesTitle;
+
+  /// No description provided for @refreshSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh schedules'**
+  String get refreshSchedules;
+
   /// No description provided for @profileTooltip.
   ///
   /// In en, this message translates to:
@@ -475,6 +487,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refresh vehicles'**
   String get refreshVehicles;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @refreshNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh notifications'**
+  String get refreshNotifications;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotifications;
+
+  /// No description provided for @notificationsEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled and mileage reminders will appear here.'**
+  String get notificationsEmptyHint;
+
+  /// No description provided for @couldNotLoadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get couldNotLoadNotifications;
+
+  /// No description provided for @notificationActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open notification: {error}'**
+  String notificationActionFailed(String error);
+
+  /// No description provided for @notificationMaintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder due: {category}'**
+  String notificationMaintenanceTitle(String category);
+
+  /// No description provided for @notificationMaintenanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle: {vehicle}'**
+  String notificationMaintenanceBody(String vehicle);
+
+  /// No description provided for @notificationOdometerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your odometer'**
+  String get notificationOdometerTitle;
+
+  /// No description provided for @notificationOdometerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle} has not had a mileage update in over a week.'**
+  String notificationOdometerBody(String vehicle);
 
   /// No description provided for @addVehicle.
   ///
@@ -803,7 +875,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenanceSchedulesTab.
   ///
   /// In en, this message translates to:
-  /// **'Schedule'**
+  /// **'Schedules'**
   String get maintenanceSchedulesTab;
 
   /// No description provided for @maintenanceHistoryTab.
@@ -815,19 +887,19 @@ abstract class AppLocalizations {
   /// No description provided for @addMaintenanceSchedule.
   ///
   /// In en, this message translates to:
-  /// **'Schedule maintenance'**
+  /// **'Add schedule'**
   String get addMaintenanceSchedule;
 
   /// No description provided for @editMaintenanceSchedule.
   ///
   /// In en, this message translates to:
-  /// **'Edit maintenance schedule'**
+  /// **'Edit schedule'**
   String get editMaintenanceSchedule;
 
   /// No description provided for @deleteMaintenanceSchedule.
   ///
   /// In en, this message translates to:
-  /// **'Delete maintenance schedule'**
+  /// **'Delete schedule'**
   String get deleteMaintenanceSchedule;
 
   /// No description provided for @deleteMaintenanceSchedulePrompt.
@@ -839,14 +911,80 @@ abstract class AppLocalizations {
   /// No description provided for @noMaintenanceSchedules.
   ///
   /// In en, this message translates to:
-  /// **'No maintenance scheduled'**
+  /// **'No schedules yet'**
   String get noMaintenanceSchedules;
 
   /// No description provided for @maintenanceScheduleHint.
   ///
   /// In en, this message translates to:
-  /// **'Plan upcoming service by date, odometer, or both.'**
+  /// **'Schedule maintenance, tax, insurance, and other vehicle reminders.'**
   String get maintenanceScheduleHint;
+
+  /// No description provided for @scheduleVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get scheduleVehicle;
+
+  /// No description provided for @scheduleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder type'**
+  String get scheduleType;
+
+  /// No description provided for @scheduleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder title'**
+  String get scheduleName;
+
+  /// No description provided for @scheduleTypeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get scheduleTypeMaintenance;
+
+  /// No description provided for @scheduleTypeVehicleTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle tax'**
+  String get scheduleTypeVehicleTax;
+
+  /// No description provided for @scheduleTypeInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get scheduleTypeInsurance;
+
+  /// No description provided for @scheduleTypeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get scheduleTypeCustom;
+
+  /// No description provided for @scheduleRepeatMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (months)'**
+  String get scheduleRepeatMonths;
+
+  /// No description provided for @scheduleNeedsVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a vehicle for this schedule.'**
+  String get scheduleNeedsVehicle;
+
+  /// No description provided for @scheduleNeedsDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date for this reminder.'**
+  String get scheduleNeedsDueDate;
+
+  /// No description provided for @scheduleCompletionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {category} as completed?'**
+  String scheduleCompletionPrompt(String category);
 
   /// No description provided for @maintenanceDueDate.
   ///
@@ -875,7 +1013,7 @@ abstract class AppLocalizations {
   /// No description provided for @maintenanceRepeatHint.
   ///
   /// In en, this message translates to:
-  /// **'Leave repeat intervals blank for a one-time job.'**
+  /// **'Leave repeat intervals blank for a one-time reminder. Tax and insurance default to annual.'**
   String get maintenanceRepeatHint;
 
   /// No description provided for @maintenanceRepeatDays.
@@ -947,13 +1085,13 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotLoadMaintenanceSchedules.
   ///
   /// In en, this message translates to:
-  /// **'Could not load maintenance schedules.'**
+  /// **'Could not load schedules.'**
   String get couldNotLoadMaintenanceSchedules;
 
   /// No description provided for @maintenanceScheduleActionFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not update maintenance schedule: {error}'**
+  /// **'Could not update schedule: {error}'**
   String maintenanceScheduleActionFailed(String error);
 
   /// No description provided for @webPushNotificationsTitle.

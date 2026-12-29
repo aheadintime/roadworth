@@ -9,6 +9,8 @@ readings, and maintenance records together.
 - Record fuel volume, odometer value, date, and cost for each fill-up.
 - Review fuel usage and consumption statistics.
 - Track maintenance work, costs, notes, and attachments.
+- Schedule maintenance, vehicle tax, insurance, and custom reminders from the
+  main Schedules tab.
 - Set a preferred currency and choose English or Italian in profile settings.
 - Use the app on Android, iOS, web, Windows, macOS, and Linux.
 

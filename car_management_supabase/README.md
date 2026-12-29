@@ -156,13 +156,24 @@ vehicles and odometer/fuel logs. These timestamps support the weekly stale
 odometer reminder. It adds `complete_maintenance_schedule` to atomically
 record completed work and advance recurring schedules.
 
+The notification read-tracking migration adds per-user read state and grants
+authenticated users owner-scoped access to sent notification records. Apply it
+after the maintenance and web-push migration to use the app's notification
+inbox and unread badge.
+
+Apply
+[`supabase/migrations/20261230100000_generalize_vehicle_schedules.sql`](supabase/migrations/20261230100000_generalize_vehicle_schedules.sql)
+after the notification read-tracking migration. It adds maintenance, tax,
+insurance, and custom reminder types; completing non-maintenance reminders
+does not create maintenance-history entries.
+
 ### Scheduled browser notifications
 
 The dispatcher lives in
 [`supabase/functions/dispatch-maintenance-notifications/`](supabase/functions/dispatch-maintenance-notifications/).
 It sends push notifications for due schedules and vehicles without a recent
 reading. Follow the root
-[Maintenance Notifications setup](../README.md#maintenance-notifications) for
+[Schedules and Notifications setup](../README.md#schedules-and-notifications) for
 VAPID key generation, Edge Function secrets, browser configuration, and the
 hourly `pg_cron` job. Keep the VAPID private key and service-role key on the
 server only.

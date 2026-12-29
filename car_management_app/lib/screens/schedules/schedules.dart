@@ -1,5 +1,6 @@
 import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/models/maintenance_schedule.dart';
+import 'package:car_management_app/models/vehicle.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
@@ -8,64 +9,91 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class MaintenanceSchedulesTab extends ConsumerWidget {
-  const MaintenanceSchedulesTab({required this.vehicleId, super.key});
-
-  final String vehicleId;
+class SchedulesScreen extends ConsumerWidget {
+  const SchedulesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final schedules = ref.watch(maintenanceScheduleListProvider(vehicleId));
+    final schedules = ref.watch(allMaintenanceSchedulesProvider);
+    final vehicles = ref.watch(vehicleListProvider);
 
-    return Stack(
-      children: [
-        schedules.when(
-          data: (items) => items.isEmpty
-              ? _EmptyMaintenanceSchedules(vehicleId: vehicleId)
-              : _MaintenanceScheduleList(
-                  vehicleId: vehicleId,
-                  schedules: items,
-                ),
-          error: (error, stackTrace) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l10n.couldNotLoadMaintenanceSchedules),
-                  const SizedBox(height: 8),
-                  Text('$error', textAlign: TextAlign.center),
-                  TextButton(
-                    onPressed: () => ref.invalidate(
-                      maintenanceScheduleListProvider(vehicleId),
-                    ),
-                    child: Text(l10n.tryAgain),
-                  ),
-                ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.schedulesTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.refreshSchedules,
+            onPressed: () {
+              ref.invalidate(allMaintenanceSchedulesProvider);
+              ref.invalidate(vehicleListProvider);
+            },
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      floatingActionButton: vehicles.when(
+        data: (items) => items.isEmpty
+            ? null
+            : FloatingActionButton.extended(
+                onPressed: () => _openScheduleForm(context, ref, items),
+                icon: const Icon(Icons.add),
+                label: Text(l10n.addMaintenanceSchedule),
               ),
-            ),
+        error: (error, stackTrace) => null,
+        loading: () => null,
+      ),
+      body: schedules.when(
+        data: (items) => vehicles.when(
+          data: (vehicleItems) => vehicleItems.isEmpty
+              ? Center(child: Text(l10n.scheduleNeedsVehicle))
+              : items.isEmpty
+              ? _EmptySchedules(hint: l10n.maintenanceScheduleHint)
+              : _ScheduleList(schedules: items, vehicles: vehicleItems),
+          error: (error, stackTrace) => _ScheduleLoadError(
+            error: error,
+            onRetry: () => ref.invalidate(vehicleListProvider),
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
         ),
-        Positioned(
-          right: 16,
-          bottom: 16,
-          child: FloatingActionButton.extended(
-            onPressed: () => _openScheduleForm(context, vehicleId),
-            icon: const Icon(Icons.add),
-            label: Text(l10n.addMaintenanceSchedule),
-          ),
+        error: (error, stackTrace) => _ScheduleLoadError(
+          error: error,
+          onRetry: () => ref.invalidate(allMaintenanceSchedulesProvider),
         ),
-      ],
+        loading: () => const Center(child: CircularProgressIndicator()),
+      ),
     );
   }
 }
 
-class _EmptyMaintenanceSchedules extends StatelessWidget {
-  const _EmptyMaintenanceSchedules({required this.vehicleId});
+class _EmptySchedules extends StatelessWidget {
+  const _EmptySchedules({required this.hint});
 
-  final String vehicleId;
+  final String hint;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.event_note_outlined, size: 48),
+          const SizedBox(height: 12),
+          Text(AppLocalizations.of(context).noMaintenanceSchedules),
+          const SizedBox(height: 4),
+          Text(hint, textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
+}
+
+class _ScheduleLoadError extends StatelessWidget {
+  const _ScheduleLoadError({required this.error, required this.onRetry});
+
+  final Object error;
+  final VoidCallback onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -76,11 +104,14 @@ class _EmptyMaintenanceSchedules extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.event_note_outlined, size: 48),
-            const SizedBox(height: 12),
-            Text(l10n.noMaintenanceSchedules),
-            const SizedBox(height: 4),
-            Text(l10n.maintenanceScheduleHint, textAlign: TextAlign.center),
+            Text(l10n.couldNotLoadMaintenanceSchedules),
+            const SizedBox(height: 8),
+            Text('$error', textAlign: TextAlign.center),
+            TextButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.tryAgain),
+            ),
           ],
         ),
       ),
@@ -88,19 +119,15 @@ class _EmptyMaintenanceSchedules extends StatelessWidget {
   }
 }
 
-class _MaintenanceScheduleList extends ConsumerWidget {
-  const _MaintenanceScheduleList({
-    required this.vehicleId,
-    required this.schedules,
-  });
+class _ScheduleList extends ConsumerWidget {
+  const _ScheduleList({required this.schedules, required this.vehicles});
 
-  final String vehicleId;
   final List<MaintenanceSchedule> schedules;
+  final List<Vehicle> vehicles;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final vehicle = ref.watch(vehicleDetailProvider(vehicleId)).value;
-    final currentOdometer = vehicle?.lastTrackedOdometer ?? 0;
+    final vehiclesById = {for (final vehicle in vehicles) vehicle.id: vehicle};
     final sortedSchedules = [...schedules]
       ..sort((first, second) {
         if (first.isActive != second.isActive) {
@@ -124,32 +151,30 @@ class _MaintenanceScheduleList extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
       itemCount: sortedSchedules.length,
       separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) => _MaintenanceScheduleCard(
-        vehicleId: vehicleId,
-        schedule: sortedSchedules[index],
-        currentOdometer: currentOdometer,
-      ),
+      itemBuilder: (context, index) {
+        final schedule = sortedSchedules[index];
+        final vehicle = vehiclesById[schedule.vehicleId];
+        if (vehicle == null) {
+          return const SizedBox.shrink();
+        }
+        return _ScheduleCard(schedule: schedule, vehicle: vehicle);
+      },
     );
   }
 }
 
-class _MaintenanceScheduleCard extends ConsumerWidget {
-  const _MaintenanceScheduleCard({
-    required this.vehicleId,
-    required this.schedule,
-    required this.currentOdometer,
-  });
+class _ScheduleCard extends ConsumerWidget {
+  const _ScheduleCard({required this.schedule, required this.vehicle});
 
-  final String vehicleId;
   final MaintenanceSchedule schedule;
-  final int currentOdometer;
+  final Vehicle vehicle;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final isDue = schedule.isDue(
       now: DateTime.now(),
-      currentOdometer: currentOdometer,
+      currentOdometer: vehicle.lastTrackedOdometer,
     );
     final dueText = <String>[
       if (schedule.dueDate case final date?)
@@ -158,6 +183,9 @@ class _MaintenanceScheduleCard extends ConsumerWidget {
         '${l10n.maintenanceDueOdometer}: $value',
       if (schedule.isRecurring) l10n.recurringMaintenance,
     ].join(' · ');
+    final vehicleName = vehicle.nickname.trim().isEmpty
+        ? '${vehicle.make} ${vehicle.model}'
+        : vehicle.nickname;
     final status = !schedule.isActive
         ? l10n.maintenanceCompleted
         : isDue
@@ -172,29 +200,32 @@ class _MaintenanceScheduleCard extends ConsumerWidget {
               child: Icon(
                 isDue
                     ? Icons.notification_important_outlined
-                    : Icons.build_outlined,
+                    : _scheduleIcon(schedule.scheduleType),
               ),
             ),
             title: Text(schedule.category),
             subtitle: Text(
               [
+                _scheduleTypeLabel(schedule.scheduleType, l10n),
+                vehicleName,
                 if (schedule.note.isNotEmpty) schedule.note,
                 if (dueText.isNotEmpty) dueText,
                 status,
               ].join('\n'),
             ),
-            isThreeLine: dueText.isNotEmpty && schedule.note.isNotEmpty,
+            isThreeLine: true,
             trailing: PopupMenuButton<String>(
               enabled: schedule.isActive,
               onSelected: (action) {
                 if (action == 'edit') {
                   _openScheduleForm(
                     context,
-                    vehicleId,
+                    ref,
+                    [vehicle],
                     initialSchedule: schedule,
                   );
                 } else if (action == 'delete') {
-                  _deleteSchedule(context, ref, vehicleId, schedule);
+                  _deleteSchedule(context, ref, schedule);
                 }
               },
               itemBuilder: (context) => [
@@ -216,7 +247,7 @@ class _MaintenanceScheduleCard extends ConsumerWidget {
                 padding: const EdgeInsets.only(right: 12, bottom: 8),
                 child: TextButton.icon(
                   onPressed: () =>
-                      _completeSchedule(context, ref, vehicleId, schedule),
+                      _completeSchedule(context, ref, schedule, vehicle),
                   icon: const Icon(Icons.check),
                   label: Text(l10n.completeMaintenance),
                 ),
@@ -228,26 +259,39 @@ class _MaintenanceScheduleCard extends ConsumerWidget {
   }
 }
 
+IconData _scheduleIcon(ScheduleType type) => switch (type) {
+  ScheduleType.maintenance => Icons.build_outlined,
+  ScheduleType.vehicleTax => Icons.receipt_long_outlined,
+  ScheduleType.insurance => Icons.shield_outlined,
+  ScheduleType.custom => Icons.event_note_outlined,
+};
+
+String _scheduleTypeLabel(ScheduleType type, AppLocalizations l10n) =>
+    switch (type) {
+      ScheduleType.maintenance => l10n.scheduleTypeMaintenance,
+      ScheduleType.vehicleTax => l10n.scheduleTypeVehicleTax,
+      ScheduleType.insurance => l10n.scheduleTypeInsurance,
+      ScheduleType.custom => l10n.scheduleTypeCustom,
+    };
+
 Future<void> _openScheduleForm(
   BuildContext context,
-  String vehicleId, {
+  WidgetRef ref,
+  List<Vehicle> vehicles, {
   MaintenanceSchedule? initialSchedule,
-}) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    builder: (context) => MaintenanceScheduleForm(
-      vehicleId: vehicleId,
-      initialSchedule: initialSchedule,
-    ),
-  );
-}
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (context) => _ScheduleForm(
+    vehicles: vehicles,
+    initialSchedule: initialSchedule,
+  ),
+);
 
 Future<void> _deleteSchedule(
   BuildContext context,
   WidgetRef ref,
-  String vehicleId,
   MaintenanceSchedule schedule,
 ) async {
   final l10n = AppLocalizations.of(context);
@@ -274,7 +318,7 @@ Future<void> _deleteSchedule(
 
   try {
     await ref.read(maintenanceScheduleRepositoryProvider).delete(schedule.id);
-    ref.invalidate(maintenanceScheduleListProvider(vehicleId));
+    _invalidateSchedules(ref, schedule.vehicleId);
   } catch (error) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -287,23 +331,47 @@ Future<void> _deleteSchedule(
 Future<void> _completeSchedule(
   BuildContext context,
   WidgetRef ref,
-  String vehicleId,
   MaintenanceSchedule schedule,
+  Vehicle vehicle,
 ) async {
   final l10n = AppLocalizations.of(context);
-  final completion = await showDialog<_CompletionDetails>(
-    context: context,
-    builder: (context) => _CompleteMaintenanceDialog(schedule: schedule),
-  );
+  _CompletionDetails? completion;
+  if (schedule.scheduleType == ScheduleType.maintenance) {
+    completion = await showDialog<_CompletionDetails>(
+      context: context,
+      builder: (context) => _CompleteMaintenanceDialog(schedule: schedule),
+    );
+  } else {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.completeMaintenance),
+        content: Text(l10n.scheduleCompletionPrompt(schedule.category)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.close),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.completeMaintenance),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      completion = _CompletionDetails(
+        cost: 0,
+        currency: ref.read(defaultCurrencyProvider).toUpperCase(),
+        note: schedule.note,
+      );
+    }
+  }
   if (completion == null) {
     return;
   }
 
   try {
-    final vehicle = await ref.read(vehicleDetailProvider(vehicleId).future);
-    if (vehicle == null) {
-      throw StateError('The vehicle no longer exists.');
-    }
     await ref
         .read(maintenanceScheduleRepositoryProvider)
         .complete(
@@ -314,9 +382,11 @@ Future<void> _completeSchedule(
           currency: completion.currency,
           note: completion.note,
         );
-    ref.invalidate(maintenanceScheduleListProvider(vehicleId));
-    ref.invalidate(maintenanceHistoryListProvider(vehicleId));
-    ref.invalidate(vehicleDetailProvider(vehicleId));
+    _invalidateSchedules(ref, schedule.vehicleId);
+    if (schedule.scheduleType == ScheduleType.maintenance) {
+      ref.invalidate(maintenanceHistoryListProvider(schedule.vehicleId));
+    }
+    ref.invalidate(vehicleDetailProvider(schedule.vehicleId));
   } catch (error) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -326,29 +396,31 @@ Future<void> _completeSchedule(
   }
 }
 
-class MaintenanceScheduleForm extends ConsumerStatefulWidget {
-  const MaintenanceScheduleForm({
-    required this.vehicleId,
-    this.initialSchedule,
-    super.key,
-  });
+void _invalidateSchedules(WidgetRef ref, String vehicleId) {
+  ref.invalidate(allMaintenanceSchedulesProvider);
+  ref.invalidate(maintenanceScheduleListProvider(vehicleId));
+}
 
-  final String vehicleId;
+class _ScheduleForm extends ConsumerStatefulWidget {
+  const _ScheduleForm({required this.vehicles, this.initialSchedule});
+
+  final List<Vehicle> vehicles;
   final MaintenanceSchedule? initialSchedule;
 
   @override
-  ConsumerState<MaintenanceScheduleForm> createState() =>
-      _MaintenanceScheduleFormState();
+  ConsumerState<_ScheduleForm> createState() => _ScheduleFormState();
 }
 
-class _MaintenanceScheduleFormState
-    extends ConsumerState<MaintenanceScheduleForm> {
+class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
   final _formKey = GlobalKey<FormState>();
   final _categoryController = TextEditingController();
   final _noteController = TextEditingController();
   final _odometerController = TextEditingController();
   final _repeatDaysController = TextEditingController();
+  final _repeatMonthsController = TextEditingController();
   final _repeatOdometerController = TextEditingController();
+  String? _selectedVehicleId;
+  ScheduleType _scheduleType = ScheduleType.maintenance;
   DateTime? _dueDate;
   bool _isSaving = false;
   String? _errorMessage;
@@ -357,11 +429,16 @@ class _MaintenanceScheduleFormState
   void initState() {
     super.initState();
     final schedule = widget.initialSchedule;
+    _selectedVehicleId = schedule?.vehicleId ??
+        (widget.vehicles.length == 1 ? widget.vehicles.single.id : null);
     if (schedule != null) {
+      _scheduleType = schedule.scheduleType;
       _categoryController.text = schedule.category;
       _noteController.text = schedule.note;
       _odometerController.text = schedule.dueOdometer?.toString() ?? '';
       _repeatDaysController.text = schedule.recurrenceDays?.toString() ?? '';
+      _repeatMonthsController.text =
+          schedule.recurrenceMonths?.toString() ?? '';
       _repeatOdometerController.text =
           schedule.recurrenceOdometer?.toString() ?? '';
       _dueDate = schedule.dueDate;
@@ -374,6 +451,7 @@ class _MaintenanceScheduleFormState
     _noteController.dispose();
     _odometerController.dispose();
     _repeatDaysController.dispose();
+    _repeatMonthsController.dispose();
     _repeatOdometerController.dispose();
     super.dispose();
   }
@@ -390,21 +468,52 @@ class _MaintenanceScheduleFormState
     }
   }
 
+  void _selectScheduleType(ScheduleType? type) {
+    if (type == null) {
+      return;
+    }
+    setState(() {
+      _scheduleType = type;
+      if ((type == ScheduleType.vehicleTax || type == ScheduleType.insurance) &&
+          _repeatMonthsController.text.trim().isEmpty) {
+        _repeatMonthsController.text = '12';
+      }
+    });
+  }
+
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) {
       return;
     }
-    final dueOdometer = int.tryParse(_odometerController.text.trim());
-    final recurrenceDays = int.tryParse(_repeatDaysController.text.trim());
-    final recurrenceOdometer = int.tryParse(
-      _repeatOdometerController.text.trim(),
-    );
+    final vehicleId = _selectedVehicleId;
+    if (vehicleId == null) {
+      setState(() => _errorMessage = l10n.scheduleNeedsVehicle);
+      return;
+    }
+    final dueOdometer = _scheduleType == ScheduleType.maintenance
+        ? int.tryParse(_odometerController.text.trim())
+        : null;
+    final recurrenceDays = _scheduleType == ScheduleType.maintenance
+        ? int.tryParse(_repeatDaysController.text.trim())
+        : null;
+    final recurrenceMonths = _scheduleType == ScheduleType.maintenance
+        ? null
+        : int.tryParse(_repeatMonthsController.text.trim());
+    final recurrenceOdometer =
+        _scheduleType == ScheduleType.maintenance
+        ? int.tryParse(_repeatOdometerController.text.trim())
+        : null;
+    if (_scheduleType != ScheduleType.maintenance && _dueDate == null) {
+      setState(() => _errorMessage = l10n.scheduleNeedsDueDate);
+      return;
+    }
     if (_dueDate == null && dueOdometer == null) {
       setState(() => _errorMessage = l10n.maintenanceScheduleNeedsThreshold);
       return;
     }
-    if (recurrenceDays != null && _dueDate == null) {
+    if ((recurrenceDays != null || recurrenceMonths != null) &&
+        _dueDate == null) {
       setState(() => _errorMessage = l10n.maintenanceRepeatNeedsDate);
       return;
     }
@@ -417,16 +526,17 @@ class _MaintenanceScheduleFormState
       _isSaving = true;
       _errorMessage = null;
     });
-
     final previous = widget.initialSchedule;
     final dto = MaintenanceScheduleDto(
       id: previous?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
-      vehicleId: widget.vehicleId,
+      vehicleId: vehicleId,
+      scheduleType: _scheduleType.value,
       category: _categoryController.text.trim(),
       note: _noteController.text.trim(),
       dueDate: _dueDate,
       dueOdometer: dueOdometer,
       recurrenceDays: recurrenceDays,
+      recurrenceMonths: recurrenceMonths,
       recurrenceOdometer: recurrenceOdometer,
       isActive: previous?.isActive ?? true,
       completedAt: previous?.completedAt,
@@ -439,7 +549,10 @@ class _MaintenanceScheduleFormState
       } else {
         await repository.update(previous.id, dto);
       }
-      ref.invalidate(maintenanceScheduleListProvider(widget.vehicleId));
+      _invalidateSchedules(ref, vehicleId);
+      if (previous != null && previous.vehicleId != vehicleId) {
+        ref.invalidate(maintenanceScheduleListProvider(previous.vehicleId));
+      }
       if (mounted) {
         Navigator.of(context).pop();
       }
@@ -508,17 +621,51 @@ class _MaintenanceScheduleFormState
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              key: const ValueKey('schedule-vehicle'),
+              initialValue: _selectedVehicleId,
+              decoration: InputDecoration(labelText: l10n.scheduleVehicle),
+              items: widget.vehicles
+                  .map(
+                    (vehicle) => DropdownMenuItem(
+                      value: vehicle.id,
+                      child: Text(_vehicleName(vehicle)),
+                    ),
+                  )
+                  .toList(),
+              onChanged: widget.initialSchedule == null
+                  ? (value) => setState(() => _selectedVehicleId = value)
+                  : null,
+              validator: (value) =>
+                  value == null ? l10n.scheduleNeedsVehicle : null,
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<ScheduleType>(
+              key: const ValueKey('schedule-type'),
+              initialValue: _scheduleType,
+              decoration: InputDecoration(labelText: l10n.scheduleType),
+              items: ScheduleType.values
+                  .map(
+                    (type) => DropdownMenuItem(
+                      value: type,
+                      child: Text(_scheduleTypeLabel(type, l10n)),
+                    ),
+                  )
+                  .toList(),
+              onChanged: _selectScheduleType,
+            ),
+            const SizedBox(height: 12),
             TextFormField(
-              key: const ValueKey('maintenance-schedule-category'),
+              key: const ValueKey('schedule-category'),
               controller: _categoryController,
-              decoration: InputDecoration(labelText: l10n.category),
+              decoration: InputDecoration(labelText: l10n.scheduleName),
               validator: (value) => value == null || value.trim().isEmpty
                   ? l10n.enterCategory
                   : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
-              key: const ValueKey('maintenance-schedule-note'),
+              key: const ValueKey('schedule-note'),
               controller: _noteController,
               decoration: InputDecoration(labelText: l10n.note),
               minLines: 1,
@@ -526,7 +673,7 @@ class _MaintenanceScheduleFormState
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
-              key: const ValueKey('maintenance-schedule-date'),
+              key: const ValueKey('schedule-date'),
               onPressed: _isSaving ? null : _selectDate,
               icon: const Icon(Icons.calendar_today),
               label: Text('${l10n.maintenanceDueDate}: $dateText'),
@@ -541,32 +688,47 @@ class _MaintenanceScheduleFormState
                   child: Text(l10n.clearDate),
                 ),
               ),
-            const SizedBox(height: 8),
-            _numberField(
-              controller: _odometerController,
-              key: const ValueKey('maintenance-schedule-odometer'),
-              label: l10n.maintenanceDueOdometer,
-              validator: (value) => _validateOptionalOdometer(value, l10n),
-            ),
+            if (_scheduleType == ScheduleType.maintenance) ...[
+              const SizedBox(height: 8),
+              _numberField(
+                controller: _odometerController,
+                key: const ValueKey('schedule-odometer'),
+                label: l10n.maintenanceDueOdometer,
+                validator: (value) => _validateOptionalOdometer(value, l10n),
+              ),
+            ],
             const SizedBox(height: 12),
             Text(
               l10n.maintenanceRepeatHint,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
-            _numberField(
-              controller: _repeatDaysController,
-              key: const ValueKey('maintenance-schedule-repeat-days'),
-              label: l10n.maintenanceRepeatDays,
-              validator: (value) => _validateOptionalPositiveInt(value, l10n),
-            ),
-            const SizedBox(height: 12),
-            _numberField(
-              controller: _repeatOdometerController,
-              key: const ValueKey('maintenance-schedule-repeat-odometer'),
-              label: l10n.maintenanceRepeatOdometer,
-              validator: (value) => _validateOptionalPositiveInt(value, l10n),
-            ),
+            if (_scheduleType == ScheduleType.maintenance)
+              _numberField(
+                controller: _repeatDaysController,
+                key: const ValueKey('schedule-repeat-days'),
+                label: l10n.maintenanceRepeatDays,
+                validator: (value) =>
+                    _validateOptionalPositiveInt(value, l10n),
+              )
+            else
+              _numberField(
+                controller: _repeatMonthsController,
+                key: const ValueKey('schedule-repeat-months'),
+                label: l10n.scheduleRepeatMonths,
+                validator: (value) =>
+                    _validateOptionalPositiveInt(value, l10n),
+              ),
+            if (_scheduleType == ScheduleType.maintenance) ...[
+              const SizedBox(height: 12),
+              _numberField(
+                controller: _repeatOdometerController,
+                key: const ValueKey('schedule-repeat-odometer'),
+                label: l10n.maintenanceRepeatOdometer,
+                validator: (value) =>
+                    _validateOptionalPositiveInt(value, l10n),
+              ),
+            ],
             if (_errorMessage != null) ...[
               const SizedBox(height: 8),
               Text(
@@ -596,17 +758,19 @@ class _MaintenanceScheduleFormState
     required Key key,
     required String label,
     required FormFieldValidator<String> validator,
-  }) {
-    return TextFormField(
-      key: key,
-      controller: controller,
-      decoration: InputDecoration(labelText: label),
-      keyboardType: TextInputType.number,
-      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      validator: validator,
-    );
-  }
+  }) => TextFormField(
+    key: key,
+    controller: controller,
+    decoration: InputDecoration(labelText: label),
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    validator: validator,
+  );
 }
+
+String _vehicleName(Vehicle vehicle) => vehicle.nickname.trim().isEmpty
+    ? '${vehicle.make} ${vehicle.model}'
+    : vehicle.nickname;
 
 class _CompletionDetails {
   const _CompletionDetails({

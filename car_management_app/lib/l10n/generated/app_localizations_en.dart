@@ -209,10 +209,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehiclesTitle => 'Vehicles';
 
   @override
+  String get schedulesTitle => 'Schedules';
+
+  @override
+  String get refreshSchedules => 'Refresh schedules';
+
+  @override
   String get profileTooltip => 'Profile';
 
   @override
   String get refreshVehicles => 'Refresh vehicles';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get refreshNotifications => 'Refresh notifications';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyHint =>
+      'Scheduled and mileage reminders will appear here.';
+
+  @override
+  String get couldNotLoadNotifications => 'Could not load notifications.';
+
+  @override
+  String notificationActionFailed(String error) {
+    return 'Could not open notification: $error';
+  }
+
+  @override
+  String notificationMaintenanceTitle(String category) {
+    return 'Reminder due: $category';
+  }
+
+  @override
+  String notificationMaintenanceBody(String vehicle) {
+    return 'Vehicle: $vehicle';
+  }
+
+  @override
+  String get notificationOdometerTitle => 'Update your odometer';
+
+  @override
+  String notificationOdometerBody(String vehicle) {
+    return '$vehicle has not had a mileage update in over a week.';
+  }
 
   @override
   String get addVehicle => 'Add vehicle';
@@ -397,19 +442,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAttachments => 'No attachments';
 
   @override
-  String get maintenanceSchedulesTab => 'Schedule';
+  String get maintenanceSchedulesTab => 'Schedules';
 
   @override
   String get maintenanceHistoryTab => 'History';
 
   @override
-  String get addMaintenanceSchedule => 'Schedule maintenance';
+  String get addMaintenanceSchedule => 'Add schedule';
 
   @override
-  String get editMaintenanceSchedule => 'Edit maintenance schedule';
+  String get editMaintenanceSchedule => 'Edit schedule';
 
   @override
-  String get deleteMaintenanceSchedule => 'Delete maintenance schedule';
+  String get deleteMaintenanceSchedule => 'Delete schedule';
 
   @override
   String deleteMaintenanceSchedulePrompt(String category) {
@@ -417,11 +462,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get noMaintenanceSchedules => 'No maintenance scheduled';
+  String get noMaintenanceSchedules => 'No schedules yet';
 
   @override
   String get maintenanceScheduleHint =>
-      'Plan upcoming service by date, odometer, or both.';
+      'Schedule maintenance, tax, insurance, and other vehicle reminders.';
+
+  @override
+  String get scheduleVehicle => 'Vehicle';
+
+  @override
+  String get scheduleType => 'Reminder type';
+
+  @override
+  String get scheduleName => 'Reminder title';
+
+  @override
+  String get scheduleTypeMaintenance => 'Maintenance';
+
+  @override
+  String get scheduleTypeVehicleTax => 'Vehicle tax';
+
+  @override
+  String get scheduleTypeInsurance => 'Insurance';
+
+  @override
+  String get scheduleTypeCustom => 'Other';
+
+  @override
+  String get scheduleRepeatMonths => 'Repeat every (months)';
+
+  @override
+  String get scheduleNeedsVehicle => 'Select a vehicle for this schedule.';
+
+  @override
+  String get scheduleNeedsDueDate => 'Set a due date for this reminder.';
+
+  @override
+  String scheduleCompletionPrompt(String category) {
+    return 'Mark $category as completed?';
+  }
 
   @override
   String get maintenanceDueDate => 'Due date';
@@ -437,7 +517,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceRepeatHint =>
-      'Leave repeat intervals blank for a one-time job.';
+      'Leave repeat intervals blank for a one-time reminder. Tax and insurance default to annual.';
 
   @override
   String get maintenanceRepeatDays => 'Repeat every (days)';
@@ -476,12 +556,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get completeMaintenance => 'Mark complete';
 
   @override
-  String get couldNotLoadMaintenanceSchedules =>
-      'Could not load maintenance schedules.';
+  String get couldNotLoadMaintenanceSchedules => 'Could not load schedules.';
 
   @override
   String maintenanceScheduleActionFailed(String error) {
-    return 'Could not update maintenance schedule: $error';
+    return 'Could not update schedule: $error';
   }
 
   @override

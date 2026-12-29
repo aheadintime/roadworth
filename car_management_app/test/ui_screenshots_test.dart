@@ -81,6 +81,9 @@ void main() {
           odometerLogRepositoryProvider.overrideWithValue(
             odometerLogRepository,
           ),
+          notificationRepositoryProvider.overrideWithValue(
+            InMemoryNotificationRepository(),
+          ),
         ],
         child: Consumer(
           builder: (context, ref, _) => MaterialApp(

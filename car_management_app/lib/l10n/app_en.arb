@@ -113,8 +113,48 @@
   "loggingOut": "Logging out...",
   "logOut": "Log out",
   "vehiclesTitle": "Vehicles",
+  "schedulesTitle": "Schedules",
+  "refreshSchedules": "Refresh schedules",
   "profileTooltip": "Profile",
   "refreshVehicles": "Refresh vehicles",
+  "notificationsTitle": "Notifications",
+  "refreshNotifications": "Refresh notifications",
+  "noNotifications": "No notifications yet",
+  "notificationsEmptyHint": "Scheduled and mileage reminders will appear here.",
+  "couldNotLoadNotifications": "Could not load notifications.",
+  "notificationActionFailed": "Could not open notification: {error}",
+  "@notificationActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMaintenanceTitle": "Reminder due: {category}",
+  "@notificationMaintenanceTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationMaintenanceBody": "Vehicle: {vehicle}",
+  "@notificationMaintenanceBody": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationOdometerTitle": "Update your odometer",
+  "notificationOdometerBody": "{vehicle} has not had a mileage update in over a week.",
+  "@notificationOdometerBody": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
   "addVehicle": "Add vehicle",
   "couldNotSaveVehicle": "Could not save vehicle: {error}",
   "@couldNotSaveVehicle": {
@@ -241,11 +281,11 @@
   "date": "Date",
   "attachments": "Attachments",
   "noAttachments": "No attachments",
-  "maintenanceSchedulesTab": "Schedule",
+  "maintenanceSchedulesTab": "Schedules",
   "maintenanceHistoryTab": "History",
-  "addMaintenanceSchedule": "Schedule maintenance",
-  "editMaintenanceSchedule": "Edit maintenance schedule",
-  "deleteMaintenanceSchedule": "Delete maintenance schedule",
+  "addMaintenanceSchedule": "Add schedule",
+  "editMaintenanceSchedule": "Edit schedule",
+  "deleteMaintenanceSchedule": "Delete schedule",
   "deleteMaintenanceSchedulePrompt": "Delete the schedule for {category}?",
   "@deleteMaintenanceSchedulePrompt": {
     "placeholders": {
@@ -254,13 +294,31 @@
       }
     }
   },
-  "noMaintenanceSchedules": "No maintenance scheduled",
-  "maintenanceScheduleHint": "Plan upcoming service by date, odometer, or both.",
+  "noMaintenanceSchedules": "No schedules yet",
+  "maintenanceScheduleHint": "Schedule maintenance, tax, insurance, and other vehicle reminders.",
+  "scheduleVehicle": "Vehicle",
+  "scheduleType": "Reminder type",
+  "scheduleName": "Reminder title",
+  "scheduleTypeMaintenance": "Maintenance",
+  "scheduleTypeVehicleTax": "Vehicle tax",
+  "scheduleTypeInsurance": "Insurance",
+  "scheduleTypeCustom": "Other",
+  "scheduleRepeatMonths": "Repeat every (months)",
+  "scheduleNeedsVehicle": "Select a vehicle for this schedule.",
+  "scheduleNeedsDueDate": "Set a due date for this reminder.",
+  "scheduleCompletionPrompt": "Mark {category} as completed?",
+  "@scheduleCompletionPrompt": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceDueDate": "Due date",
   "maintenanceDueOdometer": "Due odometer (km)",
   "noDueDate": "Not set",
   "clearDate": "Clear date",
-  "maintenanceRepeatHint": "Leave repeat intervals blank for a one-time job.",
+  "maintenanceRepeatHint": "Leave repeat intervals blank for a one-time reminder. Tax and insurance default to annual.",
   "maintenanceRepeatDays": "Repeat every (days)",
   "maintenanceRepeatOdometer": "Repeat every (km)",
   "maintenanceScheduleNeedsThreshold": "Set a due date, odometer value, or both.",
@@ -272,8 +330,8 @@
   "maintenanceCompleted": "Completed",
   "recurringMaintenance": "Recurring",
   "completeMaintenance": "Mark complete",
-  "couldNotLoadMaintenanceSchedules": "Could not load maintenance schedules.",
-  "maintenanceScheduleActionFailed": "Could not update maintenance schedule: {error}",
+  "couldNotLoadMaintenanceSchedules": "Could not load schedules.",
+  "maintenanceScheduleActionFailed": "Could not update schedule: {error}",
   "@maintenanceScheduleActionFailed": {
     "placeholders": {
       "error": {
