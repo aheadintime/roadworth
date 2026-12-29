@@ -4,6 +4,7 @@ import 'package:car_management_app/models/vehicle.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:car_management_data/car_management_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -147,18 +148,21 @@ class _ScheduleList extends ConsumerWidget {
         return (first.dueOdometer ?? 0).compareTo(second.dueOdometer ?? 0);
       });
 
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-      itemCount: sortedSchedules.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) {
-        final schedule = sortedSchedules[index];
-        final vehicle = vehiclesById[schedule.vehicleId];
-        if (vehicle == null) {
-          return const SizedBox.shrink();
-        }
-        return _ScheduleCard(schedule: schedule, vehicle: vehicle);
-      },
+    return AppContent(
+      maxWidth: 1040,
+      child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 104),
+        itemCount: sortedSchedules.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final schedule = sortedSchedules[index];
+          final vehicle = vehiclesById[schedule.vehicleId];
+          if (vehicle == null) {
+            return const SizedBox.shrink();
+          }
+          return _ScheduleCard(schedule: schedule, vehicle: vehicle);
+        },
+      ),
     );
   }
 }
@@ -218,12 +222,9 @@ class _ScheduleCard extends ConsumerWidget {
               enabled: schedule.isActive,
               onSelected: (action) {
                 if (action == 'edit') {
-                  _openScheduleForm(
-                    context,
-                    ref,
-                    [vehicle],
-                    initialSchedule: schedule,
-                  );
+                  _openScheduleForm(context, ref, [
+                    vehicle,
+                  ], initialSchedule: schedule);
                 } else if (action == 'delete') {
                   _deleteSchedule(context, ref, schedule);
                 }
@@ -283,10 +284,8 @@ Future<void> _openScheduleForm(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (context) => _ScheduleForm(
-    vehicles: vehicles,
-    initialSchedule: initialSchedule,
-  ),
+  builder: (context) =>
+      _ScheduleForm(vehicles: vehicles, initialSchedule: initialSchedule),
 );
 
 Future<void> _deleteSchedule(
@@ -429,7 +428,8 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
   void initState() {
     super.initState();
     final schedule = widget.initialSchedule;
-    _selectedVehicleId = schedule?.vehicleId ??
+    _selectedVehicleId =
+        schedule?.vehicleId ??
         (widget.vehicles.length == 1 ? widget.vehicles.single.id : null);
     if (schedule != null) {
       _scheduleType = schedule.scheduleType;
@@ -500,8 +500,7 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
     final recurrenceMonths = _scheduleType == ScheduleType.maintenance
         ? null
         : int.tryParse(_repeatMonthsController.text.trim());
-    final recurrenceOdometer =
-        _scheduleType == ScheduleType.maintenance
+    final recurrenceOdometer = _scheduleType == ScheduleType.maintenance
         ? int.tryParse(_repeatOdometerController.text.trim())
         : null;
     if (_scheduleType != ScheduleType.maintenance && _dueDate == null) {
@@ -708,16 +707,14 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
                 controller: _repeatDaysController,
                 key: const ValueKey('schedule-repeat-days'),
                 label: l10n.maintenanceRepeatDays,
-                validator: (value) =>
-                    _validateOptionalPositiveInt(value, l10n),
+                validator: (value) => _validateOptionalPositiveInt(value, l10n),
               )
             else
               _numberField(
                 controller: _repeatMonthsController,
                 key: const ValueKey('schedule-repeat-months'),
                 label: l10n.scheduleRepeatMonths,
-                validator: (value) =>
-                    _validateOptionalPositiveInt(value, l10n),
+                validator: (value) => _validateOptionalPositiveInt(value, l10n),
               ),
             if (_scheduleType == ScheduleType.maintenance) ...[
               const SizedBox(height: 12),
@@ -725,8 +722,7 @@ class _ScheduleFormState extends ConsumerState<_ScheduleForm> {
                 controller: _repeatOdometerController,
                 key: const ValueKey('schedule-repeat-odometer'),
                 label: l10n.maintenanceRepeatOdometer,
-                validator: (value) =>
-                    _validateOptionalPositiveInt(value, l10n),
+                validator: (value) => _validateOptionalPositiveInt(value, l10n),
               ),
             ],
             if (_errorMessage != null) ...[

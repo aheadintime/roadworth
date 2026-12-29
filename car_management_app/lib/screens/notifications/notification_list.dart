@@ -1,6 +1,7 @@
 import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/vehicle_detail/vehicle_detail.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:car_management_data/car_management_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,13 +28,17 @@ class NotificationListScreen extends ConsumerWidget {
       body: notifications.when(
         data: (items) => items.isEmpty
             ? _EmptyNotifications()
-            : ListView.separated(
-                padding: const EdgeInsets.all(16),
-                itemCount: items.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 8),
-                itemBuilder: (context, index) => _NotificationTile(
-                  notification: items[index],
-                  onTap: () => _openNotification(context, ref, items[index]),
+            : AppContent(
+                maxWidth: 880,
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(24),
+                  itemCount: items.length,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 12),
+                  itemBuilder: (context, index) => _NotificationTile(
+                    notification: items[index],
+                    onTap: () => _openNotification(context, ref, items[index]),
+                  ),
                 ),
               ),
         error: (error, stackTrace) => _NotificationListError(

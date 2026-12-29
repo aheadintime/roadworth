@@ -2,6 +2,7 @@ import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/models/fuel_log.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/fuel_logs/fuel_log_creation_bottomsheet.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,11 +55,14 @@ class _FuelLogList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-      itemCount: fuelLogs.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) => _FuelLogCard(log: fuelLogs[index]),
+    return AppContent(
+      maxWidth: 960,
+      child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 104),
+        itemCount: fuelLogs.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) => _FuelLogCard(log: fuelLogs[index]),
+      ),
     );
   }
 }

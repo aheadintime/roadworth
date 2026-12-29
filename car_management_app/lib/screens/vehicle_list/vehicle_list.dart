@@ -5,6 +5,7 @@ import 'package:car_management_app/screens/notifications/notification_list.dart'
 import 'package:car_management_app/screens/profile/profile.dart';
 import 'package:car_management_app/screens/schedules/schedules.dart';
 import 'package:car_management_app/screens/vehicle_detail/vehicle_detail.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,30 +22,75 @@ class _VehicleListScreenState extends ConsumerState<VehicleListScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: _selectedIndex == 0
-          ? const _VehicleListTab()
-          : const SchedulesScreen(),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: [
-          NavigationDestination(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useRail = constraints.maxWidth >= 900;
+        final destinations = [
+          (
             icon: const Icon(Icons.directions_car_outlined),
+            selectedIcon: const Icon(Icons.directions_car),
             label: l10n.vehiclesTitle,
           ),
-          NavigationDestination(
+          (
             icon: const Icon(Icons.event_note_outlined),
+            selectedIcon: const Icon(Icons.event_note),
             label: l10n.schedulesTitle,
           ),
-        ],
-      ),
+        ];
+        return Scaffold(
+          body: Row(
+            children: [
+              if (useRail)
+                NavigationRail(
+                  key: const ValueKey('main-navigation-rail'),
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) =>
+                      setState(() => _selectedIndex = index),
+                  destinations: [
+                    for (final destination in destinations)
+                      NavigationRailDestination(
+                        icon: destination.icon,
+                        selectedIcon: destination.selectedIcon,
+                        label: Text(destination.label),
+                      ),
+                  ],
+                ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  child: _selectedIndex == 0
+                      ? const _VehicleListTab(key: ValueKey('vehicles-tab'))
+                      : const SchedulesScreen(key: ValueKey('schedules-tab')),
+                ),
+              ),
+            ],
+          ),
+          bottomNavigationBar: useRail
+              ? null
+              : NavigationBar(
+                  key: const ValueKey('main-navigation-bar'),
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) =>
+                      setState(() => _selectedIndex = index),
+                  destinations: [
+                    for (final destination in destinations)
+                      NavigationDestination(
+                        icon: destination.icon,
+                        selectedIcon: destination.selectedIcon,
+                        label: destination.label,
+                      ),
+                  ],
+                ),
+        );
+      },
     );
   }
 }
 
 class _VehicleListTab extends ConsumerWidget {
-  const _VehicleListTab();
+  const _VehicleListTab({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -339,12 +385,15 @@ class _VehicleList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: vehicles.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) =>
-          _VehicleListTile(vehicle: vehicles[index]),
+    return AppContent(
+      maxWidth: 1040,
+      child: ListView.separated(
+        padding: const EdgeInsets.all(24),
+        itemCount: vehicles.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) =>
+            _VehicleListTile(vehicle: vehicles[index]),
+      ),
     );
   }
 }

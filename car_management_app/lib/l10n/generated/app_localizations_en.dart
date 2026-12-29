@@ -191,6 +191,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageItalian => 'Italiano';
 
   @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeModeLabel => 'Theme';
+
+  @override
+  String get themeModeDescription =>
+      'Choose how RoadWorth looks on this device.';
+
+  @override
+  String get themeModeSystem => 'System';
+
+  @override
+  String get themeModeLight => 'Light';
+
+  @override
+  String get themeModeDark => 'Dark';
+
+  @override
+  String couldNotSaveThemeMode(String error) {
+    return 'Could not save theme preference: $error';
+  }
+
+  @override
   String get defaultCurrency => 'Default currency';
 
   @override

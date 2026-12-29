@@ -1,10 +1,13 @@
 import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/providers/authentication/auth_providers.dart';
 import 'package:car_management_app/providers/app_locale_provider.dart';
+import 'package:car_management_app/providers/theme_mode_provider.dart';
 import 'package:car_management_app/screens/onboarding/onboarding.dart';
 import 'package:car_management_app/screens/vehicle_list/vehicle_list.dart';
+import 'package:car_management_app/theme/roadworth_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
@@ -14,6 +17,10 @@ const _supabasePublishableKey = String.fromEnvironment(
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final preferences = await SharedPreferences.getInstance();
+  final initialThemeMode = themeModeFromPreference(
+    preferences.getString(themeModePreferenceKey),
+  );
   if (_supabaseUrl.isEmpty != _supabasePublishableKey.isEmpty) {
     throw StateError(
       'Set both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY to configure Supabase.',
@@ -25,7 +32,15 @@ Future<void> main() async {
       publishableKey: _supabasePublishableKey,
     );
   }
-  runApp(const ProviderScope(child: MainApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        initialThemeModeProvider.overrideWithValue(initialThemeMode),
+      ],
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends ConsumerWidget {
@@ -36,6 +51,9 @@ class MainApp extends ConsumerWidget {
     return MaterialApp(
       title: 'RoadWorth Car Management App',
       locale: ref.watch(appLocaleProvider),
+      theme: RoadWorthTheme.light(),
+      darkTheme: RoadWorthTheme.dark(),
+      themeMode: ref.watch(themeModeProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const AuthenticationWrapper(),

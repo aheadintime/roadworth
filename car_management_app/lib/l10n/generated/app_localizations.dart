@@ -428,6 +428,48 @@ abstract class AppLocalizations {
   /// **'Italiano'**
   String get languageItalian;
 
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeModeLabel;
+
+  /// No description provided for @themeModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how RoadWorth looks on this device.'**
+  String get themeModeDescription;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeModeDark;
+
+  /// No description provided for @couldNotSaveThemeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save theme preference: {error}'**
+  String couldNotSaveThemeMode(String error);
+
   /// No description provided for @defaultCurrency.
   ///
   /// In en, this message translates to:
