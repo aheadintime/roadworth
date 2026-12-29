@@ -219,6 +219,8 @@
   "vehicleTab": "Vehicle",
   "fuelLogsTab": "Fuel logs",
   "maintenanceTab": "Maintenance",
+  "timelineTab": "Activity",
+  "couldNotLoadVehicleTimeline": "Could not load vehicle activity.",
   "addOdometerLog": "Add odometer log",
   "couldNotSaveOdometerLog": "Could not save odometer log: {error}",
   "@couldNotSaveOdometerLog": {
@@ -232,6 +234,82 @@
   "enterOdometerValue": "Enter an odometer value.",
   "saveOdometerLog": "Save odometer log",
   "fuelStatistics": "Fuel statistics",
+  "timelineDateRange": "Date range",
+  "timelineLast30Days": "Last 30 days",
+  "timelineLast90Days": "Last 90 days",
+  "timelineLastYear": "Last 12 months",
+  "timelineAllTime": "All time",
+  "timelineActivityTypes": "Activity types",
+  "timelineSearch": "Search activity",
+  "timelineSearchHint": "Search notes, categories, or documents",
+  "timelineFuelFilter": "Fuel",
+  "timelineOdometerFilter": "Odometer",
+  "timelineMaintenanceFilter": "Maintenance",
+  "timelineReminderFilter": "Reminders",
+  "timelineDocumentFilter": "Documents",
+  "timelineNoActivity": "No activity for the selected filters.",
+  "timelineFuelEntry": "Fuel log",
+  "timelineOdometerEntry": "Odometer update",
+  "timelineReminderEntry": "Reminder: {category}",
+  "@timelineReminderEntry": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineDocumentSubtitle": "Document for {category}",
+  "@timelineDocumentSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineFuelDetails": "{litres} L · {cost} · Odometer: {odometer} km",
+  "@timelineFuelDetails": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineOdometerDetails": "{value} km",
+  "@timelineOdometerDetails": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMaintenanceDetails": "{note} · {cost}",
+  "@timelineMaintenanceDetails": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineScheduleDetails": "Due: {date} · Odometer: {odometer}",
+  "@timelineScheduleDetails": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "String"
+      }
+    }
+  },
   "totalFuelUsed": "Total fuel used",
   "litresValue": "{value} L",
   "@litresValue": {
@@ -295,6 +373,56 @@
   "date": "Date",
   "attachments": "Attachments",
   "noAttachments": "No attachments",
+  "addMaintenanceDocument": "Add document",
+  "chooseAnotherDocument": "Choose another file",
+  "retryDocumentUpload": "Retry upload",
+  "deleteMaintenanceDocument": "Delete document",
+  "uploadingMaintenanceDocument": "Uploading document...",
+  "maintenanceDocumentsPrivate": "PDF and image files up to 50 MB. Documents are stored privately.",
+  "maintenanceDocumentSize": "{value} KB",
+  "@maintenanceDocumentSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLoadMaintenanceDocuments": "Could not load documents.",
+  "couldNotUploadMaintenanceDocument": "Could not upload document: {error}",
+  "@couldNotUploadMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotDeleteMaintenanceDocument": "Could not delete document: {error}",
+  "@couldNotDeleteMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotOpenMaintenanceDocument": "Could not open document: {error}",
+  "@couldNotOpenMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDocumentTooLarge": "The selected file is empty or larger than 50 MB.",
+  "maintenanceDocumentUnavailable": "The selected file could not be read.",
+  "maintenanceDocumentUnsupportedType": "Choose a PDF, JPG, PNG, or WebP file.",
+  "confirmDeleteMaintenanceDocument": "Delete {fileName}?",
+  "@confirmDeleteMaintenanceDocument": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceSchedulesTab": "Schedules",
   "maintenanceHistoryTab": "History",
   "addMaintenanceSchedule": "Add schedule",
@@ -361,6 +489,21 @@
   "webPushDisabled": "Browser notifications disabled.",
   "webPushActionFailed": "Could not update browser notifications: {error}",
   "@webPushActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportTitle": "Export your data",
+  "dataExportDescription": "Download your vehicle records as JSON or CSV. Document files are not included.",
+  "exportDataJson": "Export JSON",
+  "exportDataCsv": "Export CSV",
+  "exportDataDialogTitle": "Save RoadWorth data export",
+  "exportingData": "Preparing export...",
+  "dataExportSaved": "Data export saved.",
+  "couldNotExportData": "Could not export data: {error}",
+  "@couldNotExportData": {
     "placeholders": {
       "error": {
         "type": "String"

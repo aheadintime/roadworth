@@ -219,6 +219,8 @@
   "vehicleTab": "Veicolo",
   "fuelLogsTab": "Rifornimenti",
   "maintenanceTab": "Manutenzione",
+  "timelineTab": "Attività",
+  "couldNotLoadVehicleTimeline": "Impossibile caricare le attività del veicolo.",
   "addOdometerLog": "Aggiungi rilevazione del chilometraggio",
   "couldNotSaveOdometerLog": "Impossibile salvare la rilevazione del chilometraggio: {error}",
   "@couldNotSaveOdometerLog": {
@@ -232,6 +234,82 @@
   "enterOdometerValue": "Inserisci il chilometraggio.",
   "saveOdometerLog": "Salva rilevazione",
   "fuelStatistics": "Statistiche sui consumi",
+  "timelineDateRange": "Intervallo di date",
+  "timelineLast30Days": "Ultimi 30 giorni",
+  "timelineLast90Days": "Ultimi 90 giorni",
+  "timelineLastYear": "Ultimi 12 mesi",
+  "timelineAllTime": "Sempre",
+  "timelineActivityTypes": "Tipi di attività",
+  "timelineSearch": "Cerca attività",
+  "timelineSearchHint": "Cerca note, categorie o documenti",
+  "timelineFuelFilter": "Carburante",
+  "timelineOdometerFilter": "Chilometraggio",
+  "timelineMaintenanceFilter": "Manutenzione",
+  "timelineReminderFilter": "Promemoria",
+  "timelineDocumentFilter": "Documenti",
+  "timelineNoActivity": "Nessuna attività per i filtri selezionati.",
+  "timelineFuelEntry": "Rifornimento",
+  "timelineOdometerEntry": "Aggiornamento chilometraggio",
+  "timelineReminderEntry": "Promemoria: {category}",
+  "@timelineReminderEntry": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineDocumentSubtitle": "Documento per {category}",
+  "@timelineDocumentSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineFuelDetails": "{litres} L · {cost} · Chilometraggio: {odometer} km",
+  "@timelineFuelDetails": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineOdometerDetails": "{value} km",
+  "@timelineOdometerDetails": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMaintenanceDetails": "{note} · {cost}",
+  "@timelineMaintenanceDetails": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineScheduleDetails": "Scadenza: {date} · Chilometraggio: {odometer}",
+  "@timelineScheduleDetails": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "String"
+      }
+    }
+  },
   "totalFuelUsed": "Carburante totale utilizzato",
   "litresValue": "{value} L",
   "@litresValue": {
@@ -295,6 +373,56 @@
   "date": "Data",
   "attachments": "Allegati",
   "noAttachments": "Nessun allegato",
+  "addMaintenanceDocument": "Aggiungi documento",
+  "chooseAnotherDocument": "Scegli un altro file",
+  "retryDocumentUpload": "Riprova caricamento",
+  "deleteMaintenanceDocument": "Elimina documento",
+  "uploadingMaintenanceDocument": "Caricamento documento...",
+  "maintenanceDocumentsPrivate": "PDF e immagini fino a 50 MB. I documenti sono archiviati in modo privato.",
+  "maintenanceDocumentSize": "{value} KB",
+  "@maintenanceDocumentSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLoadMaintenanceDocuments": "Impossibile caricare i documenti.",
+  "couldNotUploadMaintenanceDocument": "Impossibile caricare il documento: {error}",
+  "@couldNotUploadMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotDeleteMaintenanceDocument": "Impossibile eliminare il documento: {error}",
+  "@couldNotDeleteMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotOpenMaintenanceDocument": "Impossibile aprire il documento: {error}",
+  "@couldNotOpenMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDocumentTooLarge": "Il file selezionato è vuoto o supera i 50 MB.",
+  "maintenanceDocumentUnavailable": "Impossibile leggere il file selezionato.",
+  "maintenanceDocumentUnsupportedType": "Scegli un file PDF, JPG, PNG o WebP.",
+  "confirmDeleteMaintenanceDocument": "Eliminare {fileName}?",
+  "@confirmDeleteMaintenanceDocument": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceSchedulesTab": "Programmi",
   "maintenanceHistoryTab": "Cronologia",
   "addMaintenanceSchedule": "Aggiungi programma",
@@ -361,6 +489,21 @@
   "webPushDisabled": "Notifiche del browser disattivate.",
   "webPushActionFailed": "Impossibile aggiornare le notifiche del browser: {error}",
   "@webPushActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportTitle": "Esporta i tuoi dati",
+  "dataExportDescription": "Scarica i dati dei veicoli in formato JSON o CSV. I file dei documenti non sono inclusi.",
+  "exportDataJson": "Esporta JSON",
+  "exportDataCsv": "Esporta CSV",
+  "exportDataDialogTitle": "Salva l'esportazione RoadWorth",
+  "exportingData": "Preparazione dell'esportazione...",
+  "dataExportSaved": "Esportazione dei dati salvata.",
+  "couldNotExportData": "Impossibile esportare i dati: {error}",
+  "@couldNotExportData": {
     "placeholders": {
       "error": {
         "type": "String"

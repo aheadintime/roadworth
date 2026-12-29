@@ -359,6 +359,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceTab => 'Maintenance';
 
   @override
+  String get timelineTab => 'Activity';
+
+  @override
+  String get couldNotLoadVehicleTimeline => 'Could not load vehicle activity.';
+
+  @override
   String get addOdometerLog => 'Add odometer log';
 
   @override
@@ -377,6 +383,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelStatistics => 'Fuel statistics';
+
+  @override
+  String get timelineDateRange => 'Date range';
+
+  @override
+  String get timelineLast30Days => 'Last 30 days';
+
+  @override
+  String get timelineLast90Days => 'Last 90 days';
+
+  @override
+  String get timelineLastYear => 'Last 12 months';
+
+  @override
+  String get timelineAllTime => 'All time';
+
+  @override
+  String get timelineActivityTypes => 'Activity types';
+
+  @override
+  String get timelineSearch => 'Search activity';
+
+  @override
+  String get timelineSearchHint => 'Search notes, categories, or documents';
+
+  @override
+  String get timelineFuelFilter => 'Fuel';
+
+  @override
+  String get timelineOdometerFilter => 'Odometer';
+
+  @override
+  String get timelineMaintenanceFilter => 'Maintenance';
+
+  @override
+  String get timelineReminderFilter => 'Reminders';
+
+  @override
+  String get timelineDocumentFilter => 'Documents';
+
+  @override
+  String get timelineNoActivity => 'No activity for the selected filters.';
+
+  @override
+  String get timelineFuelEntry => 'Fuel log';
+
+  @override
+  String get timelineOdometerEntry => 'Odometer update';
+
+  @override
+  String timelineReminderEntry(String category) {
+    return 'Reminder: $category';
+  }
+
+  @override
+  String timelineDocumentSubtitle(String category) {
+    return 'Document for $category';
+  }
+
+  @override
+  String timelineFuelDetails(String litres, String cost, int odometer) {
+    return '$litres L · $cost · Odometer: $odometer km';
+  }
+
+  @override
+  String timelineOdometerDetails(int value) {
+    return '$value km';
+  }
+
+  @override
+  String timelineMaintenanceDetails(String note, String cost) {
+    return '$note · $cost';
+  }
+
+  @override
+  String timelineScheduleDetails(String date, String odometer) {
+    return 'Due: $date · Odometer: $odometer';
+  }
 
   @override
   String get totalFuelUsed => 'Total fuel used';
@@ -464,6 +548,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAttachments => 'No attachments';
+
+  @override
+  String get addMaintenanceDocument => 'Add document';
+
+  @override
+  String get chooseAnotherDocument => 'Choose another file';
+
+  @override
+  String get retryDocumentUpload => 'Retry upload';
+
+  @override
+  String get deleteMaintenanceDocument => 'Delete document';
+
+  @override
+  String get uploadingMaintenanceDocument => 'Uploading document...';
+
+  @override
+  String get maintenanceDocumentsPrivate =>
+      'PDF and image files up to 50 MB. Documents are stored privately.';
+
+  @override
+  String maintenanceDocumentSize(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String get couldNotLoadMaintenanceDocuments => 'Could not load documents.';
+
+  @override
+  String couldNotUploadMaintenanceDocument(String error) {
+    return 'Could not upload document: $error';
+  }
+
+  @override
+  String couldNotDeleteMaintenanceDocument(String error) {
+    return 'Could not delete document: $error';
+  }
+
+  @override
+  String couldNotOpenMaintenanceDocument(String error) {
+    return 'Could not open document: $error';
+  }
+
+  @override
+  String get maintenanceDocumentTooLarge =>
+      'The selected file is empty or larger than 50 MB.';
+
+  @override
+  String get maintenanceDocumentUnavailable =>
+      'The selected file could not be read.';
+
+  @override
+  String get maintenanceDocumentUnsupportedType =>
+      'Choose a PDF, JPG, PNG, or WebP file.';
+
+  @override
+  String confirmDeleteMaintenanceDocument(String fileName) {
+    return 'Delete $fileName?';
+  }
 
   @override
   String get maintenanceSchedulesTab => 'Schedules';
@@ -609,5 +752,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String webPushActionFailed(String error) {
     return 'Could not update browser notifications: $error';
+  }
+
+  @override
+  String get dataExportTitle => 'Export your data';
+
+  @override
+  String get dataExportDescription =>
+      'Download your vehicle records as JSON or CSV. Document files are not included.';
+
+  @override
+  String get exportDataJson => 'Export JSON';
+
+  @override
+  String get exportDataCsv => 'Export CSV';
+
+  @override
+  String get exportDataDialogTitle => 'Save RoadWorth data export';
+
+  @override
+  String get exportingData => 'Preparing export...';
+
+  @override
+  String get dataExportSaved => 'Data export saved.';
+
+  @override
+  String couldNotExportData(String error) {
+    return 'Could not export data: $error';
   }
 }

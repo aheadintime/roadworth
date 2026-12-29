@@ -1,9 +1,11 @@
 import 'package:car_management_supabase/car_management_supabase.dart';
 import 'package:car_management_app/services/vehicle_service.dart';
+import 'package:car_management_app/services/data_export_service.dart';
 import 'package:car_management_app/models/fuel_log.dart';
 import 'package:car_management_app/models/maintenance_history.dart';
 import 'package:car_management_app/models/maintenance_schedule.dart';
 import 'package:car_management_app/models/vehicle.dart';
+import 'package:car_management_app/models/vehicle_timeline_entry.dart';
 import 'package:car_management_app/services/web_push/web_push_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money2/money2.dart';
@@ -42,6 +44,20 @@ final maintenanceHistoryRepositoryProvider =
       ),
     );
 
+final maintenanceDocumentRepositoryProvider =
+    Provider<MaintenanceDocumentRepository>(
+      (ref) => SupabaseMaintenanceDocumentRepository(
+        ref.watch(supabaseClientProvider),
+      ),
+    );
+
+final maintenanceDocumentListProvider =
+    FutureProvider.family<List<MaintenanceDocumentItemDto>, String>(
+      (ref, maintenanceHistoryId) => ref
+          .watch(maintenanceDocumentRepositoryProvider)
+          .getByMaintenanceHistoryId(maintenanceHistoryId),
+    );
+
 final maintenanceScheduleRepositoryProvider =
     Provider<MaintenanceScheduleRepository>(
       (ref) => SupabaseMaintenanceScheduleRepository(
@@ -63,6 +79,23 @@ final vehicleServiceProvider = Provider<VehicleService>(
     ref.watch(fuelLogRepositoryProvider),
     ref.watch(maintenanceHistoryRepositoryProvider),
     ref.watch(odometerLogRepositoryProvider),
+  ),
+);
+
+final dataExportServiceProvider = Provider<DataExportService>(
+  (ref) => DataExportService(
+    vehicleRepository: ref.watch(vehicleRepositoryProvider),
+    fuelLogRepository: ref.watch(fuelLogRepositoryProvider),
+    odometerLogRepository: ref.watch(odometerLogRepositoryProvider),
+    maintenanceHistoryRepository: ref.watch(
+      maintenanceHistoryRepositoryProvider,
+    ),
+    maintenanceScheduleRepository: ref.watch(
+      maintenanceScheduleRepositoryProvider,
+    ),
+    maintenanceDocumentRepository: ref.watch(
+      maintenanceDocumentRepositoryProvider,
+    ),
   ),
 );
 
@@ -144,6 +177,31 @@ final maintenanceScheduleListProvider =
             ),
           )
           .toList();
+    });
+
+final vehicleTimelineProvider =
+    FutureProvider.family<List<VehicleTimelineEntry>, String>((
+          ref,
+          vehicleId,
+    ) async {
+          final vehicleFuture = ref.watch(vehicleDetailProvider(vehicleId).future);
+          final schedulesFuture = ref.watch(
+            maintenanceScheduleListProvider(vehicleId).future,
+          );
+          final documentsFuture = ref
+              .watch(maintenanceDocumentRepositoryProvider)
+              .getByVehicleId(vehicleId);
+          final vehicle = await vehicleFuture;
+          if (vehicle == null) {
+            return const [];
+          }
+          final schedules = await schedulesFuture;
+          final documents = await documentsFuture;
+          return buildVehicleTimeline(
+            vehicle: vehicle,
+            schedules: schedules,
+            documents: documents,
+          );
     });
 
 final allMaintenanceSchedulesProvider =

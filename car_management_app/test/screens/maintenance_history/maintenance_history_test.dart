@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:car_management_repository/car_management_repository.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
@@ -12,6 +14,7 @@ import '../../helpers/localized_test_app.dart';
 void main() {
   testWidgets('shows existing maintenance records', (tester) async {
     final repository = InMemoryMaintenanceHistoryRepository();
+    final documentRepository = InMemoryMaintenanceDocumentRepository();
     await repository.create(
       MaintenanceHistoryItemDto(
         id: 'maintenance-1',
@@ -24,6 +27,13 @@ void main() {
         attachmentReferences: ['/receipts/oil-change.pdf'],
       ),
     );
+    await documentRepository.upload(
+      vehicleId: 'vehicle-1',
+      maintenanceHistoryId: 'maintenance-1',
+      fileName: 'service.png',
+      contentType: 'image/png',
+      bytes: Uint8List.fromList([1, 2, 3]),
+    );
 
     await tester.pumpWidget(
       ProviderScope(
@@ -32,6 +42,9 @@ void main() {
             _TestDefaultCurrencyNotifier.new,
           ),
           maintenanceHistoryRepositoryProvider.overrideWithValue(repository),
+          maintenanceDocumentRepositoryProvider.overrideWithValue(
+            documentRepository,
+          ),
           maintenanceScheduleRepositoryProvider.overrideWithValue(
             InMemoryMaintenanceScheduleRepository(
               InMemoryMaintenanceHistoryRepository(),
@@ -55,6 +68,20 @@ void main() {
     expect(find.text('Attachments'), findsOneWidget);
     expect(find.text('oil-change.pdf'), findsOneWidget);
     expect(find.text('/receipts/oil-change.pdf'), findsOneWidget);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(find.text('service.png'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Delete document'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete service.png?'), findsOneWidget);
+    await tester.tap(find.text('Delete document').last);
+    await tester.pumpAndSettle();
+    expect(
+      await documentRepository.getByMaintenanceHistoryId('maintenance-1'),
+      isEmpty,
+    );
+    expect(find.text('oil-change.pdf'), findsOneWidget);
   });
 
   testWidgets('creates a maintenance record from the bottom sheet', (
@@ -114,7 +141,6 @@ void main() {
     expect(records.single.currency, 'GBP');
     expect(find.text('Add maintenance record'), findsOneWidget);
   });
-
 }
 
 class _TestDefaultCurrencyNotifier extends DefaultCurrencyNotifier {

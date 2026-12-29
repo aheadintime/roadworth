@@ -6,7 +6,9 @@ import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/providers/theme_mode_provider.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
 import 'package:car_management_app/screens/profile/web_push_settings.dart';
+import 'package:car_management_app/services/data_export_service.dart';
 import 'package:car_management_app/widgets/app_content.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,7 +23,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _isSavingCurrency = false;
   bool _isLoggingOut = false;
+  bool _isExportingData = false;
   String? _errorMessage;
+  String? _exportErrorMessage;
   late String _selectedCurrency;
 
   @override
@@ -110,6 +114,42 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
         );
+      }
+    }
+  }
+
+  Future<void> _exportData(DataExportFormat format) async {
+    setState(() {
+      _isExportingData = true;
+      _exportErrorMessage = null;
+    });
+
+    try {
+      final l10n = AppLocalizations.of(context);
+      final file = await ref
+          .read(dataExportServiceProvider)
+          .export(format: format, now: DateTime.now());
+      final savedFile = await FilePicker.saveFile(
+        fileName: file.fileName,
+        bytes: file.bytes,
+        mimeType: file.mimeType,
+        dialogTitle: l10n.exportDataDialogTitle,
+      );
+      if (savedFile != null && mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.dataExportSaved)));
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              _exportErrorMessage = AppLocalizations.of(context)
+                  .couldNotExportData('$error'),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isExportingData = false);
       }
     }
   }
@@ -250,6 +290,57 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 },
               ),
               const WebPushSettings(),
+              const SizedBox(height: 24),
+              Text(
+                l10n.dataExportTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.dataExportDescription),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    key: const ValueKey('profile-export-json'),
+                    onPressed: _isExportingData
+                        ? null
+                        : () => _exportData(DataExportFormat.json),
+                    icon: const Icon(Icons.data_object),
+                    label: Text(l10n.exportDataJson),
+                  ),
+                  OutlinedButton.icon(
+                    key: const ValueKey('profile-export-csv'),
+                    onPressed: _isExportingData
+                        ? null
+                        : () => _exportData(DataExportFormat.csv),
+                    icon: const Icon(Icons.table_chart_outlined),
+                    label: Text(l10n.exportDataCsv),
+                  ),
+                ],
+              ),
+              if (_isExportingData) ...[
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(l10n.exportingData),
+                  ],
+                ),
+              ],
+              if (_exportErrorMessage != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  _exportErrorMessage!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ],
               if (_errorMessage != null) ...[
                 const SizedBox(height: 16),
                 Text(

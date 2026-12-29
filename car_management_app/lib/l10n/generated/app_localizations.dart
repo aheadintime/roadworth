@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'Maintenance'**
   String get maintenanceTab;
 
+  /// No description provided for @timelineTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get timelineTab;
+
+  /// No description provided for @couldNotLoadVehicleTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load vehicle activity.'**
+  String get couldNotLoadVehicleTimeline;
+
   /// No description provided for @addOdometerLog.
   ///
   /// In en, this message translates to:
@@ -763,6 +775,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fuel statistics'**
   String get fuelStatistics;
+
+  /// No description provided for @timelineDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get timelineDateRange;
+
+  /// No description provided for @timelineLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get timelineLast30Days;
+
+  /// No description provided for @timelineLast90Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get timelineLast90Days;
+
+  /// No description provided for @timelineLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get timelineLastYear;
+
+  /// No description provided for @timelineAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get timelineAllTime;
+
+  /// No description provided for @timelineActivityTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity types'**
+  String get timelineActivityTypes;
+
+  /// No description provided for @timelineSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search activity'**
+  String get timelineSearch;
+
+  /// No description provided for @timelineSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes, categories, or documents'**
+  String get timelineSearchHint;
+
+  /// No description provided for @timelineFuelFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get timelineFuelFilter;
+
+  /// No description provided for @timelineOdometerFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get timelineOdometerFilter;
+
+  /// No description provided for @timelineMaintenanceFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get timelineMaintenanceFilter;
+
+  /// No description provided for @timelineReminderFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get timelineReminderFilter;
+
+  /// No description provided for @timelineDocumentFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get timelineDocumentFilter;
+
+  /// No description provided for @timelineNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity for the selected filters.'**
+  String get timelineNoActivity;
+
+  /// No description provided for @timelineFuelEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel log'**
+  String get timelineFuelEntry;
+
+  /// No description provided for @timelineOdometerEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer update'**
+  String get timelineOdometerEntry;
+
+  /// No description provided for @timelineReminderEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder: {category}'**
+  String timelineReminderEntry(String category);
+
+  /// No description provided for @timelineDocumentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document for {category}'**
+  String timelineDocumentSubtitle(String category);
+
+  /// No description provided for @timelineFuelDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{litres} L · {cost} · Odometer: {odometer} km'**
+  String timelineFuelDetails(String litres, String cost, int odometer);
+
+  /// No description provided for @timelineOdometerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km'**
+  String timelineOdometerDetails(int value);
+
+  /// No description provided for @timelineMaintenanceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {cost}'**
+  String timelineMaintenanceDetails(String note, String cost);
+
+  /// No description provided for @timelineScheduleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Due: {date} · Odometer: {odometer}'**
+  String timelineScheduleDetails(String date, String odometer);
 
   /// No description provided for @totalFuelUsed.
   ///
@@ -913,6 +1057,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No attachments'**
   String get noAttachments;
+
+  /// No description provided for @addMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get addMaintenanceDocument;
+
+  /// No description provided for @chooseAnotherDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get chooseAnotherDocument;
+
+  /// No description provided for @retryDocumentUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry upload'**
+  String get retryDocumentUpload;
+
+  /// No description provided for @deleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document'**
+  String get deleteMaintenanceDocument;
+
+  /// No description provided for @uploadingMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading document...'**
+  String get uploadingMaintenanceDocument;
+
+  /// No description provided for @maintenanceDocumentsPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF and image files up to 50 MB. Documents are stored privately.'**
+  String get maintenanceDocumentsPrivate;
+
+  /// No description provided for @maintenanceDocumentSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String maintenanceDocumentSize(String value);
+
+  /// No description provided for @couldNotLoadMaintenanceDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load documents.'**
+  String get couldNotLoadMaintenanceDocuments;
+
+  /// No description provided for @couldNotUploadMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload document: {error}'**
+  String couldNotUploadMaintenanceDocument(String error);
+
+  /// No description provided for @couldNotDeleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete document: {error}'**
+  String couldNotDeleteMaintenanceDocument(String error);
+
+  /// No description provided for @couldNotOpenMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open document: {error}'**
+  String couldNotOpenMaintenanceDocument(String error);
+
+  /// No description provided for @maintenanceDocumentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is empty or larger than 50 MB.'**
+  String get maintenanceDocumentTooLarge;
+
+  /// No description provided for @maintenanceDocumentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file could not be read.'**
+  String get maintenanceDocumentUnavailable;
+
+  /// No description provided for @maintenanceDocumentUnsupportedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF, JPG, PNG, or WebP file.'**
+  String get maintenanceDocumentUnsupportedType;
+
+  /// No description provided for @confirmDeleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {fileName}?'**
+  String confirmDeleteMaintenanceDocument(String fileName);
 
   /// No description provided for @maintenanceSchedulesTab.
   ///
@@ -1177,6 +1411,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update browser notifications: {error}'**
   String webPushActionFailed(String error);
+
+  /// No description provided for @dataExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get dataExportTitle;
+
+  /// No description provided for @dataExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your vehicle records as JSON or CSV. Document files are not included.'**
+  String get dataExportDescription;
+
+  /// No description provided for @exportDataJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get exportDataJson;
+
+  /// No description provided for @exportDataCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportDataCsv;
+
+  /// No description provided for @exportDataDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save RoadWorth data export'**
+  String get exportDataDialogTitle;
+
+  /// No description provided for @exportingData.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing export...'**
+  String get exportingData;
+
+  /// No description provided for @dataExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export saved.'**
+  String get dataExportSaved;
+
+  /// No description provided for @couldNotExportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export data: {error}'**
+  String couldNotExportData(String error);
 }
 
 class _AppLocalizationsDelegate

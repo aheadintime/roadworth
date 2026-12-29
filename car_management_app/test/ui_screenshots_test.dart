@@ -82,6 +82,9 @@ void main() {
             maintenanceHistoryRepositoryProvider.overrideWithValue(
               maintenanceHistoryRepository,
             ),
+            maintenanceDocumentRepositoryProvider.overrideWithValue(
+              InMemoryMaintenanceDocumentRepository(),
+            ),
             maintenanceScheduleRepositoryProvider.overrideWithValue(
               InMemoryMaintenanceScheduleRepository(
                 InMemoryMaintenanceHistoryRepository(),
@@ -118,6 +121,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(VehicleDetailScreen), findsOneWidget);
       await _capture(tester, _goldenPath(themeName, 'vehicle_overview.png'));
+
+      await tester.tap(find.text('Activity'));
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'timeline.png'));
 
       await tester.tap(find.text('Fuel logs'));
       await tester.pumpAndSettle();
