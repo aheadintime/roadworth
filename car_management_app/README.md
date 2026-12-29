@@ -75,6 +75,18 @@ flutter run \
 ```
 
 Do not embed or distribute a Supabase secret/service-role key in the app.
+The VS Code launch configurations load `.env.client` as Flutter defines. Keep
+it limited to `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and the optional
+`WEB_PUSH_VAPID_PUBLIC_KEY`. Do not pass server-only values such as
+`VAPID_PRIVATE_KEY` through Flutter defines.
+
+Example `.env.client`:
+
+```dotenv
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
+WEB_PUSH_VAPID_PUBLIC_KEY=your-vapid-public-key
+```
 
 ### Private Windows build
 

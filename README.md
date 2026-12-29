@@ -129,7 +129,10 @@ To prepare a Supabase database:
 1. Open the Supabase SQL Editor or use the Supabase CLI.
 2. Apply
    `car_management_supabase/supabase/migrations/20261130091500_create_car_management_tables.sql`.
-3. Optionally use the CSV templates in
+3. Apply the later migrations in
+   `car_management_supabase/supabase/migrations/` in filename order. This adds
+   maintenance schedules and browser-push notification support.
+4. Optionally use the CSV templates in
    `car_management_supabase/supabase/templates/` after replacing their
    placeholder owner and vehicle IDs.
 
@@ -210,11 +213,83 @@ In **Settings → Pages**, select **Deploy from a branch**, choose `gh-pages`,
 and select the repository root (`/`) as the folder. The workflow replaces the
 contents of `gh-pages` with each new web build.
 
+## Maintenance Notifications
+
+The app supports one-time or recurring maintenance schedules. A schedule is
+due when either its date or odometer threshold is reached. Completing a
+recurring schedule adds a maintenance-history record and advances its
+thresholds from the actual service date and current odometer.
+
+Web push can notify users about newly due maintenance and remind them to update
+their odometer after a week without a fuel or odometer log. Reminders repeat
+weekly until a new reading is recorded. Push delivery requires the Supabase
+database migration, an Edge Function, and a scheduled database job:
+
+1. Apply
+   `car_management_supabase/supabase/migrations/20261228224500_add_maintenance_schedules_and_web_push.sql`
+   after the initial schema migration.
+2. Generate a VAPID key pair with `npx --yes web-push generate-vapid-keys`.
+   Keep the private key secret; the public key is embedded in the web client.
+3. Deploy the dispatcher and configure its server-only secrets:
+
+   ```sh
+   cd car_management_supabase
+   PROJECT_REF=your-project-ref
+   SUPABASE_URL=https://your-project-ref.supabase.co
+   supabase functions deploy dispatch-maintenance-notifications --project-ref "$PROJECT_REF"
+   supabase secrets set --project-ref "$PROJECT_REF" \
+     SUPABASE_URL="$SUPABASE_URL" \
+     SUPABASE_SERVICE_ROLE_KEY="your-service-role-key" \
+     VAPID_PUBLIC_KEY="your-vapid-public-key" \
+     VAPID_PRIVATE_KEY="your-vapid-private-key" \
+     VAPID_SUBJECT=mailto:you@example.com
+   ```
+
+4. In the Supabase Dashboard, enable `pg_cron`, `pg_net`, and Vault. Store the
+   project URL and service-role key in Vault as `supabase_project_url` and
+   `supabase_service_role_key`. For example, from the SQL Editor:
+
+   ```sql
+   select vault.create_secret(
+     'https://your-project-ref.supabase.co',
+     'supabase_project_url'
+   );
+   select vault.create_secret(
+     'your-service-role-key',
+     'supabase_service_role_key'
+   );
+   ```
+
+   Replace the placeholders with your project values; do not commit the
+   service-role key or include it in client-side configuration. Then run
+   `car_management_supabase/supabase/setup_maintenance_notifications_cron.sql`
+   in the SQL Editor. It schedules the function hourly.
+5. Add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and
+   `WEB_PUSH_VAPID_PUBLIC_KEY` to the repository's Actions secrets for Pages
+   deployment. The publishable and VAPID public keys are client-visible; never
+   put a service-role or VAPID private key in Actions settings used by the web
+   build.
+6. Users sign in, open Profile in the deployed web app, and enable browser
+   notifications. Their browser must allow notifications for the site.
+
+For local browser testing, pass the VAPID public key along with the Supabase
+values to `flutter run -d chrome`:
+
+```sh
+flutter run -d chrome \
+  --dart-define=SUPABASE_URL=https://your-project-ref.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=your-publishable-key \
+  --dart-define=WEB_PUSH_VAPID_PUBLIC_KEY=your-vapid-public-key
+```
+
+Vehicles without a dated reading receive a one-week grace period from the
+vehicle's creation timestamp. This uses `created_at` added by the migration.
+
 ## Security
 
 The app uses a Supabase publishable key only. Keep any Supabase secret or
-service-role key outside the repository and never place it in client-side
-configuration.
+service-role key and the VAPID private key outside the repository and never
+place them in client-side configuration.
 
 ## License
 

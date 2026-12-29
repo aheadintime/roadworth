@@ -42,11 +42,12 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          WEB_PUSH_VAPID_PUBLIC_KEY: ${{ secrets.WEB_PUSH_VAPID_PUBLIC_KEY }}
         run: |
           set -euo pipefail
 
-          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_PUBLISHABLE_KEY" ]]; then
-            echo "::error::Configure SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in repository Actions secrets."
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_PUBLISHABLE_KEY" || -z "$WEB_PUSH_VAPID_PUBLIC_KEY" ]]; then
+            echo "::error::Configure SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, and WEB_PUSH_VAPID_PUBLIC_KEY in repository Actions secrets."
             exit 1
           fi
           if [[ "$SUPABASE_URL" != https://* ]]; then
@@ -63,7 +64,8 @@ jobs:
             --release \
             --base-href /roadworth/ \
             --dart-define="SUPABASE_URL=$SUPABASE_URL" \
-            --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
+            --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define="WEB_PUSH_VAPID_PUBLIC_KEY=$WEB_PUSH_VAPID_PUBLIC_KEY"
           touch build/web/.nojekyll
 
       - name: Publish to gh-pages

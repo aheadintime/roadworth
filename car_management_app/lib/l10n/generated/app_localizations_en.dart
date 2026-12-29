@@ -395,4 +395,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAttachments => 'No attachments';
+
+  @override
+  String get maintenanceSchedulesTab => 'Schedule';
+
+  @override
+  String get maintenanceHistoryTab => 'History';
+
+  @override
+  String get addMaintenanceSchedule => 'Schedule maintenance';
+
+  @override
+  String get editMaintenanceSchedule => 'Edit maintenance schedule';
+
+  @override
+  String get deleteMaintenanceSchedule => 'Delete maintenance schedule';
+
+  @override
+  String deleteMaintenanceSchedulePrompt(String category) {
+    return 'Delete the schedule for $category?';
+  }
+
+  @override
+  String get noMaintenanceSchedules => 'No maintenance scheduled';
+
+  @override
+  String get maintenanceScheduleHint =>
+      'Plan upcoming service by date, odometer, or both.';
+
+  @override
+  String get maintenanceDueDate => 'Due date';
+
+  @override
+  String get maintenanceDueOdometer => 'Due odometer (km)';
+
+  @override
+  String get noDueDate => 'Not set';
+
+  @override
+  String get clearDate => 'Clear date';
+
+  @override
+  String get maintenanceRepeatHint =>
+      'Leave repeat intervals blank for a one-time job.';
+
+  @override
+  String get maintenanceRepeatDays => 'Repeat every (days)';
+
+  @override
+  String get maintenanceRepeatOdometer => 'Repeat every (km)';
+
+  @override
+  String get maintenanceScheduleNeedsThreshold =>
+      'Set a due date, odometer value, or both.';
+
+  @override
+  String get maintenanceRepeatNeedsDate =>
+      'A repeat-by-days interval requires a due date.';
+
+  @override
+  String get maintenanceRepeatNeedsOdometer =>
+      'A repeat-by-odometer interval requires a due odometer.';
+
+  @override
+  String get saveMaintenanceSchedule => 'Save schedule';
+
+  @override
+  String get maintenanceDue => 'Due';
+
+  @override
+  String get maintenanceScheduled => 'Scheduled';
+
+  @override
+  String get maintenanceCompleted => 'Completed';
+
+  @override
+  String get recurringMaintenance => 'Recurring';
+
+  @override
+  String get completeMaintenance => 'Mark complete';
+
+  @override
+  String get couldNotLoadMaintenanceSchedules =>
+      'Could not load maintenance schedules.';
+
+  @override
+  String maintenanceScheduleActionFailed(String error) {
+    return 'Could not update maintenance schedule: $error';
+  }
+
+  @override
+  String get webPushNotificationsTitle => 'Browser notifications';
+
+  @override
+  String get webPushNotificationsDescription =>
+      'Get maintenance reminders even when this tab is closed.';
+
+  @override
+  String get enableWebPushNotifications => 'Enable notifications';
+
+  @override
+  String get disableWebPushNotifications => 'Disable notifications';
+
+  @override
+  String get webPushEnabled => 'Browser notifications enabled.';
+
+  @override
+  String get webPushDisabled => 'Browser notifications disabled.';
+
+  @override
+  String webPushActionFailed(String error) {
+    return 'Could not update browser notifications: $error';
+  }
 }

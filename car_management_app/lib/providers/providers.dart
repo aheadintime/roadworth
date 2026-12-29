@@ -2,7 +2,9 @@ import 'package:car_management_supabase/car_management_supabase.dart';
 import 'package:car_management_app/services/vehicle_service.dart';
 import 'package:car_management_app/models/fuel_log.dart';
 import 'package:car_management_app/models/maintenance_history.dart';
+import 'package:car_management_app/models/maintenance_schedule.dart';
 import 'package:car_management_app/models/vehicle.dart';
+import 'package:car_management_app/services/web_push/web_push_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money2/money2.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,6 +12,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) => Supabase.instance.client,
 );
+
+final webPushServiceProvider = Provider<WebPushService>(
+  (ref) => const WebPushService(),
+);
+
+final webPushSubscriptionProvider = FutureProvider<Map<String, dynamic>?>((
+  ref,
+) async {
+  final service = ref.watch(webPushServiceProvider);
+  if (!service.isSupported) {
+    return null;
+  }
+  return service.getSubscription();
+});
 
 final vehicleRepositoryProvider = Provider<VehicleRepository>(
   (ref) => SupabaseVehicleRepository(ref.watch(supabaseClientProvider)),
@@ -22,6 +38,13 @@ final fuelLogRepositoryProvider = Provider<FuelLogRepository>(
 final maintenanceHistoryRepositoryProvider =
     Provider<MaintenanceHistoryRepository>(
       (ref) => SupabaseMaintenanceHistoryRepository(
+        ref.watch(supabaseClientProvider),
+      ),
+    );
+
+final maintenanceScheduleRepositoryProvider =
+    Provider<MaintenanceScheduleRepository>(
+      (ref) => SupabaseMaintenanceScheduleRepository(
         ref.watch(supabaseClientProvider),
       ),
     );
@@ -86,6 +109,32 @@ final maintenanceHistoryListProvider =
               category: item.category,
               cost: Money.fromNum(item.cost, isoCode: item.currency),
               attachmentReferences: item.attachmentReferences,
+            ),
+          )
+          .toList();
+    });
+
+final maintenanceScheduleListProvider =
+    FutureProvider.family<List<MaintenanceSchedule>, String>((
+      ref,
+      vehicleId,
+    ) async {
+      final items = await ref
+          .watch(maintenanceScheduleRepositoryProvider)
+          .getByVehicleId(vehicleId);
+      return items
+          .map(
+            (item) => MaintenanceSchedule(
+              id: item.id,
+              vehicleId: item.vehicleId,
+              category: item.category,
+              note: item.note,
+              dueDate: item.dueDate,
+              dueOdometer: item.dueOdometer,
+              recurrenceDays: item.recurrenceDays,
+              recurrenceOdometer: item.recurrenceOdometer,
+              isActive: item.isActive,
+              completedAt: item.completedAt,
             ),
           )
           .toList();

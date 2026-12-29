@@ -10,9 +10,13 @@ erDiagram
     AUTH_USERS ||--o{ FUEL_LOGS : owns
     AUTH_USERS ||--o{ ODOMETER_LOGS : owns
     AUTH_USERS ||--o{ MAINTENANCE_HISTORY : owns
+    AUTH_USERS ||--o{ MAINTENANCE_SCHEDULES : owns
+    AUTH_USERS ||--o{ WEB_PUSH_SUBSCRIPTIONS : configures
     VEHICLES ||--o{ FUEL_LOGS : has
     VEHICLES ||--o{ ODOMETER_LOGS : has
     VEHICLES ||--o{ MAINTENANCE_HISTORY : has
+    VEHICLES ||--o{ MAINTENANCE_SCHEDULES : schedules
+    MAINTENANCE_SCHEDULES ||--o{ NOTIFICATION_DELIVERIES : triggers
 
     AUTH_USERS {
         uuid id PK
@@ -60,6 +64,36 @@ erDiagram
         text currency
         text_array attachment_references
     }
+
+    MAINTENANCE_SCHEDULES {
+        text id PK
+        uuid owner_id FK
+        text vehicle_id FK
+        text category
+        timestamptz due_date
+        integer due_odometer
+        integer recurrence_days
+        integer recurrence_odometer
+        boolean is_active
+    }
+
+    WEB_PUSH_SUBSCRIPTIONS {
+        uuid id PK
+        uuid owner_id FK
+        text endpoint
+        text p256dh
+        text auth
+    }
+
+    NOTIFICATION_DELIVERIES {
+        uuid id PK
+        uuid owner_id FK
+        text vehicle_id FK
+        text schedule_id FK
+        text notification_type
+        text dedupe_key
+        text status
+    }
 ```
 
 ## Authentication
@@ -94,10 +128,9 @@ Supabase authentication errors are allowed to propagate to the caller.
 
 ## Database setup
 
-Apply
-[`20261130091500_create_car_management_tables.sql`](supabase/migrations/20261130091500_create_car_management_tables.sql)
-in the Supabase SQL Editor (or with the Supabase CLI) to create the tables,
-foreign keys, and owner-only RLS policies. Every row gets an `owner_id` from
+Apply the migrations in `supabase/migrations/` in filename order in the
+Supabase SQL Editor (or with the Supabase CLI) to create the tables, foreign
+keys, and owner-only RLS policies. Every row gets an `owner_id` from
 `auth.uid()` by default. The child tables also require their vehicle to belong
 to the same owner.
 
@@ -117,6 +150,22 @@ migration instead of importing the CSVs to create tables; you can import the
 CSV rows into the migration-created tables after replacing the placeholder
 owner ID. Do not run the `CREATE TABLE` migration after CSV import has already
 created tables with the same names.
+
+The maintenance and web-push migration also adds creation timestamps to
+vehicles and odometer/fuel logs. These timestamps support the weekly stale
+odometer reminder. It adds `complete_maintenance_schedule` to atomically
+record completed work and advance recurring schedules.
+
+### Scheduled browser notifications
+
+The dispatcher lives in
+[`supabase/functions/dispatch-maintenance-notifications/`](supabase/functions/dispatch-maintenance-notifications/).
+It sends push notifications for due schedules and vehicles without a recent
+reading. Follow the root
+[Maintenance Notifications setup](../README.md#maintenance-notifications) for
+VAPID key generation, Edge Function secrets, browser configuration, and the
+hourly `pg_cron` job. Keep the VAPID private key and service-role key on the
+server only.
 
 ## Repositories
 

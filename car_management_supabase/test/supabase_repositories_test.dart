@@ -45,6 +45,19 @@ const _maintenanceRow = <String, dynamic>{
   'attachment_references': ['receipt.pdf'],
 };
 
+const _maintenanceScheduleRow = <String, dynamic>{
+  'id': 'schedule-1',
+  'vehicle_id': 'vehicle-1',
+  'category': 'Oil change',
+  'note': 'Synthetic oil',
+  'due_date': '2027-01-02T00:00:00.000Z',
+  'due_odometer': 25000,
+  'recurrence_days': 365,
+  'recurrence_odometer': 10000,
+  'is_active': true,
+  'completed_at': null,
+};
+
 void main() {
   test(
     'decodes rows for each repository using Supabase column names',
@@ -58,6 +71,7 @@ void main() {
           'fuel_logs': [_fuelLogRow],
           'odometer_logs': [_odometerLogRow],
           'maintenance_history': [_maintenanceRow],
+          'maintenance_schedules': [_maintenanceScheduleRow],
         }[table]!;
         return _jsonResponse(request, rows);
       });
@@ -75,6 +89,9 @@ void main() {
         final maintenanceItem = (await SupabaseMaintenanceHistoryRepository(
           supabase,
         ).getByVehicleId('vehicle-1')).single;
+        final schedule = (await SupabaseMaintenanceScheduleRepository(
+          supabase,
+        ).getByVehicleId('vehicle-1')).single;
 
         expect(vehicle.startingOdometer, 12000);
         expect(fuelLog.vehicleId, 'vehicle-1');
@@ -82,11 +99,15 @@ void main() {
         expect(fuelLog.date, DateTime.utc(2026, 1, 2, 3, 4, 5));
         expect(odometerLog.odometerValue, 12500);
         expect(maintenanceItem.attachmentReferences, ['receipt.pdf']);
+        expect(schedule.dueDate, DateTime.utc(2027, 1, 2));
+        expect(schedule.dueOdometer, 25000);
+        expect(schedule.recurrenceOdometer, 10000);
         expect(requests.map((request) => request.url.pathSegments.last), [
           'vehicles',
           'fuel_logs',
           'odometer_logs',
           'maintenance_history',
+          'maintenance_schedules',
         ]);
         for (final request in requests.skip(1)) {
           expect(request.url.queryParameters['vehicle_id'], 'eq.vehicle-1');
@@ -96,6 +117,37 @@ void main() {
       }
     },
   );
+
+  test('completes a maintenance schedule through its atomic RPC', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return _jsonResponse(incoming, null);
+    });
+
+    try {
+      await SupabaseMaintenanceScheduleRepository(supabase).complete(
+        scheduleId: 'schedule-1',
+        completedAt: DateTime.utc(2026, 12, 28, 12),
+        odometerValue: 20000,
+        cost: 85,
+        currency: 'EUR',
+        note: 'Synthetic oil',
+      );
+
+      expect(request.url.pathSegments.last, 'complete_maintenance_schedule');
+      expect(jsonDecode(request.body), {
+        'p_schedule_id': 'schedule-1',
+        'p_completed_at': '2026-12-28T12:00:00.000Z',
+        'p_odometer_value': 20000,
+        'p_cost': 85,
+        'p_currency': 'EUR',
+        'p_note': 'Synthetic oil',
+      });
+    } finally {
+      await supabase.dispose();
+    }
+  });
 
   test('performs vehicle CRUD and validates update IDs', () async {
     final requests = <http.Request>[];
@@ -191,7 +243,7 @@ SupabaseClient _createClient(
 
 http.Response _jsonResponse(
   http.Request request,
-  Object body, {
+  Object? body, {
   int statusCode = 200,
 }) {
   return http.Response(

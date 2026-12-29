@@ -73,6 +73,11 @@ void main() {
           maintenanceHistoryRepositoryProvider.overrideWithValue(
             maintenanceHistoryRepository,
           ),
+          maintenanceScheduleRepositoryProvider.overrideWithValue(
+            InMemoryMaintenanceScheduleRepository(
+              InMemoryMaintenanceHistoryRepository(),
+            ),
+          ),
           odometerLogRepositoryProvider.overrideWithValue(
             odometerLogRepository,
           ),

@@ -133,4 +133,77 @@ void main() {
       expect(await maintenance.getByVehicleId('vehicle-1'), [maintenanceItem]);
     });
   });
+
+  group('in-memory maintenance schedule repository', () {
+    test('completion logs history and advances recurring thresholds', () async {
+      final history = InMemoryMaintenanceHistoryRepository();
+      final schedules = InMemoryMaintenanceScheduleRepository(history);
+      final completedAt = DateTime.utc(2026, 12, 28, 12);
+      const schedule = MaintenanceScheduleDto(
+        id: 'schedule-1',
+        vehicleId: 'vehicle-1',
+        category: 'Oil change',
+        note: 'Synthetic oil',
+        dueDate: null,
+        dueOdometer: 20000,
+        recurrenceDays: null,
+        recurrenceOdometer: 5000,
+        isActive: true,
+        completedAt: null,
+      );
+      await schedules.create(schedule);
+
+      await schedules.complete(
+        scheduleId: schedule.id,
+        completedAt: completedAt,
+        odometerValue: 20000,
+        cost: 85,
+        currency: 'EUR',
+        note: schedule.note,
+      );
+
+      final updated = await schedules.getById(schedule.id);
+      expect(updated!.isActive, isTrue);
+      expect(updated.dueDate, isNull);
+      expect(updated.dueOdometer, 25000);
+      expect(updated.completedAt, completedAt);
+      expect(await history.getByVehicleId('vehicle-1'), hasLength(1));
+      final record = (await history.getByVehicleId('vehicle-1')).single;
+      expect(record.category, 'Oil change');
+      expect(record.cost, 85);
+      expect(record.currency, 'EUR');
+      expect(record.note, 'Synthetic oil');
+    });
+
+    test('completion deactivates a one-time schedule', () async {
+      final history = InMemoryMaintenanceHistoryRepository();
+      final schedules = InMemoryMaintenanceScheduleRepository(history);
+      final completedAt = DateTime.utc(2026, 12, 28, 12);
+      const schedule = MaintenanceScheduleDto(
+        id: 'schedule-once',
+        vehicleId: 'vehicle-1',
+        category: 'Inspection',
+        note: '',
+        dueDate: null,
+        dueOdometer: 20000,
+        recurrenceDays: null,
+        recurrenceOdometer: null,
+        isActive: true,
+        completedAt: null,
+      );
+      await schedules.create(schedule);
+
+      await schedules.complete(
+        scheduleId: schedule.id,
+        completedAt: completedAt,
+        odometerValue: 20000,
+        cost: 0,
+        currency: 'USD',
+        note: '',
+      );
+
+      expect((await schedules.getById(schedule.id))!.isActive, isFalse);
+      expect(await history.getByVehicleId('vehicle-1'), hasLength(1));
+    });
+  });
 }

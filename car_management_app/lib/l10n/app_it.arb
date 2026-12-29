@@ -240,5 +240,59 @@
   "enterNonNegativeCost": "Inserisci un costo non negativo.",
   "date": "Data",
   "attachments": "Allegati",
-  "noAttachments": "Nessun allegato"
+  "noAttachments": "Nessun allegato",
+  "maintenanceSchedulesTab": "Programmazione",
+  "maintenanceHistoryTab": "Cronologia",
+  "addMaintenanceSchedule": "Programma manutenzione",
+  "editMaintenanceSchedule": "Modifica programma manutenzione",
+  "deleteMaintenanceSchedule": "Elimina programma manutenzione",
+  "deleteMaintenanceSchedulePrompt": "Eliminare il programma per {category}?",
+  "@deleteMaintenanceSchedulePrompt": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noMaintenanceSchedules": "Nessuna manutenzione programmata",
+  "maintenanceScheduleHint": "Pianifica il prossimo intervento per data, chilometraggio o entrambi.",
+  "maintenanceDueDate": "Data prevista",
+  "maintenanceDueOdometer": "Chilometraggio previsto (km)",
+  "noDueDate": "Non impostata",
+  "clearDate": "Rimuovi data",
+  "maintenanceRepeatHint": "Lascia vuoti gli intervalli per un intervento singolo.",
+  "maintenanceRepeatDays": "Ripeti ogni (giorni)",
+  "maintenanceRepeatOdometer": "Ripeti ogni (km)",
+  "maintenanceScheduleNeedsThreshold": "Imposta una data, un chilometraggio o entrambi.",
+  "maintenanceRepeatNeedsDate": "La ripetizione per giorni richiede una data prevista.",
+  "maintenanceRepeatNeedsOdometer": "La ripetizione per chilometraggio richiede un valore previsto.",
+  "saveMaintenanceSchedule": "Salva programma",
+  "maintenanceDue": "Scaduta",
+  "maintenanceScheduled": "Programmata",
+  "maintenanceCompleted": "Completata",
+  "recurringMaintenance": "Ricorrente",
+  "completeMaintenance": "Segna come completata",
+  "couldNotLoadMaintenanceSchedules": "Impossibile caricare i programmi di manutenzione.",
+  "maintenanceScheduleActionFailed": "Impossibile aggiornare il programma di manutenzione: {error}",
+  "@maintenanceScheduleActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPushNotificationsTitle": "Notifiche del browser",
+  "webPushNotificationsDescription": "Ricevi promemoria di manutenzione anche quando questa scheda è chiusa.",
+  "enableWebPushNotifications": "Attiva notifiche",
+  "disableWebPushNotifications": "Disattiva notifiche",
+  "webPushEnabled": "Notifiche del browser attivate.",
+  "webPushDisabled": "Notifiche del browser disattivate.",
+  "webPushActionFailed": "Impossibile aggiornare le notifiche del browser: {error}",
+  "@webPushActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

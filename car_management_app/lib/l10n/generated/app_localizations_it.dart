@@ -398,4 +398,116 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noAttachments => 'Nessun allegato';
+
+  @override
+  String get maintenanceSchedulesTab => 'Programmazione';
+
+  @override
+  String get maintenanceHistoryTab => 'Cronologia';
+
+  @override
+  String get addMaintenanceSchedule => 'Programma manutenzione';
+
+  @override
+  String get editMaintenanceSchedule => 'Modifica programma manutenzione';
+
+  @override
+  String get deleteMaintenanceSchedule => 'Elimina programma manutenzione';
+
+  @override
+  String deleteMaintenanceSchedulePrompt(String category) {
+    return 'Eliminare il programma per $category?';
+  }
+
+  @override
+  String get noMaintenanceSchedules => 'Nessuna manutenzione programmata';
+
+  @override
+  String get maintenanceScheduleHint =>
+      'Pianifica il prossimo intervento per data, chilometraggio o entrambi.';
+
+  @override
+  String get maintenanceDueDate => 'Data prevista';
+
+  @override
+  String get maintenanceDueOdometer => 'Chilometraggio previsto (km)';
+
+  @override
+  String get noDueDate => 'Non impostata';
+
+  @override
+  String get clearDate => 'Rimuovi data';
+
+  @override
+  String get maintenanceRepeatHint =>
+      'Lascia vuoti gli intervalli per un intervento singolo.';
+
+  @override
+  String get maintenanceRepeatDays => 'Ripeti ogni (giorni)';
+
+  @override
+  String get maintenanceRepeatOdometer => 'Ripeti ogni (km)';
+
+  @override
+  String get maintenanceScheduleNeedsThreshold =>
+      'Imposta una data, un chilometraggio o entrambi.';
+
+  @override
+  String get maintenanceRepeatNeedsDate =>
+      'La ripetizione per giorni richiede una data prevista.';
+
+  @override
+  String get maintenanceRepeatNeedsOdometer =>
+      'La ripetizione per chilometraggio richiede un valore previsto.';
+
+  @override
+  String get saveMaintenanceSchedule => 'Salva programma';
+
+  @override
+  String get maintenanceDue => 'Scaduta';
+
+  @override
+  String get maintenanceScheduled => 'Programmata';
+
+  @override
+  String get maintenanceCompleted => 'Completata';
+
+  @override
+  String get recurringMaintenance => 'Ricorrente';
+
+  @override
+  String get completeMaintenance => 'Segna come completata';
+
+  @override
+  String get couldNotLoadMaintenanceSchedules =>
+      'Impossibile caricare i programmi di manutenzione.';
+
+  @override
+  String maintenanceScheduleActionFailed(String error) {
+    return 'Impossibile aggiornare il programma di manutenzione: $error';
+  }
+
+  @override
+  String get webPushNotificationsTitle => 'Notifiche del browser';
+
+  @override
+  String get webPushNotificationsDescription =>
+      'Ricevi promemoria di manutenzione anche quando questa scheda è chiusa.';
+
+  @override
+  String get enableWebPushNotifications => 'Attiva notifiche';
+
+  @override
+  String get disableWebPushNotifications => 'Disattiva notifiche';
+
+  @override
+  String get webPushEnabled => 'Notifiche del browser attivate.';
+
+  @override
+  String get webPushDisabled => 'Notifiche del browser disattivate.';
+
+  @override
+  String webPushActionFailed(String error) {
+    return 'Impossibile aggiornare le notifiche del browser: $error';
+  }
 }

@@ -799,6 +799,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No attachments'**
   String get noAttachments;
+
+  /// No description provided for @maintenanceSchedulesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get maintenanceSchedulesTab;
+
+  /// No description provided for @maintenanceHistoryTab.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get maintenanceHistoryTab;
+
+  /// No description provided for @addMaintenanceSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule maintenance'**
+  String get addMaintenanceSchedule;
+
+  /// No description provided for @editMaintenanceSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit maintenance schedule'**
+  String get editMaintenanceSchedule;
+
+  /// No description provided for @deleteMaintenanceSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete maintenance schedule'**
+  String get deleteMaintenanceSchedule;
+
+  /// No description provided for @deleteMaintenanceSchedulePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the schedule for {category}?'**
+  String deleteMaintenanceSchedulePrompt(String category);
+
+  /// No description provided for @noMaintenanceSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance scheduled'**
+  String get noMaintenanceSchedules;
+
+  /// No description provided for @maintenanceScheduleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan upcoming service by date, odometer, or both.'**
+  String get maintenanceScheduleHint;
+
+  /// No description provided for @maintenanceDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get maintenanceDueDate;
+
+  /// No description provided for @maintenanceDueOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Due odometer (km)'**
+  String get maintenanceDueOdometer;
+
+  /// No description provided for @noDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get noDueDate;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @maintenanceRepeatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave repeat intervals blank for a one-time job.'**
+  String get maintenanceRepeatHint;
+
+  /// No description provided for @maintenanceRepeatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (days)'**
+  String get maintenanceRepeatDays;
+
+  /// No description provided for @maintenanceRepeatOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (km)'**
+  String get maintenanceRepeatOdometer;
+
+  /// No description provided for @maintenanceScheduleNeedsThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a due date, odometer value, or both.'**
+  String get maintenanceScheduleNeedsThreshold;
+
+  /// No description provided for @maintenanceRepeatNeedsDate.
+  ///
+  /// In en, this message translates to:
+  /// **'A repeat-by-days interval requires a due date.'**
+  String get maintenanceRepeatNeedsDate;
+
+  /// No description provided for @maintenanceRepeatNeedsOdometer.
+  ///
+  /// In en, this message translates to:
+  /// **'A repeat-by-odometer interval requires a due odometer.'**
+  String get maintenanceRepeatNeedsOdometer;
+
+  /// No description provided for @saveMaintenanceSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Save schedule'**
+  String get saveMaintenanceSchedule;
+
+  /// No description provided for @maintenanceDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get maintenanceDue;
+
+  /// No description provided for @maintenanceScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get maintenanceScheduled;
+
+  /// No description provided for @maintenanceCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get maintenanceCompleted;
+
+  /// No description provided for @recurringMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurringMaintenance;
+
+  /// No description provided for @completeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark complete'**
+  String get completeMaintenance;
+
+  /// No description provided for @couldNotLoadMaintenanceSchedules.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load maintenance schedules.'**
+  String get couldNotLoadMaintenanceSchedules;
+
+  /// No description provided for @maintenanceScheduleActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update maintenance schedule: {error}'**
+  String maintenanceScheduleActionFailed(String error);
+
+  /// No description provided for @webPushNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser notifications'**
+  String get webPushNotificationsTitle;
+
+  /// No description provided for @webPushNotificationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Get maintenance reminders even when this tab is closed.'**
+  String get webPushNotificationsDescription;
+
+  /// No description provided for @enableWebPushNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable notifications'**
+  String get enableWebPushNotifications;
+
+  /// No description provided for @disableWebPushNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable notifications'**
+  String get disableWebPushNotifications;
+
+  /// No description provided for @webPushEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser notifications enabled.'**
+  String get webPushEnabled;
+
+  /// No description provided for @webPushDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser notifications disabled.'**
+  String get webPushDisabled;
+
+  /// No description provided for @webPushActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update browser notifications: {error}'**
+  String webPushActionFailed(String error);
 }
 
 class _AppLocalizationsDelegate
