@@ -760,4 +760,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String webPushActionFailed(String error) {
     return 'Impossibile aggiornare le notifiche del browser: $error';
   }
+
+  @override
+  String get dataExportTitle => 'Esporta i tuoi dati';
+
+  @override
+  String get dataExportDescription =>
+      'Scarica i dati dei veicoli in formato JSON o CSV. I file dei documenti non sono inclusi.';
+
+  @override
+  String get exportDataJson => 'Esporta JSON';
+
+  @override
+  String get exportDataCsv => 'Esporta CSV';
+
+  @override
+  String get exportDataDialogTitle => 'Salva l\'esportazione RoadWorth';
+
+  @override
+  String get exportingData => 'Preparazione dell\'esportazione...';
+
+  @override
+  String get dataExportSaved => 'Esportazione dei dati salvata.';
+
+  @override
+  String couldNotExportData(String error) {
+    return 'Impossibile esportare i dati: $error';
+  }
 }

@@ -753,4 +753,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String webPushActionFailed(String error) {
     return 'Could not update browser notifications: $error';
   }
+
+  @override
+  String get dataExportTitle => 'Export your data';
+
+  @override
+  String get dataExportDescription =>
+      'Download your vehicle records as JSON or CSV. Document files are not included.';
+
+  @override
+  String get exportDataJson => 'Export JSON';
+
+  @override
+  String get exportDataCsv => 'Export CSV';
+
+  @override
+  String get exportDataDialogTitle => 'Save RoadWorth data export';
+
+  @override
+  String get exportingData => 'Preparing export...';
+
+  @override
+  String get dataExportSaved => 'Data export saved.';
+
+  @override
+  String couldNotExportData(String error) {
+    return 'Could not export data: $error';
+  }
 }

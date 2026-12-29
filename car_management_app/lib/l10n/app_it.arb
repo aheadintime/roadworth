@@ -494,5 +494,20 @@
         "type": "String"
       }
     }
+  },
+  "dataExportTitle": "Esporta i tuoi dati",
+  "dataExportDescription": "Scarica i dati dei veicoli in formato JSON o CSV. I file dei documenti non sono inclusi.",
+  "exportDataJson": "Esporta JSON",
+  "exportDataCsv": "Esporta CSV",
+  "exportDataDialogTitle": "Salva l'esportazione RoadWorth",
+  "exportingData": "Preparazione dell'esportazione...",
+  "dataExportSaved": "Esportazione dei dati salvata.",
+  "couldNotExportData": "Impossibile esportare i dati: {error}",
+  "@couldNotExportData": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

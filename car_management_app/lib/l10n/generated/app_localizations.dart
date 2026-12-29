@@ -1411,6 +1411,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not update browser notifications: {error}'**
   String webPushActionFailed(String error);
+
+  /// No description provided for @dataExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your data'**
+  String get dataExportTitle;
+
+  /// No description provided for @dataExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download your vehicle records as JSON or CSV. Document files are not included.'**
+  String get dataExportDescription;
+
+  /// No description provided for @exportDataJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export JSON'**
+  String get exportDataJson;
+
+  /// No description provided for @exportDataCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportDataCsv;
+
+  /// No description provided for @exportDataDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save RoadWorth data export'**
+  String get exportDataDialogTitle;
+
+  /// No description provided for @exportingData.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing export...'**
+  String get exportingData;
+
+  /// No description provided for @dataExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export saved.'**
+  String get dataExportSaved;
+
+  /// No description provided for @couldNotExportData.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export data: {error}'**
+  String couldNotExportData(String error);
 }
 
 class _AppLocalizationsDelegate

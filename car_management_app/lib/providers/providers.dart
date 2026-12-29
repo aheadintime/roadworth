@@ -1,5 +1,6 @@
 import 'package:car_management_supabase/car_management_supabase.dart';
 import 'package:car_management_app/services/vehicle_service.dart';
+import 'package:car_management_app/services/data_export_service.dart';
 import 'package:car_management_app/models/fuel_log.dart';
 import 'package:car_management_app/models/maintenance_history.dart';
 import 'package:car_management_app/models/maintenance_schedule.dart';
@@ -78,6 +79,23 @@ final vehicleServiceProvider = Provider<VehicleService>(
     ref.watch(fuelLogRepositoryProvider),
     ref.watch(maintenanceHistoryRepositoryProvider),
     ref.watch(odometerLogRepositoryProvider),
+  ),
+);
+
+final dataExportServiceProvider = Provider<DataExportService>(
+  (ref) => DataExportService(
+    vehicleRepository: ref.watch(vehicleRepositoryProvider),
+    fuelLogRepository: ref.watch(fuelLogRepositoryProvider),
+    odometerLogRepository: ref.watch(odometerLogRepositoryProvider),
+    maintenanceHistoryRepository: ref.watch(
+      maintenanceHistoryRepositoryProvider,
+    ),
+    maintenanceScheduleRepository: ref.watch(
+      maintenanceScheduleRepositoryProvider,
+    ),
+    maintenanceDocumentRepository: ref.watch(
+      maintenanceDocumentRepositoryProvider,
+    ),
   ),
 );
 

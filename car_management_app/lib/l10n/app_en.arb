@@ -494,5 +494,20 @@
         "type": "String"
       }
     }
+  },
+  "dataExportTitle": "Export your data",
+  "dataExportDescription": "Download your vehicle records as JSON or CSV. Document files are not included.",
+  "exportDataJson": "Export JSON",
+  "exportDataCsv": "Export CSV",
+  "exportDataDialogTitle": "Save RoadWorth data export",
+  "exportingData": "Preparing export...",
+  "dataExportSaved": "Data export saved.",
+  "couldNotExportData": "Could not export data: {error}",
+  "@couldNotExportData": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }
