@@ -219,6 +219,8 @@
   "vehicleTab": "Vehicle",
   "fuelLogsTab": "Fuel logs",
   "maintenanceTab": "Maintenance",
+  "timelineTab": "Activity",
+  "couldNotLoadVehicleTimeline": "Could not load vehicle activity.",
   "addOdometerLog": "Add odometer log",
   "couldNotSaveOdometerLog": "Could not save odometer log: {error}",
   "@couldNotSaveOdometerLog": {
@@ -232,6 +234,82 @@
   "enterOdometerValue": "Enter an odometer value.",
   "saveOdometerLog": "Save odometer log",
   "fuelStatistics": "Fuel statistics",
+  "timelineDateRange": "Date range",
+  "timelineLast30Days": "Last 30 days",
+  "timelineLast90Days": "Last 90 days",
+  "timelineLastYear": "Last 12 months",
+  "timelineAllTime": "All time",
+  "timelineActivityTypes": "Activity types",
+  "timelineSearch": "Search activity",
+  "timelineSearchHint": "Search notes, categories, or documents",
+  "timelineFuelFilter": "Fuel",
+  "timelineOdometerFilter": "Odometer",
+  "timelineMaintenanceFilter": "Maintenance",
+  "timelineReminderFilter": "Reminders",
+  "timelineDocumentFilter": "Documents",
+  "timelineNoActivity": "No activity for the selected filters.",
+  "timelineFuelEntry": "Fuel log",
+  "timelineOdometerEntry": "Odometer update",
+  "timelineReminderEntry": "Reminder: {category}",
+  "@timelineReminderEntry": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineDocumentSubtitle": "Document for {category}",
+  "@timelineDocumentSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineFuelDetails": "{litres} L · {cost} · Odometer: {odometer} km",
+  "@timelineFuelDetails": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineOdometerDetails": "{value} km",
+  "@timelineOdometerDetails": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMaintenanceDetails": "{note} · {cost}",
+  "@timelineMaintenanceDetails": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineScheduleDetails": "Due: {date} · Odometer: {odometer}",
+  "@timelineScheduleDetails": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "String"
+      }
+    }
+  },
   "totalFuelUsed": "Total fuel used",
   "litresValue": "{value} L",
   "@litresValue": {

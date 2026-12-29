@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:car_management_data/car_management_data.dart';
 
 abstract interface class MaintenanceDocumentRepository {
+  Future<List<MaintenanceDocumentItemDto>> getByVehicleId(String vehicleId);
+
   Future<List<MaintenanceDocumentItemDto>> getByMaintenanceHistoryId(
     String maintenanceHistoryId,
   );

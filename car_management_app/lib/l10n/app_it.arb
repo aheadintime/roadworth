@@ -219,6 +219,8 @@
   "vehicleTab": "Veicolo",
   "fuelLogsTab": "Rifornimenti",
   "maintenanceTab": "Manutenzione",
+  "timelineTab": "Attività",
+  "couldNotLoadVehicleTimeline": "Impossibile caricare le attività del veicolo.",
   "addOdometerLog": "Aggiungi rilevazione del chilometraggio",
   "couldNotSaveOdometerLog": "Impossibile salvare la rilevazione del chilometraggio: {error}",
   "@couldNotSaveOdometerLog": {
@@ -232,6 +234,82 @@
   "enterOdometerValue": "Inserisci il chilometraggio.",
   "saveOdometerLog": "Salva rilevazione",
   "fuelStatistics": "Statistiche sui consumi",
+  "timelineDateRange": "Intervallo di date",
+  "timelineLast30Days": "Ultimi 30 giorni",
+  "timelineLast90Days": "Ultimi 90 giorni",
+  "timelineLastYear": "Ultimi 12 mesi",
+  "timelineAllTime": "Sempre",
+  "timelineActivityTypes": "Tipi di attività",
+  "timelineSearch": "Cerca attività",
+  "timelineSearchHint": "Cerca note, categorie o documenti",
+  "timelineFuelFilter": "Carburante",
+  "timelineOdometerFilter": "Chilometraggio",
+  "timelineMaintenanceFilter": "Manutenzione",
+  "timelineReminderFilter": "Promemoria",
+  "timelineDocumentFilter": "Documenti",
+  "timelineNoActivity": "Nessuna attività per i filtri selezionati.",
+  "timelineFuelEntry": "Rifornimento",
+  "timelineOdometerEntry": "Aggiornamento chilometraggio",
+  "timelineReminderEntry": "Promemoria: {category}",
+  "@timelineReminderEntry": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineDocumentSubtitle": "Documento per {category}",
+  "@timelineDocumentSubtitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineFuelDetails": "{litres} L · {cost} · Chilometraggio: {odometer} km",
+  "@timelineFuelDetails": {
+    "placeholders": {
+      "litres": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineOdometerDetails": "{value} km",
+  "@timelineOdometerDetails": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMaintenanceDetails": "{note} · {cost}",
+  "@timelineMaintenanceDetails": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineScheduleDetails": "Scadenza: {date} · Chilometraggio: {odometer}",
+  "@timelineScheduleDetails": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "odometer": {
+        "type": "String"
+      }
+    }
+  },
   "totalFuelUsed": "Carburante totale utilizzato",
   "litresValue": "{value} L",
   "@litresValue": {

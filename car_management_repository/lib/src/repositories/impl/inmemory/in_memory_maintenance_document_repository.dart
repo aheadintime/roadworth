@@ -9,6 +9,20 @@ class InMemoryMaintenanceDocumentRepository
   int _nextId = 0;
 
   @override
+  Future<List<MaintenanceDocumentItemDto>> getByVehicleId(
+    String vehicleId,
+  ) async {
+    final documents =
+        _documents.values
+            .where((document) => document.vehicleId == vehicleId)
+            .toList()
+          ..sort(
+            (first, second) => second.createdAt.compareTo(first.createdAt),
+          );
+    return List.unmodifiable(documents);
+  }
+
+  @override
   Future<List<MaintenanceDocumentItemDto>> getByMaintenanceHistoryId(
     String maintenanceHistoryId,
   ) async {

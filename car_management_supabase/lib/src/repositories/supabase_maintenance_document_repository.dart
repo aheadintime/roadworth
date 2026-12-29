@@ -23,6 +23,18 @@ class SupabaseMaintenanceDocumentRepository
   final String bucketName;
 
   @override
+  Future<List<MaintenanceDocumentItemDto>> getByVehicleId(
+    String vehicleId,
+  ) async {
+    final rows = await supabase
+        .from('maintenance_documents')
+        .select()
+        .eq('vehicle_id', vehicleId)
+        .order('created_at', ascending: false);
+    return List.unmodifiable(rows.map(_decodeRow));
+  }
+
+  @override
   Future<List<MaintenanceDocumentItemDto>> getByMaintenanceHistoryId(
     String maintenanceHistoryId,
   ) async {

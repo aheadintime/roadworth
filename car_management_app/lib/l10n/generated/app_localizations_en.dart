@@ -359,6 +359,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceTab => 'Maintenance';
 
   @override
+  String get timelineTab => 'Activity';
+
+  @override
+  String get couldNotLoadVehicleTimeline => 'Could not load vehicle activity.';
+
+  @override
   String get addOdometerLog => 'Add odometer log';
 
   @override
@@ -377,6 +383,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fuelStatistics => 'Fuel statistics';
+
+  @override
+  String get timelineDateRange => 'Date range';
+
+  @override
+  String get timelineLast30Days => 'Last 30 days';
+
+  @override
+  String get timelineLast90Days => 'Last 90 days';
+
+  @override
+  String get timelineLastYear => 'Last 12 months';
+
+  @override
+  String get timelineAllTime => 'All time';
+
+  @override
+  String get timelineActivityTypes => 'Activity types';
+
+  @override
+  String get timelineSearch => 'Search activity';
+
+  @override
+  String get timelineSearchHint => 'Search notes, categories, or documents';
+
+  @override
+  String get timelineFuelFilter => 'Fuel';
+
+  @override
+  String get timelineOdometerFilter => 'Odometer';
+
+  @override
+  String get timelineMaintenanceFilter => 'Maintenance';
+
+  @override
+  String get timelineReminderFilter => 'Reminders';
+
+  @override
+  String get timelineDocumentFilter => 'Documents';
+
+  @override
+  String get timelineNoActivity => 'No activity for the selected filters.';
+
+  @override
+  String get timelineFuelEntry => 'Fuel log';
+
+  @override
+  String get timelineOdometerEntry => 'Odometer update';
+
+  @override
+  String timelineReminderEntry(String category) {
+    return 'Reminder: $category';
+  }
+
+  @override
+  String timelineDocumentSubtitle(String category) {
+    return 'Document for $category';
+  }
+
+  @override
+  String timelineFuelDetails(String litres, String cost, int odometer) {
+    return '$litres L · $cost · Odometer: $odometer km';
+  }
+
+  @override
+  String timelineOdometerDetails(int value) {
+    return '$value km';
+  }
+
+  @override
+  String timelineMaintenanceDetails(String note, String cost) {
+    return '$note · $cost';
+  }
+
+  @override
+  String timelineScheduleDetails(String date, String odometer) {
+    return 'Due: $date · Odometer: $odometer';
+  }
 
   @override
   String get totalFuelUsed => 'Total fuel used';

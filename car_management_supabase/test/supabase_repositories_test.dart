@@ -73,6 +73,26 @@ const _maintenanceScheduleRow = <String, dynamic>{
 };
 
 void main() {
+  test('loads maintenance documents scoped to a vehicle', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return _jsonResponse(incoming, [_maintenanceDocumentRow]);
+    });
+
+    try {
+      final documents = await SupabaseMaintenanceDocumentRepository(supabase)
+          .getByVehicleId('vehicle-1');
+
+      expect(documents.single.id, 'document-1');
+      expect(request.url.pathSegments.last, 'maintenance_documents');
+      expect(request.url.queryParameters['vehicle_id'], 'eq.vehicle-1');
+      expect(request.url.queryParameters['order'], 'created_at.desc.nullslast');
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
   test(
     'validates document uploads and requires an authenticated user',
     () async {

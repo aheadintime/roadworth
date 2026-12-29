@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../maintenance_history/maintenance_history.dart';
 import '../widgets/vehicle_overview.dart';
+import 'vehicle_timeline_tab.dart';
 
 class VehicleDetailScreen extends ConsumerWidget {
   const VehicleDetailScreen({required this.vehicleId, super.key});
@@ -53,15 +54,17 @@ class _VehicleDetails extends StatelessWidget {
         : vehicle.nickname;
 
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: Text(displayName),
           bottom: TabBar(
+            isScrollable: true,
             tabs: [
               Tab(text: l10n.vehicleTab),
               Tab(text: l10n.fuelLogsTab),
               Tab(text: l10n.maintenanceTab),
+              Tab(text: l10n.timelineTab),
             ],
           ),
         ),
@@ -70,6 +73,7 @@ class _VehicleDetails extends StatelessWidget {
             VehicleOverview(vehicle: vehicle),
             FuelLogTab(vehicleId: vehicle.id),
             MaintenanceHistoryTab(vehicleId: vehicle.id),
+            VehicleTimelineTab(vehicleId: vehicle.id),
           ],
         ),
       ),

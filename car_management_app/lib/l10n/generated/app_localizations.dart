@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'Maintenance'**
   String get maintenanceTab;
 
+  /// No description provided for @timelineTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get timelineTab;
+
+  /// No description provided for @couldNotLoadVehicleTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load vehicle activity.'**
+  String get couldNotLoadVehicleTimeline;
+
   /// No description provided for @addOdometerLog.
   ///
   /// In en, this message translates to:
@@ -763,6 +775,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fuel statistics'**
   String get fuelStatistics;
+
+  /// No description provided for @timelineDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get timelineDateRange;
+
+  /// No description provided for @timelineLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get timelineLast30Days;
+
+  /// No description provided for @timelineLast90Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get timelineLast90Days;
+
+  /// No description provided for @timelineLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get timelineLastYear;
+
+  /// No description provided for @timelineAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get timelineAllTime;
+
+  /// No description provided for @timelineActivityTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity types'**
+  String get timelineActivityTypes;
+
+  /// No description provided for @timelineSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search activity'**
+  String get timelineSearch;
+
+  /// No description provided for @timelineSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes, categories, or documents'**
+  String get timelineSearchHint;
+
+  /// No description provided for @timelineFuelFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get timelineFuelFilter;
+
+  /// No description provided for @timelineOdometerFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get timelineOdometerFilter;
+
+  /// No description provided for @timelineMaintenanceFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get timelineMaintenanceFilter;
+
+  /// No description provided for @timelineReminderFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get timelineReminderFilter;
+
+  /// No description provided for @timelineDocumentFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get timelineDocumentFilter;
+
+  /// No description provided for @timelineNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity for the selected filters.'**
+  String get timelineNoActivity;
+
+  /// No description provided for @timelineFuelEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel log'**
+  String get timelineFuelEntry;
+
+  /// No description provided for @timelineOdometerEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer update'**
+  String get timelineOdometerEntry;
+
+  /// No description provided for @timelineReminderEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder: {category}'**
+  String timelineReminderEntry(String category);
+
+  /// No description provided for @timelineDocumentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document for {category}'**
+  String timelineDocumentSubtitle(String category);
+
+  /// No description provided for @timelineFuelDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{litres} L · {cost} · Odometer: {odometer} km'**
+  String timelineFuelDetails(String litres, String cost, int odometer);
+
+  /// No description provided for @timelineOdometerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} km'**
+  String timelineOdometerDetails(int value);
+
+  /// No description provided for @timelineMaintenanceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {cost}'**
+  String timelineMaintenanceDetails(String note, String cost);
+
+  /// No description provided for @timelineScheduleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Due: {date} · Odometer: {odometer}'**
+  String timelineScheduleDetails(String date, String odometer);
 
   /// No description provided for @totalFuelUsed.
   ///

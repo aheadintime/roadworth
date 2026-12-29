@@ -4,6 +4,7 @@ import 'package:car_management_app/models/fuel_log.dart';
 import 'package:car_management_app/models/maintenance_history.dart';
 import 'package:car_management_app/models/maintenance_schedule.dart';
 import 'package:car_management_app/models/vehicle.dart';
+import 'package:car_management_app/models/vehicle_timeline_entry.dart';
 import 'package:car_management_app/services/web_push/web_push_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money2/money2.dart';
@@ -158,6 +159,31 @@ final maintenanceScheduleListProvider =
             ),
           )
           .toList();
+    });
+
+final vehicleTimelineProvider =
+    FutureProvider.family<List<VehicleTimelineEntry>, String>((
+          ref,
+          vehicleId,
+    ) async {
+          final vehicleFuture = ref.watch(vehicleDetailProvider(vehicleId).future);
+          final schedulesFuture = ref.watch(
+            maintenanceScheduleListProvider(vehicleId).future,
+          );
+          final documentsFuture = ref
+              .watch(maintenanceDocumentRepositoryProvider)
+              .getByVehicleId(vehicleId);
+          final vehicle = await vehicleFuture;
+          if (vehicle == null) {
+            return const [];
+          }
+          final schedules = await schedulesFuture;
+          final documents = await documentsFuture;
+          return buildVehicleTimeline(
+            vehicle: vehicle,
+            schedules: schedules,
+            documents: documents,
+          );
     });
 
 final allMaintenanceSchedulesProvider =

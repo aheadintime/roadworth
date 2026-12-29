@@ -362,6 +362,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get maintenanceTab => 'Manutenzione';
 
   @override
+  String get timelineTab => 'Attività';
+
+  @override
+  String get couldNotLoadVehicleTimeline =>
+      'Impossibile caricare le attività del veicolo.';
+
+  @override
   String get addOdometerLog => 'Aggiungi rilevazione del chilometraggio';
 
   @override
@@ -380,6 +387,84 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fuelStatistics => 'Statistiche sui consumi';
+
+  @override
+  String get timelineDateRange => 'Intervallo di date';
+
+  @override
+  String get timelineLast30Days => 'Ultimi 30 giorni';
+
+  @override
+  String get timelineLast90Days => 'Ultimi 90 giorni';
+
+  @override
+  String get timelineLastYear => 'Ultimi 12 mesi';
+
+  @override
+  String get timelineAllTime => 'Sempre';
+
+  @override
+  String get timelineActivityTypes => 'Tipi di attività';
+
+  @override
+  String get timelineSearch => 'Cerca attività';
+
+  @override
+  String get timelineSearchHint => 'Cerca note, categorie o documenti';
+
+  @override
+  String get timelineFuelFilter => 'Carburante';
+
+  @override
+  String get timelineOdometerFilter => 'Chilometraggio';
+
+  @override
+  String get timelineMaintenanceFilter => 'Manutenzione';
+
+  @override
+  String get timelineReminderFilter => 'Promemoria';
+
+  @override
+  String get timelineDocumentFilter => 'Documenti';
+
+  @override
+  String get timelineNoActivity => 'Nessuna attività per i filtri selezionati.';
+
+  @override
+  String get timelineFuelEntry => 'Rifornimento';
+
+  @override
+  String get timelineOdometerEntry => 'Aggiornamento chilometraggio';
+
+  @override
+  String timelineReminderEntry(String category) {
+    return 'Promemoria: $category';
+  }
+
+  @override
+  String timelineDocumentSubtitle(String category) {
+    return 'Documento per $category';
+  }
+
+  @override
+  String timelineFuelDetails(String litres, String cost, int odometer) {
+    return '$litres L · $cost · Chilometraggio: $odometer km';
+  }
+
+  @override
+  String timelineOdometerDetails(int value) {
+    return '$value km';
+  }
+
+  @override
+  String timelineMaintenanceDetails(String note, String cost) {
+    return '$note · $cost';
+  }
+
+  @override
+  String timelineScheduleDetails(String date, String odometer) {
+    return 'Scadenza: $date · Chilometraggio: $odometer';
+  }
 
   @override
   String get totalFuelUsed => 'Carburante totale utilizzato';
