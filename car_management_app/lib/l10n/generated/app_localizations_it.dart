@@ -211,10 +211,55 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vehiclesTitle => 'Veicoli';
 
   @override
+  String get schedulesTitle => 'Programmi';
+
+  @override
+  String get refreshSchedules => 'Aggiorna programmi';
+
+  @override
   String get profileTooltip => 'Profilo';
 
   @override
   String get refreshVehicles => 'Aggiorna veicoli';
+
+  @override
+  String get notificationsTitle => 'Notifiche';
+
+  @override
+  String get refreshNotifications => 'Aggiorna notifiche';
+
+  @override
+  String get noNotifications => 'Nessuna notifica';
+
+  @override
+  String get notificationsEmptyHint =>
+      'Qui appariranno i promemoria programmati e di chilometraggio.';
+
+  @override
+  String get couldNotLoadNotifications => 'Impossibile caricare le notifiche.';
+
+  @override
+  String notificationActionFailed(String error) {
+    return 'Impossibile aprire la notifica: $error';
+  }
+
+  @override
+  String notificationMaintenanceTitle(String category) {
+    return 'Promemoria in scadenza: $category';
+  }
+
+  @override
+  String notificationMaintenanceBody(String vehicle) {
+    return 'Veicolo: $vehicle';
+  }
+
+  @override
+  String get notificationOdometerTitle => 'Aggiorna il chilometraggio';
+
+  @override
+  String notificationOdometerBody(String vehicle) {
+    return 'Non aggiorni il chilometraggio di $vehicle da più di una settimana.';
+  }
 
   @override
   String get addVehicle => 'Aggiungi veicolo';
@@ -400,19 +445,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get noAttachments => 'Nessun allegato';
 
   @override
-  String get maintenanceSchedulesTab => 'Programmazione';
+  String get maintenanceSchedulesTab => 'Programmi';
 
   @override
   String get maintenanceHistoryTab => 'Cronologia';
 
   @override
-  String get addMaintenanceSchedule => 'Programma manutenzione';
+  String get addMaintenanceSchedule => 'Aggiungi programma';
 
   @override
-  String get editMaintenanceSchedule => 'Modifica programma manutenzione';
+  String get editMaintenanceSchedule => 'Modifica programma';
 
   @override
-  String get deleteMaintenanceSchedule => 'Elimina programma manutenzione';
+  String get deleteMaintenanceSchedule => 'Elimina programma';
 
   @override
   String deleteMaintenanceSchedulePrompt(String category) {
@@ -420,11 +465,47 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get noMaintenanceSchedules => 'Nessuna manutenzione programmata';
+  String get noMaintenanceSchedules => 'Nessun programma';
 
   @override
   String get maintenanceScheduleHint =>
-      'Pianifica il prossimo intervento per data, chilometraggio o entrambi.';
+      'Programma manutenzione, bollo, assicurazione e altri promemoria per il veicolo.';
+
+  @override
+  String get scheduleVehicle => 'Veicolo';
+
+  @override
+  String get scheduleType => 'Tipo di promemoria';
+
+  @override
+  String get scheduleName => 'Titolo del promemoria';
+
+  @override
+  String get scheduleTypeMaintenance => 'Manutenzione';
+
+  @override
+  String get scheduleTypeVehicleTax => 'Bollo auto';
+
+  @override
+  String get scheduleTypeInsurance => 'Assicurazione';
+
+  @override
+  String get scheduleTypeCustom => 'Altro';
+
+  @override
+  String get scheduleRepeatMonths => 'Ripeti ogni (mesi)';
+
+  @override
+  String get scheduleNeedsVehicle => 'Seleziona un veicolo per il programma.';
+
+  @override
+  String get scheduleNeedsDueDate =>
+      'Imposta una data di scadenza per questo promemoria.';
+
+  @override
+  String scheduleCompletionPrompt(String category) {
+    return 'Segnare $category come completato?';
+  }
 
   @override
   String get maintenanceDueDate => 'Data prevista';
@@ -440,7 +521,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get maintenanceRepeatHint =>
-      'Lascia vuoti gli intervalli per un intervento singolo.';
+      'Lascia vuoti gli intervalli per un promemoria singolo. Bollo e assicurazione vengono impostati annualmente.';
 
   @override
   String get maintenanceRepeatDays => 'Ripeti ogni (giorni)';
@@ -480,11 +561,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get couldNotLoadMaintenanceSchedules =>
-      'Impossibile caricare i programmi di manutenzione.';
+      'Impossibile caricare i programmi.';
 
   @override
   String maintenanceScheduleActionFailed(String error) {
-    return 'Impossibile aggiornare il programma di manutenzione: $error';
+    return 'Impossibile aggiornare il programma: $error';
   }
 
   @override

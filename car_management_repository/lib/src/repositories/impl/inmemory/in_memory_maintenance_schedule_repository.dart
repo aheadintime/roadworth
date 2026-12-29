@@ -28,24 +28,30 @@ class InMemoryMaintenanceScheduleRepository
       throw StateError('No maintenance schedule exists with ID $scheduleId.');
     }
 
-    await _historyRepository.create(
-      MaintenanceHistoryItemDto(
-        id: completedAt.microsecondsSinceEpoch.toString(),
-        vehicleId: schedule.vehicleId,
-        date: completedAt,
-        note: note,
-        category: schedule.category,
-        cost: cost,
-        currency: currency,
-      ),
-    );
+    if (schedule.scheduleType == 'maintenance') {
+      await _historyRepository.create(
+        MaintenanceHistoryItemDto(
+          id: completedAt.microsecondsSinceEpoch.toString(),
+          vehicleId: schedule.vehicleId,
+          date: completedAt,
+          note: note,
+          category: schedule.category,
+          cost: cost,
+          currency: currency,
+        ),
+      );
+    }
 
     final hasRecurrence =
-        schedule.recurrenceDays != null || schedule.recurrenceOdometer != null;
+        schedule.recurrenceDays != null ||
+        schedule.recurrenceMonths != null ||
+        schedule.recurrenceOdometer != null;
     await update(
       scheduleId,
       schedule.copyWith(
-        dueDate: schedule.recurrenceDays == null
+        dueDate: schedule.recurrenceMonths != null
+            ? _addMonths(completedAt, schedule.recurrenceMonths!)
+            : schedule.recurrenceDays == null
             ? null
             : completedAt.add(Duration(days: schedule.recurrenceDays!)),
         dueOdometer: schedule.recurrenceOdometer == null
@@ -56,4 +62,33 @@ class InMemoryMaintenanceScheduleRepository
       ),
     );
   }
+}
+
+DateTime _addMonths(DateTime date, int months) {
+  final monthIndex = date.month - 1 + months;
+  final year = date.year + monthIndex ~/ 12;
+  final month = monthIndex % 12 + 1;
+  final daysInMonth = DateTime(year, month + 1, 0).day;
+  final day = date.day < daysInMonth ? date.day : daysInMonth;
+  return date.isUtc
+      ? DateTime.utc(
+          year,
+          month,
+          day,
+          date.hour,
+          date.minute,
+          date.second,
+          date.millisecond,
+          date.microsecond,
+        )
+      : DateTime(
+          year,
+          month,
+          day,
+          date.hour,
+          date.minute,
+          date.second,
+          date.millisecond,
+          date.microsecond,
+        );
 }

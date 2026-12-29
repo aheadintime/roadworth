@@ -49,6 +49,10 @@ final maintenanceScheduleRepositoryProvider =
       ),
     );
 
+final notificationRepositoryProvider = Provider<NotificationRepository>(
+  (ref) => SupabaseNotificationRepository(ref.watch(supabaseClientProvider)),
+);
+
 final odometerLogRepositoryProvider = Provider<OdometerLogRepository>(
   (ref) => SupabaseOdometerLogRepository(ref.watch(supabaseClientProvider)),
 );
@@ -127,11 +131,13 @@ final maintenanceScheduleListProvider =
             (item) => MaintenanceSchedule(
               id: item.id,
               vehicleId: item.vehicleId,
+              scheduleType: ScheduleType.fromValue(item.scheduleType),
               category: item.category,
               note: item.note,
               dueDate: item.dueDate,
               dueOdometer: item.dueOdometer,
               recurrenceDays: item.recurrenceDays,
+              recurrenceMonths: item.recurrenceMonths,
               recurrenceOdometer: item.recurrenceOdometer,
               isActive: item.isActive,
               completedAt: item.completedAt,
@@ -139,3 +145,36 @@ final maintenanceScheduleListProvider =
           )
           .toList();
     });
+
+final allMaintenanceSchedulesProvider =
+    FutureProvider<List<MaintenanceSchedule>>((ref) async {
+          final items = await ref
+              .watch(maintenanceScheduleRepositoryProvider)
+              .getAll();
+          return items
+              .map(
+                (item) => MaintenanceSchedule(
+                  id: item.id,
+                  vehicleId: item.vehicleId,
+                  scheduleType: ScheduleType.fromValue(item.scheduleType),
+                  category: item.category,
+                  note: item.note,
+                  dueDate: item.dueDate,
+                  dueOdometer: item.dueOdometer,
+                  recurrenceDays: item.recurrenceDays,
+                  recurrenceMonths: item.recurrenceMonths,
+                  recurrenceOdometer: item.recurrenceOdometer,
+                  isActive: item.isActive,
+                  completedAt: item.completedAt,
+                ),
+              )
+              .toList();
+    });
+
+final notificationListProvider = FutureProvider<List<NotificationDeliveryDto>>(
+  (ref) => ref.watch(notificationRepositoryProvider).getSentNotifications(),
+);
+
+final unreadNotificationCountProvider = FutureProvider<int>(
+  (ref) => ref.watch(notificationRepositoryProvider).getUnreadCount(),
+);

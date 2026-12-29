@@ -1,23 +1,62 @@
 import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/models/vehicle.dart';
 import 'package:car_management_app/providers/providers.dart';
+import 'package:car_management_app/screens/notifications/notification_list.dart';
 import 'package:car_management_app/screens/profile/profile.dart';
+import 'package:car_management_app/screens/schedules/schedules.dart';
 import 'package:car_management_app/screens/vehicle_detail/vehicle_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class VehicleListScreen extends ConsumerWidget {
+class VehicleListScreen extends ConsumerStatefulWidget {
   const VehicleListScreen({super.key});
+
+  @override
+  ConsumerState<VehicleListScreen> createState() => _VehicleListScreenState();
+}
+
+class _VehicleListScreenState extends ConsumerState<VehicleListScreen> {
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      body: _selectedIndex == 0
+          ? const _VehicleListTab()
+          : const SchedulesScreen(),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.directions_car_outlined),
+            label: l10n.vehiclesTitle,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.event_note_outlined),
+            label: l10n.schedulesTitle,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VehicleListTab extends ConsumerWidget {
+  const _VehicleListTab();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final vehicles = ref.watch(vehicleListProvider);
+    final unreadNotificationCount = ref.watch(unreadNotificationCountProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.vehiclesTitle),
         actions: [
+          _NotificationsAction(unreadCount: unreadNotificationCount),
           IconButton(
             tooltip: l10n.profileTooltip,
             onPressed: () => Navigator.of(context).push(
@@ -53,6 +92,42 @@ class VehicleListScreen extends ConsumerWidget {
           onRetry: () => ref.invalidate(vehicleListProvider),
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
+      ),
+    );
+  }
+}
+
+class _NotificationsAction extends ConsumerWidget {
+  const _NotificationsAction({required this.unreadCount});
+
+  final AsyncValue<int> unreadCount;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final label = unreadCount.when<Widget?>(
+      data: (count) => count > 0 ? Text('$count') : null,
+      error: (error, stackTrace) => const Text('!'),
+      loading: () => null,
+    );
+
+    return Badge(
+      isLabelVisible: label != null,
+      label: label,
+      child: IconButton(
+        tooltip: unreadCount.hasError
+            ? l10n.couldNotLoadNotifications
+            : l10n.notificationsTitle,
+        onPressed: () async {
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) => const NotificationListScreen(),
+            ),
+          );
+          ref.invalidate(notificationListProvider);
+          ref.invalidate(unreadNotificationCountProvider);
+        },
+        icon: const Icon(Icons.notifications_none_outlined),
       ),
     );
   }
@@ -122,9 +197,8 @@ class _VehicleCreationBottomSheetState
       if (mounted) {
         setState(() {
           _isSaving = false;
-          _saveError = AppLocalizations.of(
-            context,
-          ).couldNotSaveVehicle('$error');
+          _saveError = AppLocalizations.of(context)
+              .couldNotSaveVehicle('$error');
         });
       }
     }
@@ -146,7 +220,10 @@ class _VehicleCreationBottomSheetState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.addVehicle, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              l10n.addVehicle,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 20),
             _textField(
               controller: _makeController,

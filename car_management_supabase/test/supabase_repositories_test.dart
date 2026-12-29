@@ -48,12 +48,14 @@ const _maintenanceRow = <String, dynamic>{
 const _maintenanceScheduleRow = <String, dynamic>{
   'id': 'schedule-1',
   'vehicle_id': 'vehicle-1',
-  'category': 'Oil change',
-  'note': 'Synthetic oil',
+  'schedule_type': 'vehicle_tax',
+  'category': 'Annual road tax',
+  'note': '',
   'due_date': '2027-01-02T00:00:00.000Z',
-  'due_odometer': 25000,
-  'recurrence_days': 365,
-  'recurrence_odometer': 10000,
+  'due_odometer': null,
+  'recurrence_days': null,
+  'recurrence_months': 12,
+  'recurrence_odometer': null,
   'is_active': true,
   'completed_at': null,
 };
@@ -100,8 +102,10 @@ void main() {
         expect(odometerLog.odometerValue, 12500);
         expect(maintenanceItem.attachmentReferences, ['receipt.pdf']);
         expect(schedule.dueDate, DateTime.utc(2027, 1, 2));
-        expect(schedule.dueOdometer, 25000);
-        expect(schedule.recurrenceOdometer, 10000);
+        expect(schedule.scheduleType, 'vehicle_tax');
+        expect(schedule.recurrenceMonths, 12);
+        expect(schedule.dueOdometer, isNull);
+        expect(schedule.recurrenceOdometer, isNull);
         expect(requests.map((request) => request.url.pathSegments.last), [
           'vehicles',
           'fuel_logs',
@@ -144,6 +148,122 @@ void main() {
         'p_currency': 'EUR',
         'p_note': 'Synthetic oil',
       });
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
+  test('encodes reminder type and calendar recurrence for schedules', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return _jsonResponse(incoming, _maintenanceScheduleRow);
+    });
+
+    try {
+      await SupabaseMaintenanceScheduleRepository(supabase).create(
+        MaintenanceScheduleDto(
+          id: 'schedule-1',
+          vehicleId: 'vehicle-1',
+          scheduleType: 'vehicle_tax',
+          category: 'Annual road tax',
+          note: '',
+          dueDate: DateTime.utc(2027, 1, 2),
+          dueOdometer: null,
+          recurrenceDays: null,
+          recurrenceMonths: 12,
+          recurrenceOdometer: null,
+          isActive: true,
+          completedAt: null,
+        ),
+      );
+
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      expect(body['schedule_type'], 'vehicle_tax');
+      expect(body['recurrence_months'], 12);
+      expect(body['recurrence_days'], isNull);
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
+  test('loads sent notifications with vehicle and schedule details', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return _jsonResponse(incoming, [
+        {
+          'id': 'notification-1',
+          'vehicle_id': 'vehicle-1',
+          'notification_type': 'maintenance_due',
+          'sent_at': '2026-01-03T03:04:05.000Z',
+          'read_at': null,
+          'vehicle': {'nickname': 'Daily', 'make': 'Honda', 'model': 'Civic'},
+          'schedule': {'category': 'Oil change'},
+        },
+      ]);
+    });
+
+    try {
+      final notification = (await SupabaseNotificationRepository(
+        supabase,
+      ).getSentNotifications()).single;
+
+      expect(notification.id, 'notification-1');
+      expect(notification.vehicleName, 'Daily');
+      expect(notification.kind, NotificationKind.maintenanceDue);
+      expect(notification.maintenanceCategory, 'Oil change');
+      expect(notification.isUnread, isTrue);
+      expect(request.url.pathSegments.last, 'notification_deliveries');
+      expect(request.url.queryParameters['status'], 'eq.sent');
+      expect(request.url.queryParameters['order'], 'sent_at.desc.nullslast');
+      expect(
+        request.url.queryParameters['select'],
+        contains('notification_deliveries_vehicle_owner_fkey'),
+      );
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
+  test('counts unread sent notifications', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return _jsonResponse(incoming, [
+        {'id': 'notification-1'},
+        {'id': 'notification-2'},
+      ]);
+    });
+
+    try {
+      expect(
+        await SupabaseNotificationRepository(supabase).getUnreadCount(),
+        2,
+      );
+      expect(request.url.queryParameters['status'], 'eq.sent');
+      expect(request.url.queryParameters['read_at'], 'is.null');
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
+  test('marks only an unread notification as read', () async {
+    late http.Request request;
+    final supabase = _createClient((incoming) async {
+      request = incoming;
+      return http.Response('', 204, request: incoming);
+    });
+
+    try {
+      await SupabaseNotificationRepository(supabase)
+          .markAsRead('notification-1');
+
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      expect(request.method, 'PATCH');
+      expect(DateTime.parse(body['read_at'] as String).isUtc, isTrue);
+      expect(request.url.queryParameters['id'], 'eq.notification-1');
+      expect(request.url.queryParameters['read_at'], 'is.null');
     } finally {
       await supabase.dispose();
     }

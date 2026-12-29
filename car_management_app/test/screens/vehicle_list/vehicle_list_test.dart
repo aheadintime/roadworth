@@ -42,6 +42,9 @@ void main() {
           odometerLogRepositoryProvider.overrideWithValue(
             odometerLogRepository,
           ),
+          notificationRepositoryProvider.overrideWithValue(
+            InMemoryNotificationRepository(),
+          ),
         ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -104,6 +107,9 @@ void main() {
           ),
           odometerLogRepositoryProvider.overrideWithValue(
             odometerLogRepository,
+          ),
+          notificationRepositoryProvider.overrideWithValue(
+            InMemoryNotificationRepository(),
           ),
         ],
         child: const MaterialApp(
@@ -172,6 +178,9 @@ void main() {
           odometerLogRepositoryProvider.overrideWithValue(
             odometerLogRepository,
           ),
+          notificationRepositoryProvider.overrideWithValue(
+            InMemoryNotificationRepository(),
+          ),
         ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -198,6 +207,79 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('No fuel logs yet'), findsOneWidget);
+  });
+
+  testWidgets('opens notifications and updates the unread badge', (
+    tester,
+  ) async {
+    final vehicleRepository = InMemoryVehicleRepository();
+    final fuelLogRepository = InMemoryFuelLogRepository();
+    final maintenanceHistoryRepository = InMemoryMaintenanceHistoryRepository();
+    final odometerLogRepository = InMemoryOdometerLogRepository();
+    final notificationRepository = InMemoryNotificationRepository([
+      NotificationDeliveryDto(
+        id: 'notification-1',
+        vehicleId: 'vehicle-1',
+        vehicleName: 'Comet',
+        kind: NotificationKind.odometerInactive,
+        sentAt: DateTime.utc(2026, 12, 29),
+        readAt: null,
+      ),
+    ]);
+    await vehicleRepository.create(
+      const VehicleDto(
+        id: 'vehicle-1',
+        make: 'Honda',
+        model: 'Civic',
+        year: 2022,
+        plate: 'ABC123',
+        vin: 'VIN123',
+        startingOdometer: 12000,
+        nickname: 'Comet',
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehicleRepositoryProvider.overrideWithValue(vehicleRepository),
+          fuelLogRepositoryProvider.overrideWithValue(fuelLogRepository),
+          maintenanceHistoryRepositoryProvider.overrideWithValue(
+            maintenanceHistoryRepository,
+          ),
+          odometerLogRepositoryProvider.overrideWithValue(
+            odometerLogRepository,
+          ),
+          notificationRepositoryProvider.overrideWithValue(
+            notificationRepository,
+          ),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: VehicleListScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byTooltip('Notifications'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Update your odometer'), findsOneWidget);
+    expect(
+      find.textContaining('Comet has not had a mileage update in over a week.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Update your odometer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Fuel logs'), findsOneWidget);
+    expect(await notificationRepository.getUnreadCount(), 0);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('1'), findsNothing);
   });
 }
 

@@ -57,7 +57,7 @@ Deno.serve(async (request) => {
   if (request.method !== "POST") {
     return new Response("Method not allowed.", { status: 405 });
   }
-  if (request.headers.get("authorization") !== `Bearer ${serviceRoleKey}`) {
+  if (!isServiceRoleRequest(request)) {
     return new Response("Unauthorized.", { status: 401 });
   }
 
@@ -143,8 +143,8 @@ Deno.serve(async (request) => {
         dedupeKey,
         buildPayload: (languageCode) => ({
           title: languageCode === "it"
-            ? `Manutenzione da fare: ${schedule.category}`
-            : `Maintenance due: ${schedule.category}`,
+            ? `Promemoria in scadenza: ${schedule.category}`
+            : `Reminder due: ${schedule.category}`,
           body: maintenanceBody(schedule, languageCode),
           tag: dedupeKey,
           url: appUrl(),
@@ -217,6 +217,36 @@ function requiredEnv(name: string): string {
     throw new Error(`Missing required environment variable: ${name}`);
   }
   return value;
+}
+
+function isServiceRoleRequest(request: Request): boolean {
+  const authorization = request.headers.get("authorization");
+  if (!authorization?.startsWith("Bearer ")) {
+    return false;
+  }
+
+  const tokenParts = authorization.slice("Bearer ".length).split(".");
+  if (tokenParts.length !== 3 || !tokenParts[1]) {
+    return false;
+  }
+
+  const payload = tokenParts[1].replace(/-/g, "+").replace(/_/g, "/");
+  const paddedPayload = payload.padEnd(
+    Math.ceil(payload.length / 4) * 4,
+    "=",
+  );
+  let claims: unknown;
+  try {
+    // Supabase's gateway validates the signature when verify_jwt is enabled.
+    claims = JSON.parse(atob(paddedPayload));
+  } catch {
+    return false;
+  }
+
+  return typeof claims === "object" &&
+    claims !== null &&
+    "role" in claims &&
+    claims.role === "service_role";
 }
 
 function groupReadings(readings: ReadingRow[]) {

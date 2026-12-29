@@ -213,21 +213,26 @@ In **Settings → Pages**, select **Deploy from a branch**, choose `gh-pages`,
 and select the repository root (`/`) as the folder. The workflow replaces the
 contents of `gh-pages` with each new web build.
 
-## Maintenance Notifications
+## Schedules and Notifications
 
-The app supports one-time or recurring maintenance schedules. A schedule is
-due when either its date or odometer threshold is reached. Completing a
-recurring schedule adds a maintenance-history record and advances its
-thresholds from the actual service date and current odometer.
+The main navigation has a Schedules tab for reminders across all vehicles.
+Schedules can cover maintenance, vehicle tax, insurance, and custom reminders.
+Date-based reminders can recur annually; maintenance can also use odometer
+thresholds. Completing maintenance creates a maintenance-history record,
+while completing other reminder types does not.
 
-Web push can notify users about newly due maintenance and remind them to update
+Web push can notify users about newly due schedules and remind them to update
 their odometer after a week without a fuel or odometer log. Reminders repeat
 weekly until a new reading is recorded. Push delivery requires the Supabase
 database migration, an Edge Function, and a scheduled database job:
 
 1. Apply
    `car_management_supabase/supabase/migrations/20261228224500_add_maintenance_schedules_and_web_push.sql`
-   after the initial schema migration.
+   after the initial schema migration, then apply
+   `car_management_supabase/supabase/migrations/20261229142500_add_notification_read_tracking.sql`
+   to enable the in-app notification inbox and unread state, then apply
+   `car_management_supabase/supabase/migrations/20261230100000_generalize_vehicle_schedules.sql`
+   to enable reminder types beyond maintenance.
 2. Generate a VAPID key pair with `npx --yes web-push generate-vapid-keys`.
    Keep the private key secret; the public key is embedded in the web client.
 3. Deploy the dispatcher and configure its server-only secrets:
@@ -271,6 +276,9 @@ database migration, an Edge Function, and a scheduled database job:
    build.
 6. Users sign in, open Profile in the deployed web app, and enable browser
    notifications. Their browser must allow notifications for the site.
+7. Sent reminders appear in the Notifications screen from the vehicle-list
+   bell icon. Unread reminders are counted on the icon; opening a reminder marks
+   it read and opens its vehicle.
 
 For local browser testing, pass the VAPID public key along with the Supabase
 values to `flutter run -d chrome`:

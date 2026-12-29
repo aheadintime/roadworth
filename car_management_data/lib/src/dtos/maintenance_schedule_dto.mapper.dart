@@ -30,6 +30,13 @@ class MaintenanceScheduleDtoMapper
     'vehicleId',
     _$vehicleId,
   );
+  static String _$scheduleType(MaintenanceScheduleDto v) => v.scheduleType;
+  static const Field<MaintenanceScheduleDto, String> _f$scheduleType = Field(
+    'scheduleType',
+    _$scheduleType,
+    opt: true,
+    def: 'maintenance',
+  );
   static String _$category(MaintenanceScheduleDto v) => v.category;
   static const Field<MaintenanceScheduleDto, String> _f$category = Field(
     'category',
@@ -55,6 +62,13 @@ class MaintenanceScheduleDtoMapper
     'recurrenceDays',
     _$recurrenceDays,
   );
+  static int? _$recurrenceMonths(MaintenanceScheduleDto v) =>
+      v.recurrenceMonths;
+  static const Field<MaintenanceScheduleDto, int> _f$recurrenceMonths = Field(
+    'recurrenceMonths',
+    _$recurrenceMonths,
+    opt: true,
+  );
   static int? _$recurrenceOdometer(MaintenanceScheduleDto v) =>
       v.recurrenceOdometer;
   static const Field<MaintenanceScheduleDto, int> _f$recurrenceOdometer = Field(
@@ -76,11 +90,13 @@ class MaintenanceScheduleDtoMapper
   final MappableFields<MaintenanceScheduleDto> fields = const {
     #id: _f$id,
     #vehicleId: _f$vehicleId,
+    #scheduleType: _f$scheduleType,
     #category: _f$category,
     #note: _f$note,
     #dueDate: _f$dueDate,
     #dueOdometer: _f$dueOdometer,
     #recurrenceDays: _f$recurrenceDays,
+    #recurrenceMonths: _f$recurrenceMonths,
     #recurrenceOdometer: _f$recurrenceOdometer,
     #isActive: _f$isActive,
     #completedAt: _f$completedAt,
@@ -90,11 +106,13 @@ class MaintenanceScheduleDtoMapper
     return MaintenanceScheduleDto(
       id: data.dec(_f$id),
       vehicleId: data.dec(_f$vehicleId),
+      scheduleType: data.dec(_f$scheduleType),
       category: data.dec(_f$category),
       note: data.dec(_f$note),
       dueDate: data.dec(_f$dueDate),
       dueOdometer: data.dec(_f$dueOdometer),
       recurrenceDays: data.dec(_f$recurrenceDays),
+      recurrenceMonths: data.dec(_f$recurrenceMonths),
       recurrenceOdometer: data.dec(_f$recurrenceOdometer),
       isActive: data.dec(_f$isActive),
       completedAt: data.dec(_f$completedAt),
@@ -174,11 +192,13 @@ abstract class MaintenanceScheduleDtoCopyWith<
   $R call({
     String? id,
     String? vehicleId,
+    String? scheduleType,
     String? category,
     String? note,
     DateTime? dueDate,
     int? dueOdometer,
     int? recurrenceDays,
+    int? recurrenceMonths,
     int? recurrenceOdometer,
     bool? isActive,
     DateTime? completedAt,
@@ -201,11 +221,13 @@ class _MaintenanceScheduleDtoCopyWithImpl<$R, $Out>
   $R call({
     String? id,
     String? vehicleId,
+    String? scheduleType,
     String? category,
     String? note,
     Object? dueDate = $none,
     Object? dueOdometer = $none,
     Object? recurrenceDays = $none,
+    Object? recurrenceMonths = $none,
     Object? recurrenceOdometer = $none,
     bool? isActive,
     Object? completedAt = $none,
@@ -213,11 +235,13 @@ class _MaintenanceScheduleDtoCopyWithImpl<$R, $Out>
     FieldCopyWithData({
       if (id != null) #id: id,
       if (vehicleId != null) #vehicleId: vehicleId,
+      if (scheduleType != null) #scheduleType: scheduleType,
       if (category != null) #category: category,
       if (note != null) #note: note,
       if (dueDate != $none) #dueDate: dueDate,
       if (dueOdometer != $none) #dueOdometer: dueOdometer,
       if (recurrenceDays != $none) #recurrenceDays: recurrenceDays,
+      if (recurrenceMonths != $none) #recurrenceMonths: recurrenceMonths,
       if (recurrenceOdometer != $none) #recurrenceOdometer: recurrenceOdometer,
       if (isActive != null) #isActive: isActive,
       if (completedAt != $none) #completedAt: completedAt,
@@ -227,11 +251,13 @@ class _MaintenanceScheduleDtoCopyWithImpl<$R, $Out>
   MaintenanceScheduleDto $make(CopyWithData data) => MaintenanceScheduleDto(
     id: data.get(#id, or: $value.id),
     vehicleId: data.get(#vehicleId, or: $value.vehicleId),
+    scheduleType: data.get(#scheduleType, or: $value.scheduleType),
     category: data.get(#category, or: $value.category),
     note: data.get(#note, or: $value.note),
     dueDate: data.get(#dueDate, or: $value.dueDate),
     dueOdometer: data.get(#dueOdometer, or: $value.dueOdometer),
     recurrenceDays: data.get(#recurrenceDays, or: $value.recurrenceDays),
+    recurrenceMonths: data.get(#recurrenceMonths, or: $value.recurrenceMonths),
     recurrenceOdometer: data.get(
       #recurrenceOdometer,
       or: $value.recurrenceOdometer,
