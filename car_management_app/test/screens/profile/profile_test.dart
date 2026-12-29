@@ -1,8 +1,10 @@
 import 'package:car_management_app/providers/profile/profile_providers.dart';
+import 'package:car_management_app/providers/theme_mode_provider.dart';
 import 'package:car_management_app/screens/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/localized_test_app.dart';
 
@@ -65,6 +67,13 @@ void main() {
     expect(currencyNotifier.savedCurrency, 'EUR');
     expect(find.text('Default currency saved.'), findsOneWidget);
 
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('profile-delete-account')),
+    );
     await tester.tap(find.byKey(const ValueKey('profile-delete-account')));
     await tester.pumpAndSettle();
 
@@ -78,6 +87,29 @@ void main() {
     expect(
       find.textContaining('No account data will be deleted.'),
       findsOneWidget,
+    );
+  });
+
+  testWidgets('persists and applies the selected theme mode', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+        child: const LocalizedTestApp(home: ProfileScreen()),
+      ),
+    );
+
+    await tester.tap(find.byKey(const ValueKey('profile-theme-mode')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dark').last);
+    await tester.pumpAndSettle();
+
+    expect(preferences.getString(themeModePreferenceKey), 'dark');
+    expect(
+      Theme.of(tester.element(find.byType(ProfileScreen))).brightness,
+      Brightness.dark,
     );
   });
 }

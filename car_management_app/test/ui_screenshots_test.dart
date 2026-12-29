@@ -3,9 +3,11 @@ import 'package:car_management_app/providers/app_locale_provider.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/maintenance_history_detail/maintenance_history_detail.dart';
+import 'package:car_management_app/screens/onboarding/onboarding.dart';
 import 'package:car_management_app/screens/profile/profile.dart';
 import 'package:car_management_app/screens/vehicle_detail/vehicle_detail.dart';
 import 'package:car_management_app/screens/vehicle_list/vehicle_list.dart';
+import 'package:car_management_app/theme/roadworth_theme.dart';
 import 'package:car_management_repository/car_management_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
 
 void main() {
-  testWidgets('captures a screenshot for each app section', (tester) async {
+  testWidgets('captures app sections in light and dark themes', (tester) async {
     await loadAppFonts();
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -62,83 +64,145 @@ void main() {
       ),
     );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          defaultCurrencyProvider.overrideWith(
-            _TestDefaultCurrencyNotifier.new,
-          ),
-          vehicleRepositoryProvider.overrideWithValue(vehicleRepository),
-          fuelLogRepositoryProvider.overrideWithValue(fuelLogRepository),
-          maintenanceHistoryRepositoryProvider.overrideWithValue(
-            maintenanceHistoryRepository,
-          ),
-          maintenanceScheduleRepositoryProvider.overrideWithValue(
-            InMemoryMaintenanceScheduleRepository(
-              InMemoryMaintenanceHistoryRepository(),
+    for (final brightness in [Brightness.light, Brightness.dark]) {
+      final themeMode = brightness == Brightness.light
+          ? ThemeMode.light
+          : ThemeMode.dark;
+      final themeName = brightness == Brightness.light ? 'light' : 'dark';
+
+      await tester.pumpWidget(
+        ProviderScope(
+          key: ValueKey('app-$themeName'),
+          overrides: [
+            defaultCurrencyProvider.overrideWith(
+              _TestDefaultCurrencyNotifier.new,
             ),
-          ),
-          odometerLogRepositoryProvider.overrideWithValue(
-            odometerLogRepository,
-          ),
-          notificationRepositoryProvider.overrideWithValue(
-            InMemoryNotificationRepository(),
-          ),
-        ],
-        child: Consumer(
-          builder: (context, ref, _) => MaterialApp(
-            locale: ref.watch(appLocaleProvider),
-            theme: ThemeData(
-              platform: TargetPlatform.android,
-              floatingActionButtonTheme: const FloatingActionButtonThemeData(
-                elevation: 0,
-                focusElevation: 0,
-                hoverElevation: 0,
-                highlightElevation: 0,
+            vehicleRepositoryProvider.overrideWithValue(vehicleRepository),
+            fuelLogRepositoryProvider.overrideWithValue(fuelLogRepository),
+            maintenanceHistoryRepositoryProvider.overrideWithValue(
+              maintenanceHistoryRepository,
+            ),
+            maintenanceScheduleRepositoryProvider.overrideWithValue(
+              InMemoryMaintenanceScheduleRepository(
+                InMemoryMaintenanceHistoryRepository(),
               ),
             ),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            builder: (context, child) => RepaintBoundary(
-              key: const ValueKey('app-screenshot'),
-              child: child!,
+            odometerLogRepositoryProvider.overrideWithValue(
+              odometerLogRepository,
             ),
-            home: const VehicleListScreen(),
+            notificationRepositoryProvider.overrideWithValue(
+              InMemoryNotificationRepository(),
+            ),
+          ],
+          child: Consumer(
+            builder: (context, ref, _) => MaterialApp(
+              locale: ref.watch(appLocaleProvider),
+              theme: RoadWorthTheme.light(),
+              darkTheme: RoadWorthTheme.dark(),
+              themeMode: themeMode,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              builder: (context, child) => RepaintBoundary(
+                key: const ValueKey('app-screenshot'),
+                child: child!,
+              ),
+              home: const VehicleListScreen(),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await _capture(tester, 'goldens/app_sections/vehicles.png');
+      );
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'vehicles.png'));
 
-    await tester.tap(find.text('Comet'));
-    await tester.pumpAndSettle();
-    expect(find.byType(VehicleDetailScreen), findsOneWidget);
-    await _capture(tester, 'goldens/app_sections/vehicle_overview.png');
+      await tester.tap(find.text('Comet'));
+      await tester.pumpAndSettle();
+      expect(find.byType(VehicleDetailScreen), findsOneWidget);
+      await _capture(tester, _goldenPath(themeName, 'vehicle_overview.png'));
 
-    await tester.tap(find.text('Fuel logs'));
-    await tester.pumpAndSettle();
-    await _capture(tester, 'goldens/app_sections/fuel_logs.png');
+      await tester.tap(find.text('Fuel logs'));
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'fuel_logs.png'));
 
-    await tester.tap(find.text('Maintenance'));
-    await tester.pumpAndSettle();
-    await _capture(tester, 'goldens/app_sections/maintenance_history.png');
+      await tester.tap(find.text('Maintenance'));
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'maintenance_history.png'));
 
-    await tester.tap(find.text('Service'));
-    await tester.pumpAndSettle();
-    expect(find.byType(MaintenanceHistoryDetailScreen), findsOneWidget);
-    await _capture(tester, 'goldens/app_sections/maintenance_detail.png');
+      await tester.tap(find.text('Service'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MaintenanceHistoryDetailScreen), findsOneWidget);
+      await _capture(tester, _goldenPath(themeName, 'maintenance_detail.png'));
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.person_outline));
-    await tester.pumpAndSettle();
-    expect(find.byType(ProfileScreen), findsOneWidget);
-    await _capture(tester, 'goldens/app_sections/profile.png');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.person_outline));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      await _capture(tester, _goldenPath(themeName, 'profile.png'));
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Schedules'));
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'schedules.png'));
+
+      await tester.tap(find.text('Vehicles'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Notifications'));
+      await tester.pumpAndSettle();
+      await _capture(tester, _goldenPath(themeName, 'notifications.png'));
+
+      await _captureOnboarding(tester, themeMode, themeName);
+    }
   });
 }
+
+Future<void> _captureOnboarding(
+  WidgetTester tester,
+  ThemeMode themeMode,
+  String themeName,
+) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      key: ValueKey('onboarding-$themeName'),
+      child: MaterialApp(
+        theme: RoadWorthTheme.light(),
+        darkTheme: RoadWorthTheme.dark(),
+        themeMode: themeMode,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        builder: (context, child) => RepaintBoundary(
+          key: const ValueKey('app-screenshot'),
+          child: child!,
+        ),
+        home: const OnboardingScreen(),
+      ),
+    ),
+  );
+  await tester.runAsync(() async {
+    await precacheImage(
+      const AssetImage('app_icon.png'),
+      tester.element(find.byType(OnboardingScreen)),
+    );
+  });
+  await tester.pumpAndSettle();
+  await _capture(tester, _goldenPath(themeName, 'onboarding.png'));
+
+  await tester.tap(find.byKey(const ValueKey('onboarding-login')));
+  await tester.pumpAndSettle();
+  await _capture(tester, _goldenPath(themeName, 'login.png'));
+  await tester.pageBack();
+  await tester.pumpAndSettle();
+
+  await tester.tap(find.byKey(const ValueKey('onboarding-registration')));
+  await tester.pumpAndSettle();
+  await _capture(tester, _goldenPath(themeName, 'registration.png'));
+}
+
+String _goldenPath(String themeName, String fileName) => themeName == 'light'
+    ? 'goldens/app_sections/$fileName'
+    : 'goldens/app_sections/dark/$fileName';
 
 Future<void> _capture(WidgetTester tester, String path) async {
   await expectLater(

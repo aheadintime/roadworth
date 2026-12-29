@@ -107,6 +107,20 @@
   "appLanguage": "App language",
   "languageEnglish": "English",
   "languageItalian": "Italiano",
+  "appearance": "Appearance",
+  "themeModeLabel": "Theme",
+  "themeModeDescription": "Choose how RoadWorth looks on this device.",
+  "themeModeSystem": "System",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "couldNotSaveThemeMode": "Could not save theme preference: {error}",
+  "@couldNotSaveThemeMode": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "defaultCurrency": "Default currency",
   "defaultCurrencyHint": "Choose your preferred currency.",
   "saveCurrency": "Save currency",

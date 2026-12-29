@@ -281,6 +281,64 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1'), findsNothing);
   });
+
+  testWidgets('uses a navigation rail on wide screens', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final vehicleRepository = InMemoryVehicleRepository();
+    await vehicleRepository.create(
+      const VehicleDto(
+        id: 'vehicle-1',
+        make: 'Honda',
+        model: 'Civic',
+        year: 2022,
+        plate: 'ABC123',
+        vin: 'VIN123',
+        startingOdometer: 12000,
+        nickname: 'Comet',
+      ),
+    );
+    final maintenanceHistoryRepository = InMemoryMaintenanceHistoryRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vehicleRepositoryProvider.overrideWithValue(vehicleRepository),
+          fuelLogRepositoryProvider.overrideWithValue(
+            InMemoryFuelLogRepository(),
+          ),
+          maintenanceHistoryRepositoryProvider.overrideWithValue(
+            maintenanceHistoryRepository,
+          ),
+          maintenanceScheduleRepositoryProvider.overrideWithValue(
+            InMemoryMaintenanceScheduleRepository(maintenanceHistoryRepository),
+          ),
+          odometerLogRepositoryProvider.overrideWithValue(
+            InMemoryOdometerLogRepository(),
+          ),
+          notificationRepositoryProvider.overrideWithValue(
+            InMemoryNotificationRepository(),
+          ),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: VehicleListScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('main-navigation-rail')), findsOneWidget);
+    expect(find.byKey(const ValueKey('main-navigation-bar')), findsNothing);
+    await tester.tap(find.byIcon(Icons.event_note_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No schedules yet'), findsOneWidget);
+  });
 }
 
 class _TestDefaultCurrencyNotifier extends DefaultCurrencyNotifier {

@@ -3,8 +3,10 @@ import 'package:car_management_app/providers/app_locale_provider.dart';
 import 'package:car_management_app/providers/authentication/auth_providers.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/providers/providers.dart';
+import 'package:car_management_app/providers/theme_mode_provider.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
 import 'package:car_management_app/screens/profile/web_push_settings.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -96,6 +98,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     }
   }
 
+  Future<void> _setThemeMode(ThemeMode themeMode) async {
+    try {
+      await ref.read(themeModeProvider.notifier).setThemeMode(themeMode);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).couldNotSaveThemeMode('$error'),
+            ),
+          ),
+        );
+      }
+    }
+  }
+
   Future<void> _showDeleteAccountNotice() {
     return showDialog<void>(
       context: context,
@@ -118,105 +136,146 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final themeMode = ref.watch(themeModeProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.profileTitle)),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Text(l10n.settings, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 16),
-            Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CurrencyDropdown(
-                    key: const ValueKey('profile-default-currency'),
-                    value: _selectedCurrency,
-                    label: l10n.defaultCurrency,
-                    helperText: l10n.defaultCurrencyHint,
-                    enabled: !_isSavingCurrency,
-                    onChanged: (currency) {
-                      if (currency != null) {
-                        setState(() => _selectedCurrency = currency);
-                      }
-                    },
+        child: AppContent(
+          maxWidth: 720,
+          child: ListView(
+            padding: const EdgeInsets.all(24),
+            children: [
+              Text(
+                l10n.settings,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CurrencyDropdown(
+                      key: const ValueKey('profile-default-currency'),
+                      value: _selectedCurrency,
+                      label: l10n.defaultCurrency,
+                      helperText: l10n.defaultCurrencyHint,
+                      enabled: !_isSavingCurrency,
+                      onChanged: (currency) {
+                        if (currency != null) {
+                          setState(() => _selectedCurrency = currency);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      key: const ValueKey('profile-save-currency'),
+                      onPressed: _isSavingCurrency ? null : _saveCurrency,
+                      child: _isSavingCurrency
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(l10n.saveCurrency),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text(
+                l10n.appearance,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<ThemeMode>(
+                key: const ValueKey('profile-theme-mode'),
+                initialValue: themeMode,
+                decoration: InputDecoration(
+                  labelText: l10n.themeModeLabel,
+                  helperText: l10n.themeModeDescription,
+                  prefixIcon: const Icon(Icons.contrast_outlined),
+                ),
+                items: [
+                  DropdownMenuItem(
+                    value: ThemeMode.system,
+                    child: Text(l10n.themeModeSystem),
                   ),
-                  const SizedBox(height: 8),
-                  FilledButton(
-                    key: const ValueKey('profile-save-currency'),
-                    onPressed: _isSavingCurrency ? null : _saveCurrency,
-                    child: _isSavingCurrency
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(l10n.saveCurrency),
+                  DropdownMenuItem(
+                    value: ThemeMode.light,
+                    child: Text(l10n.themeModeLight),
+                  ),
+                  DropdownMenuItem(
+                    value: ThemeMode.dark,
+                    child: Text(l10n.themeModeDark),
                   ),
                 ],
+                onChanged: (mode) {
+                  if (mode != null) {
+                    _setThemeMode(mode);
+                  }
+                },
               ),
-            ),
-            const SizedBox(height: 16),
-            DropdownButtonFormField<String>(
-              key: const ValueKey('profile-app-language'),
-              initialValue:
-                  (ref.watch(appLocaleProvider) ??
-                          Localizations.localeOf(context))
-                      .languageCode,
-              decoration: InputDecoration(
-                labelText: l10n.appLanguage,
-                border: const OutlineInputBorder(),
-              ),
-              items: [
-                DropdownMenuItem(
-                  value: 'en',
-                  child: Text(l10n.languageEnglish),
+              const SizedBox(height: 20),
+              DropdownButtonFormField<String>(
+                key: const ValueKey('profile-app-language'),
+                initialValue:
+                    (ref.watch(appLocaleProvider) ??
+                            Localizations.localeOf(context))
+                        .languageCode,
+                decoration: InputDecoration(
+                  labelText: l10n.appLanguage,
+                  prefixIcon: const Icon(Icons.language),
                 ),
-                DropdownMenuItem(
-                  value: 'it',
-                  child: Text(l10n.languageItalian),
+                items: [
+                  DropdownMenuItem(
+                    value: 'en',
+                    child: Text(l10n.languageEnglish),
+                  ),
+                  DropdownMenuItem(
+                    value: 'it',
+                    child: Text(l10n.languageItalian),
+                  ),
+                ],
+                onChanged: (languageCode) {
+                  if (languageCode != null) {
+                    Future<void>.delayed(Duration.zero, () {
+                      if (mounted) {
+                        ref
+                            .read(appLocaleProvider.notifier)
+                            .setLocale(Locale(languageCode));
+                      }
+                    });
+                  }
+                },
+              ),
+              const WebPushSettings(),
+              if (_errorMessage != null) ...[
+                const SizedBox(height: 16),
+                Text(
+                  _errorMessage!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ],
-              onChanged: (languageCode) {
-                if (languageCode != null) {
-                  Future<void>.delayed(Duration.zero, () {
-                    if (mounted) {
-                      ref
-                          .read(appLocaleProvider.notifier)
-                          .setLocale(Locale(languageCode));
-                    }
-                  });
-                }
-              },
-            ),
-            const WebPushSettings(),
-            if (_errorMessage != null) ...[
+              const SizedBox(height: 32),
+              OutlinedButton.icon(
+                key: const ValueKey('profile-logout'),
+                onPressed: _isLoggingOut ? null : _logOut,
+                icon: const Icon(Icons.logout),
+                label: Text(_isLoggingOut ? l10n.loggingOut : l10n.logOut),
+              ),
               const SizedBox(height: 16),
-              Text(
-                _errorMessage!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              TextButton.icon(
+                key: const ValueKey('profile-delete-account'),
+                onPressed: _showDeleteAccountNotice,
+                icon: const Icon(Icons.delete_forever),
+                label: Text(l10n.deleteAccount),
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
+                ),
               ),
             ],
-            const SizedBox(height: 32),
-            OutlinedButton.icon(
-              key: const ValueKey('profile-logout'),
-              onPressed: _isLoggingOut ? null : _logOut,
-              icon: const Icon(Icons.logout),
-              label: Text(_isLoggingOut ? l10n.loggingOut : l10n.logOut),
-            ),
-            const SizedBox(height: 16),
-            TextButton.icon(
-              key: const ValueKey('profile-delete-account'),
-              onPressed: _showDeleteAccountNotice,
-              icon: const Icon(Icons.delete_forever),
-              label: Text(l10n.deleteAccount),
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.error,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

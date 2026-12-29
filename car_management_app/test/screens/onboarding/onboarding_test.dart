@@ -29,4 +29,25 @@ void main() {
 
     expect(find.text('Create your account'), findsOneWidget);
   });
+
+  testWidgets('onboarding remains usable on a compact viewport', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 480);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const ProviderScope(child: LocalizedTestApp(home: OnboardingScreen())),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your car, under control'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.byKey(const ValueKey('onboarding-login')));
+    await tester.tap(find.byKey(const ValueKey('onboarding-login')));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
 }

@@ -193,6 +193,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get languageItalian => 'Italiano';
 
   @override
+  String get appearance => 'Aspetto';
+
+  @override
+  String get themeModeLabel => 'Tema';
+
+  @override
+  String get themeModeDescription =>
+      'Scegli l\'aspetto di RoadWorth su questo dispositivo.';
+
+  @override
+  String get themeModeSystem => 'Sistema';
+
+  @override
+  String get themeModeLight => 'Chiaro';
+
+  @override
+  String get themeModeDark => 'Scuro';
+
+  @override
+  String couldNotSaveThemeMode(String error) {
+    return 'Impossibile salvare la preferenza del tema: $error';
+  }
+
+  @override
   String get defaultCurrency => 'Valuta predefinita';
 
   @override

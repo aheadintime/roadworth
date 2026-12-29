@@ -1,5 +1,6 @@
 import 'package:car_management_app/l10n/generated/app_localizations.dart';
 import 'package:car_management_app/models/maintenance_history.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:flutter/material.dart';
 
 class MaintenanceHistoryDetailScreen extends StatelessWidget {
@@ -15,32 +16,41 @@ class MaintenanceHistoryDetailScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(record.category)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _DetailCard(
-            children: [
-              _DetailRow(label: l10n.date, value: date),
-              _DetailRow(label: l10n.category, value: record.category),
-              _DetailRow(label: l10n.cost, value: record.cost.toString()),
-              _DetailRow(label: l10n.note, value: record.note),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(l10n.attachments, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
-          if (record.attachmentReferences.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(l10n.noAttachments),
-              ),
-            )
-          else
-            ...record.attachmentReferences.map(
-              (reference) => _AttachmentCard(reference: reference),
+      body: AppContent(
+        maxWidth: 760,
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            _DetailCard(
+              children: [
+                _DetailRow(label: l10n.date, value: date),
+                _DetailRow(label: l10n.category, value: record.category),
+                _DetailRow(label: l10n.cost, value: record.cost.toString()),
+                _DetailRow(label: l10n.note, value: record.note),
+              ],
             ),
-        ],
+            const SizedBox(height: 24),
+            Text(
+              l10n.attachments,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            if (record.attachmentReferences.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(l10n.noAttachments),
+                ),
+              )
+            else
+              ...record.attachmentReferences.map(
+                (reference) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _AttachmentCard(reference: reference),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:car_management_data/car_management_data.dart';
 import 'package:car_management_app/models/vehicle.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/widgets/detail_row.dart';
+import 'package:car_management_app/widgets/app_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,47 +18,50 @@ class VehicleOverview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text(
-          '${vehicle.make} ${vehicle.model}',
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 16),
-        Card(
-          child: Column(
-            children: [
-              DetailRow(label: l10n.year, value: '${vehicle.year}'),
-              DetailRow(label: l10n.plate, value: vehicle.plate),
-              DetailRow(label: l10n.vin, value: vehicle.vin),
-              DetailRow(
-                label: l10n.startingOdometer,
-                value: '${vehicle.startingOdometer}',
-              ),
-              DetailRow(
-                label: l10n.currentOdometer,
-                value: '${vehicle.lastTrackedOdometer}',
-                showDivider: false,
-              ),
-            ],
+    return AppContent(
+      maxWidth: 920,
+      child: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Text(
+            '${vehicle.make} ${vehicle.model}',
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            builder: (context) =>
-                OdometerLogCreationBottomSheet(vehicleId: vehicle.id),
+          const SizedBox(height: 20),
+          Card(
+            child: Column(
+              children: [
+                DetailRow(label: l10n.year, value: '${vehicle.year}'),
+                DetailRow(label: l10n.plate, value: vehicle.plate),
+                DetailRow(label: l10n.vin, value: vehicle.vin),
+                DetailRow(
+                  label: l10n.startingOdometer,
+                  value: '${vehicle.startingOdometer}',
+                ),
+                DetailRow(
+                  label: l10n.currentOdometer,
+                  value: '${vehicle.lastTrackedOdometer}',
+                  showDivider: false,
+                ),
+              ],
+            ),
           ),
-          icon: const Icon(Icons.add),
-          label: Text(l10n.addOdometerLog),
-        ),
-        const SizedBox(height: 24),
-        FuelStatisticsOverview(vehicle: vehicle,),
-      ],
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              builder: (context) =>
+                  OdometerLogCreationBottomSheet(vehicleId: vehicle.id),
+            ),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addOdometerLog),
+          ),
+          const SizedBox(height: 28),
+          FuelStatisticsOverview(vehicle: vehicle),
+        ],
+      ),
     );
   }
 }
@@ -125,9 +129,8 @@ class _OdometerLogCreationBottomSheetState
       if (mounted) {
         setState(() {
           _isSaving = false;
-          _saveError = AppLocalizations.of(
-            context,
-          ).couldNotSaveOdometerLog('$error');
+          _saveError = AppLocalizations.of(context)
+              .couldNotSaveOdometerLog('$error');
         });
       }
     }
