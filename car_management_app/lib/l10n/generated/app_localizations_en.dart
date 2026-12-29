@@ -466,6 +466,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAttachments => 'No attachments';
 
   @override
+  String get addMaintenanceDocument => 'Add document';
+
+  @override
+  String get chooseAnotherDocument => 'Choose another file';
+
+  @override
+  String get retryDocumentUpload => 'Retry upload';
+
+  @override
+  String get deleteMaintenanceDocument => 'Delete document';
+
+  @override
+  String get uploadingMaintenanceDocument => 'Uploading document...';
+
+  @override
+  String get maintenanceDocumentsPrivate =>
+      'PDF and image files up to 50 MB. Documents are stored privately.';
+
+  @override
+  String maintenanceDocumentSize(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String get couldNotLoadMaintenanceDocuments => 'Could not load documents.';
+
+  @override
+  String couldNotUploadMaintenanceDocument(String error) {
+    return 'Could not upload document: $error';
+  }
+
+  @override
+  String couldNotDeleteMaintenanceDocument(String error) {
+    return 'Could not delete document: $error';
+  }
+
+  @override
+  String couldNotOpenMaintenanceDocument(String error) {
+    return 'Could not open document: $error';
+  }
+
+  @override
+  String get maintenanceDocumentTooLarge =>
+      'The selected file is empty or larger than 50 MB.';
+
+  @override
+  String get maintenanceDocumentUnavailable =>
+      'The selected file could not be read.';
+
+  @override
+  String get maintenanceDocumentUnsupportedType =>
+      'Choose a PDF, JPG, PNG, or WebP file.';
+
+  @override
+  String confirmDeleteMaintenanceDocument(String fileName) {
+    return 'Delete $fileName?';
+  }
+
+  @override
   String get maintenanceSchedulesTab => 'Schedules';
 
   @override

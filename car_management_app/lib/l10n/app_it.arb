@@ -295,6 +295,56 @@
   "date": "Data",
   "attachments": "Allegati",
   "noAttachments": "Nessun allegato",
+  "addMaintenanceDocument": "Aggiungi documento",
+  "chooseAnotherDocument": "Scegli un altro file",
+  "retryDocumentUpload": "Riprova caricamento",
+  "deleteMaintenanceDocument": "Elimina documento",
+  "uploadingMaintenanceDocument": "Caricamento documento...",
+  "maintenanceDocumentsPrivate": "PDF e immagini fino a 50 MB. I documenti sono archiviati in modo privato.",
+  "maintenanceDocumentSize": "{value} KB",
+  "@maintenanceDocumentSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLoadMaintenanceDocuments": "Impossibile caricare i documenti.",
+  "couldNotUploadMaintenanceDocument": "Impossibile caricare il documento: {error}",
+  "@couldNotUploadMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotDeleteMaintenanceDocument": "Impossibile eliminare il documento: {error}",
+  "@couldNotDeleteMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotOpenMaintenanceDocument": "Impossibile aprire il documento: {error}",
+  "@couldNotOpenMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDocumentTooLarge": "Il file selezionato è vuoto o supera i 50 MB.",
+  "maintenanceDocumentUnavailable": "Impossibile leggere il file selezionato.",
+  "maintenanceDocumentUnsupportedType": "Scegli un file PDF, JPG, PNG o WebP.",
+  "confirmDeleteMaintenanceDocument": "Eliminare {fileName}?",
+  "@confirmDeleteMaintenanceDocument": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceSchedulesTab": "Programmi",
   "maintenanceHistoryTab": "Cronologia",
   "addMaintenanceSchedule": "Aggiungi programma",

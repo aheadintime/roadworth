@@ -82,6 +82,9 @@ void main() {
             maintenanceHistoryRepositoryProvider.overrideWithValue(
               maintenanceHistoryRepository,
             ),
+            maintenanceDocumentRepositoryProvider.overrideWithValue(
+              InMemoryMaintenanceDocumentRepository(),
+            ),
             maintenanceScheduleRepositoryProvider.overrideWithValue(
               InMemoryMaintenanceScheduleRepository(
                 InMemoryMaintenanceHistoryRepository(),

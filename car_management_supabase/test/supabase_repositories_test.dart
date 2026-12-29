@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:car_management_supabase/car_management_supabase.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,6 +46,17 @@ const _maintenanceRow = <String, dynamic>{
   'attachment_references': ['receipt.pdf'],
 };
 
+const _maintenanceDocumentRow = <String, dynamic>{
+  'id': 'document-1',
+  'vehicle_id': 'vehicle-1',
+  'maintenance_history_id': 'maintenance-1',
+  'storage_path': 'user-1/vehicle-1/maintenance-1/document-1/receipt.pdf',
+  'file_name': 'receipt.pdf',
+  'content_type': 'application/pdf',
+  'file_size': 2048,
+  'created_at': '2026-01-03T03:04:05.000Z',
+};
+
 const _maintenanceScheduleRow = <String, dynamic>{
   'id': 'schedule-1',
   'vehicle_id': 'vehicle-1',
@@ -62,6 +74,41 @@ const _maintenanceScheduleRow = <String, dynamic>{
 
 void main() {
   test(
+    'validates document uploads and requires an authenticated user',
+    () async {
+      final supabase = _createClient((request) async {
+        fail('A rejected document upload must not make an HTTP request.');
+      });
+
+      try {
+        final repository = SupabaseMaintenanceDocumentRepository(supabase);
+        await expectLater(
+          repository.upload(
+            vehicleId: 'vehicle-1',
+            maintenanceHistoryId: 'maintenance-1',
+            fileName: 'notes.txt',
+            contentType: 'text/plain',
+            bytes: Uint8List.fromList([1]),
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          repository.upload(
+            vehicleId: 'vehicle-1',
+            maintenanceHistoryId: 'maintenance-1',
+            fileName: 'receipt.pdf',
+            contentType: 'application/pdf',
+            bytes: Uint8List.fromList([1]),
+          ),
+          throwsStateError,
+        );
+      } finally {
+        await supabase.dispose();
+      }
+    },
+  );
+
+  test(
     'decodes rows for each repository using Supabase column names',
     () async {
       final requests = <http.Request>[];
@@ -73,6 +120,7 @@ void main() {
           'fuel_logs': [_fuelLogRow],
           'odometer_logs': [_odometerLogRow],
           'maintenance_history': [_maintenanceRow],
+          'maintenance_documents': [_maintenanceDocumentRow],
           'maintenance_schedules': [_maintenanceScheduleRow],
         }[table]!;
         return _jsonResponse(request, rows);
@@ -91,6 +139,10 @@ void main() {
         final maintenanceItem = (await SupabaseMaintenanceHistoryRepository(
           supabase,
         ).getByVehicleId('vehicle-1')).single;
+        final maintenanceDocument =
+            (await SupabaseMaintenanceDocumentRepository(supabase)
+                    .getByMaintenanceHistoryId('maintenance-1'))
+                .single;
         final schedule = (await SupabaseMaintenanceScheduleRepository(
           supabase,
         ).getByVehicleId('vehicle-1')).single;
@@ -101,6 +153,13 @@ void main() {
         expect(fuelLog.date, DateTime.utc(2026, 1, 2, 3, 4, 5));
         expect(odometerLog.odometerValue, 12500);
         expect(maintenanceItem.attachmentReferences, ['receipt.pdf']);
+        expect(maintenanceDocument.fileName, 'receipt.pdf');
+        expect(maintenanceDocument.storagePath, contains('document-1'));
+        expect(maintenanceDocument.fileSize, 2048);
+        expect(
+          maintenanceDocument.createdAt,
+          DateTime.utc(2026, 1, 3, 3, 4, 5),
+        );
         expect(schedule.dueDate, DateTime.utc(2027, 1, 2));
         expect(schedule.scheduleType, 'vehicle_tax');
         expect(schedule.recurrenceMonths, 12);
@@ -111,16 +170,197 @@ void main() {
           'fuel_logs',
           'odometer_logs',
           'maintenance_history',
+          'maintenance_documents',
           'maintenance_schedules',
         ]);
-        for (final request in requests.skip(1)) {
+        for (final request in [
+          requests[1],
+          requests[2],
+          requests[3],
+          requests[5],
+        ]) {
           expect(request.url.queryParameters['vehicle_id'], 'eq.vehicle-1');
         }
+        expect(
+          requests[4].url.queryParameters['maintenance_history_id'],
+          'eq.maintenance-1',
+        );
       } finally {
         await supabase.dispose();
       }
     },
   );
+
+  test('uploads documents before inserting metadata', () async {
+    final requests = <http.Request>[];
+    final supabase = _createClient((request) async {
+      requests.add(request);
+      if (request.url.path.endsWith('/auth/v1/user')) {
+        return _jsonResponse(request, {
+          'id': 'user-1',
+          'aud': 'authenticated',
+          'role': 'authenticated',
+          'email': 'user@example.com',
+          'app_metadata': <String, dynamic>{},
+          'user_metadata': <String, dynamic>{},
+          'created_at': '2026-01-01T00:00:00.000Z',
+        });
+      }
+      if (request.url.path.contains(
+        '/storage/v1/object/maintenance-documents/',
+      )) {
+        return _jsonResponse(request, {
+          'Key': request.url.pathSegments.skip(4).join('/'),
+        });
+      }
+      if (request.url.path.contains(
+        '/storage/v1/object/sign/maintenance-documents/',
+      )) {
+        return _jsonResponse(request, {
+          'signedURL':
+              '/object/sign/maintenance-documents/receipt.pdf?token=test',
+        });
+      }
+      if (request.url.path.endsWith('/rest/v1/maintenance_documents')) {
+        if (request.method == 'DELETE') {
+          return http.Response('', 204, request: request);
+        }
+        final row = jsonDecode(request.body) as Map<String, dynamic>;
+        return _jsonResponse(request, {
+          ...row,
+          'created_at': '2026-01-03T03:04:05.000Z',
+        }, statusCode: 201);
+      }
+      if (request.method == 'DELETE' &&
+          request.url.path.endsWith(
+            '/storage/v1/object/maintenance-documents',
+          )) {
+        return _jsonResponse(request, []);
+      }
+      throw StateError('Unexpected HTTP request: ${request.url}');
+    });
+
+    try {
+      await supabase.auth.setSession(
+        'refresh-token',
+        accessToken: _testAccessToken('user-1'),
+      );
+      final bytes = Uint8List.fromList([1, 2, 3, 4]);
+      final document = await SupabaseMaintenanceDocumentRepository(supabase)
+          .upload(
+            vehicleId: 'vehicle-1',
+            maintenanceHistoryId: 'maintenance-1',
+            fileName: r'C:\private\receipt copy.pdf',
+            contentType: 'application/pdf',
+            bytes: bytes,
+          );
+
+      expect(document.fileName, 'receipt_copy.pdf');
+      expect(document.fileSize, bytes.length);
+      expect(
+        document.storagePath,
+        startsWith('user-1/vehicle-1/maintenance-1/'),
+      );
+      final storageRequest = requests.firstWhere(
+        (request) => request.url.path.contains('/storage/v1/object/'),
+      );
+      expect(storageRequest.method, 'POST');
+      expect(
+        storageRequest.url.path,
+        contains('/maintenance-documents/user-1/vehicle-1/maintenance-1/'),
+      );
+      final metadataRequest = requests.firstWhere(
+        (request) =>
+            request.url.path.endsWith('/rest/v1/maintenance_documents'),
+      );
+      expect(metadataRequest.method, 'POST');
+      expect(
+        jsonDecode(metadataRequest.body),
+        containsPair('content_type', 'application/pdf'),
+      );
+      expect(
+        requests.indexOf(storageRequest),
+        lessThan(requests.indexOf(metadataRequest)),
+      );
+      final signedUrl = await SupabaseMaintenanceDocumentRepository(supabase)
+          .createSignedUrl(document.storagePath);
+      expect(signedUrl.host, 'example.supabase.co');
+      final signedUrlRequest = requests.firstWhere(
+        (request) => request.url.path.contains('/storage/v1/object/sign/'),
+      );
+      expect(jsonDecode(signedUrlRequest.body), {'expiresIn': 600});
+
+      await SupabaseMaintenanceDocumentRepository(supabase).delete(document);
+      expect(
+        requests.where(
+          (request) =>
+              request.method == 'DELETE' &&
+              request.url.path.endsWith(
+                '/storage/v1/object/maintenance-documents',
+              ),
+        ),
+        hasLength(1),
+      );
+    } finally {
+      await supabase.dispose();
+    }
+  });
+
+  test('removes uploaded objects when metadata insertion fails', () async {
+    var cleanupAttempted = false;
+    final supabase = _createClient((request) async {
+      if (request.url.path.endsWith('/auth/v1/user')) {
+        return _jsonResponse(request, {
+          'id': 'user-1',
+          'aud': 'authenticated',
+          'role': 'authenticated',
+          'email': 'user@example.com',
+          'app_metadata': <String, dynamic>{},
+          'user_metadata': <String, dynamic>{},
+          'created_at': '2026-01-01T00:00:00.000Z',
+        });
+      }
+      if (request.url.path.contains(
+        '/storage/v1/object/maintenance-documents/',
+      )) {
+        return _jsonResponse(request, {'Key': 'maintenance-documents/upload'});
+      }
+      if (request.url.path.endsWith('/rest/v1/maintenance_documents')) {
+        return _jsonResponse(request, {
+          'message': 'metadata insertion failed',
+          'code': '23503',
+        }, statusCode: 409);
+      }
+      if (request.method == 'DELETE' &&
+          request.url.path.endsWith(
+            '/storage/v1/object/maintenance-documents',
+          )) {
+        cleanupAttempted = true;
+        return _jsonResponse(request, []);
+      }
+      throw StateError('Unexpected HTTP request: ${request.url}');
+    });
+
+    try {
+      await supabase.auth.setSession(
+        'refresh-token',
+        accessToken: _testAccessToken('user-1'),
+      );
+      await expectLater(
+        SupabaseMaintenanceDocumentRepository(supabase).upload(
+          vehicleId: 'vehicle-1',
+          maintenanceHistoryId: 'missing-maintenance',
+          fileName: 'receipt.pdf',
+          contentType: 'application/pdf',
+          bytes: Uint8List.fromList([1, 2, 3]),
+        ),
+        throwsA(isA<PostgrestException>()),
+      );
+      expect(cleanupAttempted, isTrue);
+    } finally {
+      await supabase.dispose();
+    }
+  });
 
   test('completes a maintenance schedule through its atomic RPC', () async {
     late http.Request request;
@@ -372,4 +612,25 @@ http.Response _jsonResponse(
     request: request,
     headers: {'content-type': 'application/json'},
   );
+}
+
+String _testAccessToken(String userId) {
+  final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+  final header = base64Url
+      .encode(utf8.encode(jsonEncode({'alg': 'HS256', 'typ': 'JWT'})))
+      .replaceAll('=', '');
+  final payload = base64Url
+      .encode(
+        utf8.encode(
+          jsonEncode({
+            'sub': userId,
+            'aud': 'authenticated',
+            'role': 'authenticated',
+            'iat': now,
+            'exp': now + 3600,
+          }),
+        ),
+      )
+      .replaceAll('=', '');
+  return '$header.$payload.c2ln';
 }

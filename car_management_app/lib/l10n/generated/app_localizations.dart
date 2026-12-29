@@ -914,6 +914,96 @@ abstract class AppLocalizations {
   /// **'No attachments'**
   String get noAttachments;
 
+  /// No description provided for @addMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get addMaintenanceDocument;
+
+  /// No description provided for @chooseAnotherDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get chooseAnotherDocument;
+
+  /// No description provided for @retryDocumentUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry upload'**
+  String get retryDocumentUpload;
+
+  /// No description provided for @deleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document'**
+  String get deleteMaintenanceDocument;
+
+  /// No description provided for @uploadingMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading document...'**
+  String get uploadingMaintenanceDocument;
+
+  /// No description provided for @maintenanceDocumentsPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF and image files up to 50 MB. Documents are stored privately.'**
+  String get maintenanceDocumentsPrivate;
+
+  /// No description provided for @maintenanceDocumentSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String maintenanceDocumentSize(String value);
+
+  /// No description provided for @couldNotLoadMaintenanceDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load documents.'**
+  String get couldNotLoadMaintenanceDocuments;
+
+  /// No description provided for @couldNotUploadMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload document: {error}'**
+  String couldNotUploadMaintenanceDocument(String error);
+
+  /// No description provided for @couldNotDeleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete document: {error}'**
+  String couldNotDeleteMaintenanceDocument(String error);
+
+  /// No description provided for @couldNotOpenMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open document: {error}'**
+  String couldNotOpenMaintenanceDocument(String error);
+
+  /// No description provided for @maintenanceDocumentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is empty or larger than 50 MB.'**
+  String get maintenanceDocumentTooLarge;
+
+  /// No description provided for @maintenanceDocumentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file could not be read.'**
+  String get maintenanceDocumentUnavailable;
+
+  /// No description provided for @maintenanceDocumentUnsupportedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF, JPG, PNG, or WebP file.'**
+  String get maintenanceDocumentUnsupportedType;
+
+  /// No description provided for @confirmDeleteMaintenanceDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {fileName}?'**
+  String confirmDeleteMaintenanceDocument(String fileName);
+
   /// No description provided for @maintenanceSchedulesTab.
   ///
   /// In en, this message translates to:

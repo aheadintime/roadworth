@@ -469,6 +469,66 @@ class AppLocalizationsIt extends AppLocalizations {
   String get noAttachments => 'Nessun allegato';
 
   @override
+  String get addMaintenanceDocument => 'Aggiungi documento';
+
+  @override
+  String get chooseAnotherDocument => 'Scegli un altro file';
+
+  @override
+  String get retryDocumentUpload => 'Riprova caricamento';
+
+  @override
+  String get deleteMaintenanceDocument => 'Elimina documento';
+
+  @override
+  String get uploadingMaintenanceDocument => 'Caricamento documento...';
+
+  @override
+  String get maintenanceDocumentsPrivate =>
+      'PDF e immagini fino a 50 MB. I documenti sono archiviati in modo privato.';
+
+  @override
+  String maintenanceDocumentSize(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String get couldNotLoadMaintenanceDocuments =>
+      'Impossibile caricare i documenti.';
+
+  @override
+  String couldNotUploadMaintenanceDocument(String error) {
+    return 'Impossibile caricare il documento: $error';
+  }
+
+  @override
+  String couldNotDeleteMaintenanceDocument(String error) {
+    return 'Impossibile eliminare il documento: $error';
+  }
+
+  @override
+  String couldNotOpenMaintenanceDocument(String error) {
+    return 'Impossibile aprire il documento: $error';
+  }
+
+  @override
+  String get maintenanceDocumentTooLarge =>
+      'Il file selezionato è vuoto o supera i 50 MB.';
+
+  @override
+  String get maintenanceDocumentUnavailable =>
+      'Impossibile leggere il file selezionato.';
+
+  @override
+  String get maintenanceDocumentUnsupportedType =>
+      'Scegli un file PDF, JPG, PNG o WebP.';
+
+  @override
+  String confirmDeleteMaintenanceDocument(String fileName) {
+    return 'Eliminare $fileName?';
+  }
+
+  @override
   String get maintenanceSchedulesTab => 'Programmi';
 
   @override

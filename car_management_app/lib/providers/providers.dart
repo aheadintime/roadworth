@@ -42,6 +42,20 @@ final maintenanceHistoryRepositoryProvider =
       ),
     );
 
+final maintenanceDocumentRepositoryProvider =
+    Provider<MaintenanceDocumentRepository>(
+      (ref) => SupabaseMaintenanceDocumentRepository(
+        ref.watch(supabaseClientProvider),
+      ),
+    );
+
+final maintenanceDocumentListProvider =
+    FutureProvider.family<List<MaintenanceDocumentItemDto>, String>(
+      (ref, maintenanceHistoryId) => ref
+          .watch(maintenanceDocumentRepositoryProvider)
+          .getByMaintenanceHistoryId(maintenanceHistoryId),
+    );
+
 final maintenanceScheduleRepositoryProvider =
     Provider<MaintenanceScheduleRepository>(
       (ref) => SupabaseMaintenanceScheduleRepository(

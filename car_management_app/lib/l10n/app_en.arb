@@ -295,6 +295,56 @@
   "date": "Date",
   "attachments": "Attachments",
   "noAttachments": "No attachments",
+  "addMaintenanceDocument": "Add document",
+  "chooseAnotherDocument": "Choose another file",
+  "retryDocumentUpload": "Retry upload",
+  "deleteMaintenanceDocument": "Delete document",
+  "uploadingMaintenanceDocument": "Uploading document...",
+  "maintenanceDocumentsPrivate": "PDF and image files up to 50 MB. Documents are stored privately.",
+  "maintenanceDocumentSize": "{value} KB",
+  "@maintenanceDocumentSize": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLoadMaintenanceDocuments": "Could not load documents.",
+  "couldNotUploadMaintenanceDocument": "Could not upload document: {error}",
+  "@couldNotUploadMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotDeleteMaintenanceDocument": "Could not delete document: {error}",
+  "@couldNotDeleteMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotOpenMaintenanceDocument": "Could not open document: {error}",
+  "@couldNotOpenMaintenanceDocument": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "maintenanceDocumentTooLarge": "The selected file is empty or larger than 50 MB.",
+  "maintenanceDocumentUnavailable": "The selected file could not be read.",
+  "maintenanceDocumentUnsupportedType": "Choose a PDF, JPG, PNG, or WebP file.",
+  "confirmDeleteMaintenanceDocument": "Delete {fileName}?",
+  "@confirmDeleteMaintenanceDocument": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
   "maintenanceSchedulesTab": "Schedules",
   "maintenanceHistoryTab": "History",
   "addMaintenanceSchedule": "Add schedule",
