@@ -240,5 +240,59 @@
   "enterNonNegativeCost": "Enter a non-negative cost.",
   "date": "Date",
   "attachments": "Attachments",
-  "noAttachments": "No attachments"
+  "noAttachments": "No attachments",
+  "maintenanceSchedulesTab": "Schedule",
+  "maintenanceHistoryTab": "History",
+  "addMaintenanceSchedule": "Schedule maintenance",
+  "editMaintenanceSchedule": "Edit maintenance schedule",
+  "deleteMaintenanceSchedule": "Delete maintenance schedule",
+  "deleteMaintenanceSchedulePrompt": "Delete the schedule for {category}?",
+  "@deleteMaintenanceSchedulePrompt": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noMaintenanceSchedules": "No maintenance scheduled",
+  "maintenanceScheduleHint": "Plan upcoming service by date, odometer, or both.",
+  "maintenanceDueDate": "Due date",
+  "maintenanceDueOdometer": "Due odometer (km)",
+  "noDueDate": "Not set",
+  "clearDate": "Clear date",
+  "maintenanceRepeatHint": "Leave repeat intervals blank for a one-time job.",
+  "maintenanceRepeatDays": "Repeat every (days)",
+  "maintenanceRepeatOdometer": "Repeat every (km)",
+  "maintenanceScheduleNeedsThreshold": "Set a due date, odometer value, or both.",
+  "maintenanceRepeatNeedsDate": "A repeat-by-days interval requires a due date.",
+  "maintenanceRepeatNeedsOdometer": "A repeat-by-odometer interval requires a due odometer.",
+  "saveMaintenanceSchedule": "Save schedule",
+  "maintenanceDue": "Due",
+  "maintenanceScheduled": "Scheduled",
+  "maintenanceCompleted": "Completed",
+  "recurringMaintenance": "Recurring",
+  "completeMaintenance": "Mark complete",
+  "couldNotLoadMaintenanceSchedules": "Could not load maintenance schedules.",
+  "maintenanceScheduleActionFailed": "Could not update maintenance schedule: {error}",
+  "@maintenanceScheduleActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPushNotificationsTitle": "Browser notifications",
+  "webPushNotificationsDescription": "Get maintenance reminders even when this tab is closed.",
+  "enableWebPushNotifications": "Enable notifications",
+  "disableWebPushNotifications": "Disable notifications",
+  "webPushEnabled": "Browser notifications enabled.",
+  "webPushDisabled": "Browser notifications disabled.",
+  "webPushActionFailed": "Could not update browser notifications: {error}",
+  "@webPushActionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

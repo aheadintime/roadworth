@@ -1,4 +1,5 @@
 import 'package:car_management_repository/car_management_repository.dart';
+import 'package:car_management_app/models/vehicle.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/screens/maintenance_history/maintenance_history.dart';
@@ -32,6 +33,11 @@ void main() {
             _TestDefaultCurrencyNotifier.new,
           ),
           maintenanceHistoryRepositoryProvider.overrideWithValue(repository),
+          maintenanceScheduleRepositoryProvider.overrideWithValue(
+            InMemoryMaintenanceScheduleRepository(
+              InMemoryMaintenanceHistoryRepository(),
+            ),
+          ),
         ],
         child: const LocalizedTestApp(
           home: Scaffold(body: MaintenanceHistoryTab(vehicleId: 'vehicle-1')),
@@ -63,6 +69,11 @@ void main() {
             _TestDefaultCurrencyNotifier.new,
           ),
           maintenanceHistoryRepositoryProvider.overrideWithValue(repository),
+          maintenanceScheduleRepositoryProvider.overrideWithValue(
+            InMemoryMaintenanceScheduleRepository(
+              InMemoryMaintenanceHistoryRepository(),
+            ),
+          ),
         ],
         child: const LocalizedTestApp(
           home: Scaffold(body: MaintenanceHistoryTab(vehicleId: 'vehicle-1')),
@@ -103,6 +114,70 @@ void main() {
     expect(records.single.cost, 120.5);
     expect(records.single.currency, 'GBP');
     expect(find.text('Add maintenance record'), findsOneWidget);
+  });
+
+  testWidgets('creates a recurring odometer-based maintenance schedule', (
+    tester,
+  ) async {
+    final historyRepository = InMemoryMaintenanceHistoryRepository();
+    final scheduleRepository = InMemoryMaintenanceScheduleRepository(
+      historyRepository,
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          maintenanceHistoryRepositoryProvider.overrideWithValue(
+            historyRepository,
+          ),
+          maintenanceScheduleRepositoryProvider.overrideWithValue(
+            scheduleRepository,
+          ),
+          vehicleDetailProvider('vehicle-1').overrideWith(
+            (ref) async => const Vehicle(
+              id: 'vehicle-1',
+              make: 'Honda',
+              model: 'Civic',
+              year: 2020,
+              plate: 'ABC123',
+              vin: 'VIN123',
+              startingOdometer: 15000,
+              nickname: 'Daily',
+            ),
+          ),
+        ],
+        child: const LocalizedTestApp(
+          home: Scaffold(body: MaintenanceHistoryTab(vehicleId: 'vehicle-1')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Schedule'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Schedule maintenance'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('maintenance-schedule-category')),
+      'Oil change',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('maintenance-schedule-odometer')),
+      '20000',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('maintenance-schedule-repeat-odometer')),
+      '5000',
+    );
+    await tester.ensureVisible(find.text('Save schedule'));
+    await tester.tap(find.text('Save schedule'));
+    await tester.pumpAndSettle();
+
+    final schedules = await scheduleRepository.getByVehicleId('vehicle-1');
+    expect(schedules, hasLength(1));
+    expect(schedules.single.category, 'Oil change');
+    expect(schedules.single.dueOdometer, 20000);
+    expect(schedules.single.recurrenceOdometer, 5000);
+    expect(find.text('Oil change'), findsOneWidget);
   });
 }
 

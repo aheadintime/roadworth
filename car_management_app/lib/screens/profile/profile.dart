@@ -4,6 +4,7 @@ import 'package:car_management_app/providers/authentication/auth_providers.dart'
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
+import 'package:car_management_app/screens/profile/web_push_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -190,6 +191,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 }
               },
             ),
+            const WebPushSettings(),
             if (_errorMessage != null) ...[
               const SizedBox(height: 16),
               Text(

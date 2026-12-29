@@ -71,5 +71,26 @@ void main() {
       expect(MaintenanceHistoryItemDtoMapper.fromJson(item.toJson()), item);
       expect(withoutAttachments.attachmentReferences, isEmpty);
     });
+
+    test('round-trips a maintenance schedule with optional due thresholds', () {
+      final schedule = MaintenanceScheduleDto(
+        id: 'schedule-1',
+        vehicleId: 'vehicle-1',
+        category: 'Oil change',
+        note: 'Use synthetic oil',
+        dueDate: DateTime.utc(2027, 1, 2),
+        dueOdometer: 25000,
+        recurrenceDays: 365,
+        recurrenceOdometer: 10000,
+        isActive: true,
+        completedAt: null,
+      );
+
+      expect(MaintenanceScheduleDtoMapper.fromMap(schedule.toMap()), schedule);
+      expect(
+        MaintenanceScheduleDtoMapper.fromJson(schedule.toJson()),
+        schedule,
+      );
+    });
   });
 }

@@ -4,14 +4,47 @@ import 'package:car_management_app/models/maintenance_history.dart';
 import 'package:car_management_app/providers/providers.dart';
 import 'package:car_management_app/providers/profile/profile_providers.dart';
 import 'package:car_management_app/screens/maintenance_history_detail/maintenance_history_detail.dart';
+import 'package:car_management_app/screens/maintenance_history/maintenance_schedules.dart';
 import 'package:car_management_app/screens/widgets/currency_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:money2/money2.dart';
 
-class MaintenanceHistoryTab extends ConsumerWidget {
+class MaintenanceHistoryTab extends StatelessWidget {
   const MaintenanceHistoryTab({super.key, required this.vehicleId});
+
+  final String vehicleId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return DefaultTabController(
+      length: 2,
+      child: Column(
+        children: [
+          TabBar(
+            tabs: [
+              Tab(text: l10n.maintenanceHistoryTab),
+              Tab(text: l10n.maintenanceSchedulesTab),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              children: [
+                _MaintenanceHistoryRecordsTab(vehicleId: vehicleId),
+                MaintenanceSchedulesTab(vehicleId: vehicleId),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MaintenanceHistoryRecordsTab extends ConsumerWidget {
+  const _MaintenanceHistoryRecordsTab({required this.vehicleId});
 
   final String vehicleId;
 
@@ -241,9 +274,8 @@ class _MaintenanceHistoryCreationBottomSheetState
       if (mounted) {
         setState(() {
           _isSaving = false;
-          _saveError = AppLocalizations.of(
-            context,
-          ).couldNotSaveMaintenanceRecord('$error');
+          _saveError = AppLocalizations.of(context)
+              .couldNotSaveMaintenanceRecord('$error');
         });
       }
     }
