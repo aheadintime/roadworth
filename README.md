@@ -11,9 +11,17 @@ each package you are working on.
 
 ## Screenshots
 
+### Light mode
+
 | Vehicle overview | Maintenance history |
 | --- | --- |
 | ![Vehicle overview](./car_management_app/test/goldens/app_sections/vehicle_overview.png) | ![Maintenance history](./car_management_app/test/goldens/app_sections/maintenance_history.png) |
+
+### Dark mode
+
+| Vehicle overview | Maintenance history |
+| --- | --- |
+| ![Vehicle overview in dark mode](./car_management_app/test/goldens/app_sections/dark/vehicle_overview.png) | ![Maintenance history in dark mode](./car_management_app/test/goldens/app_sections/dark/maintenance_history.png) |
 
 ## Repository Structure
 
